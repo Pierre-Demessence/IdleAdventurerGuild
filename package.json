@@ -1,0 +1,27 @@
+{
+  "name": "idle-adventurer-guild",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A headless-first idle/auto RPG adventurer-guild simulation. Graphics are pure observability; the sim runs deterministically without a DOM.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint --cache .",
+    "lint:fix": "eslint --cache --fix ."
+  },
+  "dependencies": {
+    "@pierre/ecs": "file:../Entity-Cornponent-System-Engine"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^8.0.0",
+    "eslint": "^10.2.0",
+    "jiti": "^2.7.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.10",
+    "vitest": "^4.1.2"
+  }
+}
