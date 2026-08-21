@@ -1,4 +1,4 @@
-import type { AdventurerSnapshot } from '../sim/snapshot.ts';
+import type { AdventurerSnapshot, QuestSnapshot } from '../sim/snapshot.ts';
 
 import { chronicle, roster, select, selectedId, setSpeed, speed } from './state.ts';
 
@@ -30,12 +30,13 @@ function Controls() {
         ))}
       </div>
       <span class="status">
-        tick
-        {' '}
+        {snap.guild.gold}
+        {'g · '}
+        {snap.guild.questsCompleted}
+        {' quests · '}
+        {snap.guild.rosterSize}
+        {' adventurers · tick '}
         {snap.tick}
-        {' · '}
-        {snap.adventurers.length}
-        {' adventurers'}
       </span>
     </header>
   );
@@ -51,6 +52,7 @@ function RosterRow({ a }: { a: AdventurerSnapshot }) {
         {a.role}
       </td>
       <td class="num">{a.level}</td>
+      <td class={`activity ${a.activity}`}>{a.activity === 'onQuest' ? 'on quest' : a.activity}</td>
       <td>
         <Meter kind="hp" max={a.maxHp} value={a.hp} />
       </td>
@@ -69,6 +71,7 @@ function RosterTable() {
           <th>Name</th>
           <th>Class</th>
           <th class="num">Lv</th>
+          <th>Status</th>
           <th>HP</th>
           <th>XP</th>
         </tr>
@@ -77,6 +80,39 @@ function RosterTable() {
         {roster.value.adventurers.map(a => <RosterRow key={a.id} a={a} />)}
       </tbody>
     </table>
+  );
+}
+
+function QuestRow({ q }: { q: QuestSnapshot }) {
+  const phase = q.phase === 'open' ? 'open' : q.phase === 'outbound' ? 'travelling' : q.phase === 'returning' ? 'returning' : 'done';
+  return (
+    <li class="quest">
+      <span class="quest-title">
+        T
+        {q.tier}
+        {' '}
+        {q.type}
+      </span>
+      <span class="muted quest-meta">
+        {q.partySize > 0 ? `party ${q.partySize} · ` : ''}
+        {phase}
+        {' · '}
+        {q.rewardGold}
+        g
+      </span>
+      <Meter kind="xp" max={1} value={q.progress} />
+    </li>
+  );
+}
+
+function QuestBoard() {
+  return (
+    <section class="quest-board">
+      <h3>Quest board</h3>
+      <ul>
+        {roster.value.quests.map(q => <QuestRow key={q.id} q={q} />)}
+      </ul>
+    </section>
   );
 }
 
@@ -168,7 +204,10 @@ export function App() {
     <div class="app">
       <Controls />
       <main class="layout">
-        <RosterTable />
+        <div class="left-column">
+          <RosterTable />
+          <QuestBoard />
+        </div>
         <Inspector />
       </main>
       <ChronicleLog />

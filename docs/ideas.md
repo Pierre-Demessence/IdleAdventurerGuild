@@ -32,9 +32,10 @@ into `docs/plans/<feature>.md` when we actually build them.
 - [x] **Slice 1 — Adventurers with substance (+ UI).** Class/archetype, primary
   stats + derived combat stats, XP/level curve, HP. They still idle — but they are
   *real*. **UI alongside:** Preact roster list + a character inspector panel.
-- [ ] **Slice 2 — The quest loop (+ UI).** Quest board → parties form → travel →
-  resolve an abstract encounter → XP/gold/loot or death → narrated. **UI alongside:**
-  quest board + active-party view. First "it's alive" moment.
+- [x] **Slice 2 — The quest loop (+ UI).** Quest board → parties form → travel →
+  resolve an abstract encounter → XP/gold or death → narrated; persistent wounds +
+  explicit resting; soft-equilibrium recruitment. **UI alongside:** guild header,
+  quest board, roster activity column. First "it's alive" moment.
 - [ ] **Slice 3 — Economy & gear (+ UI).** Loot tables, shop/forge, adventurers buy
   their own equipment (emergent economy). **UI alongside:** gear on the inspector.
 - [ ] **Slice 4+** — traits/relationships, injuries/infirmary, guild upgrades,
@@ -56,6 +57,13 @@ abstracted system deepens toward its star little by little.
   an abstract list/graph of locations with a danger tier.
 - **Economy** — star: supply/demand-driven prices, crafting chains. Now: fixed
   loot tables + flat shop prices.
+- **Cost-of-living → motivation** — star: adventurers pay periodic upkeep, so money
+  is a *need* and questing has a real reason; a wounded, near-broke adventurer
+  quests anyway and takes desperate risks. A simplified stand-in for hunger/rest/
+  thirst pressure without a life sim. Now: not modelled (gold just accrues).
+- **Resting/recuperation** — star: explicit rest/injury states with meaningful
+  recovery time, interacting with cost-of-living (rest costs money/time). Now:
+  slow passive HP regen while idle ("resting-lite").
 
 ## World & structure
 

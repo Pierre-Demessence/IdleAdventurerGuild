@@ -1,5 +1,7 @@
 import type { Archetype, Role } from './character/archetypes.ts';
 import type { CombatStats, Stats } from './character/derive.ts';
+import type { ActivityState } from './components/activity.ts';
+import type { QuestPhase, QuestType } from './quest/quests.ts';
 
 /**
  * Plain, engine-free view of one adventurer for observers/UI. No ECS or
@@ -7,6 +9,7 @@ import type { CombatStats, Stats } from './character/derive.ts';
  * engine.
  */
 export interface AdventurerSnapshot {
+  readonly activity: ActivityState;
   readonly archetype: Archetype;
   readonly combat: CombatStats;
   readonly hp: number;
@@ -20,7 +23,25 @@ export interface AdventurerSnapshot {
   readonly xpForNext: number;
 }
 
+export interface QuestSnapshot {
+  readonly id: number;
+  readonly partySize: number;
+  readonly phase: QuestPhase;
+  readonly progress: number;
+  readonly rewardGold: number;
+  readonly tier: number;
+  readonly type: QuestType;
+}
+
+export interface GuildSnapshot {
+  readonly gold: number;
+  readonly questsCompleted: number;
+  readonly rosterSize: number;
+}
+
 export interface RosterSnapshot {
   readonly adventurers: readonly AdventurerSnapshot[];
+  readonly guild: GuildSnapshot;
+  readonly quests: readonly QuestSnapshot[];
   readonly tick: number;
 }

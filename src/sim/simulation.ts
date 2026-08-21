@@ -3,10 +3,15 @@ import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
 
 import type { Stats } from './character/derive.ts';
-import type { Identity } from './components/identity.ts';
+import type { Activity, ActivityState } from './components/activity.ts';
 
+import type { Assignment } from './components/assignment.ts';
+import type { Identity } from './components/identity.ts';
 import type { Progress } from './components/progress.ts';
+import type { Quest } from './components/quest.ts';
 import type { Vitals } from './components/vitals.ts';
+import type { EncounterMember } from './quest/encounter.ts';
+import type { PartyCandidate } from './quest/party.ts';
 import type { RosterSnapshot } from './snapshot.ts';
 import { makeSeededRng, pick, randomInt } from '@pierre/ecs/modules/rng';
 import { EcsWorld } from '@pierre/ecs/world';
@@ -15,13 +20,20 @@ import { ARCHETYPES } from './character/archetypes.ts';
 import { deriveCombat, xpForLevel } from './character/derive.ts';
 import { rollAdventurer } from './character/roll.ts';
 import { Chronicle } from './chronicle.ts';
+import { ActivityDef } from './components/activity.ts';
+import { AssignmentDef } from './components/assignment.ts';
 import { IdentityDef } from './components/identity.ts';
 import { ProgressDef } from './components/progress.ts';
+import { QuestDef } from './components/quest.ts';
 import { StatsDef } from './components/stats.ts';
 import { VitalsDef } from './components/vitals.ts';
+import { SimConfig } from './config.ts';
+import { resolveEncounter } from './quest/encounter.ts';
+import { chooseParty } from './quest/party.ts';
+import { questLabel, rollQuest } from './quest/quests.ts';
 
 export interface SimulationOptions {
-  /** Number of adventurers to seed the guild with. */
+  /** Number of adventurers to seed the guild with (defaults to SimConfig). */
   readonly rosterSize?: number;
   /** Seed for the single owned RNG — the whole sim is reproducible from this. */
   readonly seed: number;
@@ -37,13 +49,19 @@ export class Simulation {
   readonly chronicle = new Chronicle();
   readonly world = new EcsWorld();
 
+  private readonly activity: ComponentStore<Activity>;
+  private readonly assignment: ComponentStore<Assignment>;
   private readonly identity: ComponentStore<Identity>;
   private readonly progress: ComponentStore<Progress>;
+  private readonly quest: ComponentStore<Quest>;
+  private readonly quests: EntityId[] = [];
   private readonly rng: RandomFn;
   private readonly roster: EntityId[] = [];
   private readonly stats: ComponentStore<Stats>;
   private readonly vitals: ComponentStore<Vitals>;
   private currentTick = 0;
+  private gold = 0;
+  private questsCompleted = 0;
 
   constructor(options: SimulationOptions) {
     this.rng = makeSeededRng(options.seed);
@@ -51,7 +69,10 @@ export class Simulation {
     this.stats = this.world.registerComponent(StatsDef);
     this.progress = this.world.registerComponent(ProgressDef);
     this.vitals = this.world.registerComponent(VitalsDef);
-    this.seedRoster(options.rosterSize ?? 8);
+    this.activity = this.world.registerComponent(ActivityDef);
+    this.assignment = this.world.registerComponent(AssignmentDef);
+    this.quest = this.world.registerComponent(QuestDef);
+    this.seedRoster(options.rosterSize ?? SimConfig.startingRoster);
   }
 
   /** Total number of ticks advanced so far. */
@@ -59,7 +80,7 @@ export class Simulation {
     return this.currentTick;
   }
 
-  /** Engine-free view of the whole roster for observers/UI. */
+  /** Engine-free view of the whole world for observers/UI. */
   snapshot(): RosterSnapshot {
     const adventurers = this.roster.flatMap((id) => {
       const identity = this.identity.get(id);
@@ -69,6 +90,7 @@ export class Simulation {
       if (!identity || !stats || !progress || !vitals)
         return [];
       return [{
+        activity: this.activity.get(id)?.state ?? 'idle',
         archetype: identity.archetype,
         combat: deriveCombat(identity.archetype, stats, progress.level),
         hp: vitals.hp,
@@ -82,40 +104,131 @@ export class Simulation {
         xpForNext: xpForLevel(progress.level),
       }];
     });
-    return { adventurers, tick: this.currentTick };
+
+    const quests = this.quests.flatMap((id) => {
+      const q = this.quest.get(id);
+      if (!q)
+        return [];
+      const travelling = q.phase === 'outbound' || q.phase === 'returning';
+      const progress = travelling && q.travelTicks > 0
+        ? 1 - q.ticksRemaining / q.travelTicks
+        : (q.phase === 'open' ? 0 : 1);
+      return [{
+        id,
+        partySize: this.partyMembers(id).length,
+        phase: q.phase,
+        progress: Math.round(progress * 100) / 100,
+        rewardGold: q.rewardGold,
+        tier: q.tier,
+        type: q.type,
+      }];
+    });
+
+    return {
+      adventurers,
+      guild: { gold: this.gold, questsCompleted: this.questsCompleted, rosterSize: this.roster.length },
+      quests,
+      tick: this.currentTick,
+    };
   }
 
   /**
    * Advance the world by exactly one tick — the atomic unit of sim time.
-   * Slice 1: adventurers train, gaining XP and occasionally levelling up.
-   * The quest loop lands in Slice 2.
+   * Slice 2: quests post, parties form and travel, encounters resolve (with
+   * persistent wounds and permadeath), survivors rest, and the roster refills.
    */
   step(): void {
     this.currentTick++;
-    const id = pick(this.roster, this.rng);
-    if (id !== undefined)
-      this.train(id, 3 + randomInt(6, this.rng));
+    this.postQuests();
+    this.formParties();
+    this.advanceExpeditions();
+    this.cleanupQuests();
+    this.restAdventurers();
+    this.recruit();
+    this.trainIdle();
   }
 
-  private seedRoster(count: number): void {
-    for (let i = 0; i < count; i++) {
-      const rolled = rollAdventurer(this.rng);
-      const combat = deriveCombat(rolled.archetype, rolled.stats, 1);
-      const id = this.world.spawn({
-        name: 'adventurer',
-        components: {
-          identity: { archetype: rolled.archetype, name: rolled.name },
-          progress: { level: 1, xp: 0 },
-          stats: rolled.stats,
-          vitals: { hp: combat.maxHp, maxHp: combat.maxHp },
-        },
-      });
-      this.roster.push(id);
+  private advanceExpeditions(): void {
+    for (const questId of [...this.quests]) {
+      const quest = this.quest.get(questId);
+      if (!quest || (quest.phase !== 'outbound' && quest.phase !== 'returning'))
+        continue;
+      quest.ticksRemaining--;
+      if (quest.ticksRemaining > 0) {
+        this.quest.set(questId, quest);
+        continue;
+      }
+      if (quest.phase === 'outbound')
+        this.resolveEncounterFor(questId, quest);
+      else
+        this.completeReturn(questId, quest);
     }
-    this.chronicle.record(0, `The guild opens its doors with ${count} adventurers.`);
   }
 
-  private train(id: EntityId, xpGain: number): void {
+  private cleanupQuests(): void {
+    for (const questId of [...this.quests]) {
+      if (this.quest.get(questId)?.phase !== 'done')
+        continue;
+      this.world.destroyEntity(questId);
+      const index = this.quests.indexOf(questId);
+      if (index >= 0)
+        this.quests.splice(index, 1);
+    }
+  }
+
+  private completeReturn(questId: EntityId, quest: Quest): void {
+    const survivors = this.partyMembers(questId);
+    const xpReward = quest.succeeded ? quest.rewardXp : Math.round(quest.rewardXp * 0.3);
+    for (const id of survivors) {
+      this.assignment.delete(id);
+      this.grantXp(id, xpReward);
+      const vitals = this.vitals.get(id);
+      const wounded = vitals ? vitals.hp < vitals.maxHp : false;
+      this.setActivity(id, wounded ? 'resting' : 'idle');
+    }
+    if (quest.succeeded) {
+      this.gold += quest.rewardGold;
+      this.questsCompleted++;
+    }
+    this.chronicle.record(
+      this.currentTick,
+      quest.succeeded
+        ? `The party returns victorious from the quest to ${questLabel(quest.type)} (+${quest.rewardGold}g).`
+        : `The party returns empty-handed from the quest to ${questLabel(quest.type)}.`,
+    );
+    quest.phase = 'done';
+    this.quest.set(questId, quest);
+  }
+
+  private formParties(): void {
+    const idle = this.idleCandidates();
+    if (idle.length === 0)
+      return;
+    for (const questId of this.quests) {
+      const quest = this.quest.get(questId);
+      if (!quest || quest.phase !== 'open')
+        continue;
+      const members = chooseParty(idle, quest);
+      if (!members)
+        continue;
+      for (const id of members) {
+        this.assignment.set(id, { questId });
+        this.setActivity(id, 'onQuest');
+        const spent = idle.findIndex(c => c.id === id);
+        if (spent >= 0)
+          idle.splice(spent, 1);
+      }
+      quest.phase = 'outbound';
+      quest.ticksRemaining = quest.travelTicks;
+      this.quest.set(questId, quest);
+      this.chronicle.record(
+        this.currentTick,
+        `A party of ${members.length} sets out to ${questLabel(quest.type)} (tier ${quest.tier}).`,
+      );
+    }
+  }
+
+  private grantXp(id: EntityId, amount: number): void {
     const identity = this.identity.get(id);
     const stats = this.stats.get(id);
     const progress = this.progress.get(id);
@@ -123,7 +236,7 @@ export class Simulation {
     if (!identity || !stats || !progress || !vitals)
       return;
 
-    progress.xp += xpGain;
+    progress.xp += amount;
     let leveled = false;
     while (progress.xp >= xpForLevel(progress.level)) {
       progress.xp -= xpForLevel(progress.level);
@@ -137,17 +250,176 @@ export class Simulation {
     }
 
     this.progress.set(id, progress);
-    if (leveled) {
-      // Stats and vitals only change on a level-up, so they are written here only.
+    if (!leveled)
+      return;
+    // A bigger HP pool from levelling heals by the increase, preserving wounds.
+    const combat = deriveCombat(identity.archetype, stats, progress.level);
+    const gain = Math.max(0, combat.maxHp - vitals.maxHp);
+    vitals.maxHp = combat.maxHp;
+    vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
+    this.stats.set(id, stats);
+    this.vitals.set(id, vitals);
+    this.chronicle.record(this.currentTick, `${identity.name} reaches level ${progress.level}.`);
+  }
+
+  private idleCandidates(): PartyCandidate[] {
+    const out: PartyCandidate[] = [];
+    for (const id of this.roster) {
+      if (this.activity.get(id)?.state !== 'idle')
+        continue;
+      const power = this.power(id);
+      if (power !== undefined)
+        out.push({ id, power });
+    }
+    return out;
+  }
+
+  private partyMembers(questId: EntityId): EntityId[] {
+    const out: EntityId[] = [];
+    for (const [entity, assignment] of this.world.query(AssignmentDef)) {
+      if (assignment.questId === questId)
+        out.push(entity);
+    }
+    return out.sort((a, b) => a - b);
+  }
+
+  private postQuests(): void {
+    const open = this.quests.filter(id => this.quest.get(id)?.phase === 'open').length;
+    for (let i = open; i < SimConfig.questBoardTarget; i++) {
+      const spec = rollQuest(this.rng);
+      const id = this.world.spawn({
+        name: 'quest',
+        components: { quest: { ...spec, phase: 'open', succeeded: 0, ticksRemaining: 0 } },
+      });
+      this.quests.push(id);
+    }
+  }
+
+  private power(id: EntityId): number | undefined {
+    const identity = this.identity.get(id);
+    const stats = this.stats.get(id);
+    const progress = this.progress.get(id);
+    if (!identity || !stats || !progress)
+      return undefined;
+    const combat = deriveCombat(identity.archetype, stats, progress.level);
+    return combat.attack + combat.defense;
+  }
+
+  private recruit(): void {
+    if (this.roster.length >= SimConfig.rosterHardCap)
+      return;
+    // Chance falls to 0 at the soft cap, so population settles below it; the hard cap is a ceiling.
+    const chance = SimConfig.recruitBaseChance * (1 - this.roster.length / SimConfig.rosterSoftCap);
+    if (chance <= 0 || this.rng() >= chance)
+      return;
+    const id = this.spawnAdventurer();
+    const identity = this.identity.get(id);
+    if (identity)
+      this.chronicle.record(this.currentTick, `${identity.name} joins the guild.`);
+  }
+
+  private removeAdventurer(id: EntityId): void {
+    this.world.destroyEntity(id);
+    const index = this.roster.indexOf(id);
+    if (index >= 0)
+      this.roster.splice(index, 1);
+  }
+
+  private resolveEncounterFor(questId: EntityId, quest: Quest): void {
+    const party: EncounterMember[] = this.partyMembers(questId).flatMap((id) => {
+      const identity = this.identity.get(id);
+      const stats = this.stats.get(id);
+      const progress = this.progress.get(id);
+      const vitals = this.vitals.get(id);
+      if (!identity || !stats || !progress || !vitals)
+        return [];
       const combat = deriveCombat(identity.archetype, stats, progress.level);
-      vitals.maxHp = combat.maxHp;
-      vitals.hp = combat.maxHp;
-      this.stats.set(id, stats);
+      return [{ attack: combat.attack, defense: combat.defense, hp: vitals.hp, id }];
+    });
+
+    const result = resolveEncounter(party, quest, this.rng);
+    for (const outcome of result.outcomes) {
+      if (outcome.died) {
+        const identity = this.identity.get(outcome.id);
+        this.chronicle.record(this.currentTick, `${identity?.name ?? 'An adventurer'} falls in battle.`);
+        this.removeAdventurer(outcome.id);
+      }
+      else {
+        const vitals = this.vitals.get(outcome.id);
+        if (vitals) {
+          vitals.hp = outcome.hpAfter;
+          this.vitals.set(outcome.id, vitals);
+        }
+      }
+    }
+
+    quest.succeeded = result.success ? 1 : 0;
+    const survivors = this.partyMembers(questId);
+    if (survivors.length === 0) {
+      quest.phase = 'done';
+      this.chronicle.record(this.currentTick, `A whole party is lost trying to ${questLabel(quest.type)} — none return.`);
+    }
+    else {
+      quest.phase = 'returning';
+      // Return leg takes the same time as the outbound leg.
+      quest.ticksRemaining = quest.travelTicks;
+      this.chronicle.record(
+        this.currentTick,
+        result.success ? 'The encounter is won; the party heads home.' : 'The party is beaten back and retreats.',
+      );
+    }
+    this.quest.set(questId, quest);
+  }
+
+  private restAdventurers(): void {
+    for (const id of this.roster) {
+      if (this.activity.get(id)?.state !== 'resting')
+        continue;
+      const vitals = this.vitals.get(id);
+      if (!vitals)
+        continue;
+      vitals.hp = Math.min(vitals.maxHp, vitals.hp + SimConfig.restHealPerTick);
       this.vitals.set(id, vitals);
-      this.chronicle.record(this.currentTick, `${identity.name} reaches level ${progress.level}.`);
+      if (vitals.hp >= vitals.maxHp) {
+        this.setActivity(id, 'idle');
+        const identity = this.identity.get(id);
+        if (identity)
+          this.chronicle.record(this.currentTick, `${identity.name} has fully recovered.`);
+      }
     }
-    else if (randomInt(12, this.rng) === 0) {
-      this.chronicle.record(this.currentTick, `${identity.name} hones their skills.`);
-    }
+  }
+
+  private seedRoster(count: number): void {
+    for (let i = 0; i < count; i++) this.spawnAdventurer();
+    this.chronicle.record(0, `The guild opens its doors with ${count} adventurers.`);
+  }
+
+  private setActivity(id: EntityId, state: ActivityState): void {
+    this.activity.set(id, { state });
+  }
+
+  private spawnAdventurer(): EntityId {
+    const rolled = rollAdventurer(this.rng);
+    const combat = deriveCombat(rolled.archetype, rolled.stats, 1);
+    const id = this.world.spawn({
+      name: 'adventurer',
+      components: {
+        activity: { state: 'idle' },
+        identity: { archetype: rolled.archetype, name: rolled.name },
+        progress: { level: 1, xp: 0 },
+        stats: rolled.stats,
+        vitals: { hp: combat.maxHp, maxHp: combat.maxHp },
+      },
+    });
+    this.roster.push(id);
+    return id;
+  }
+
+  private trainIdle(): void {
+    const idle = this.roster.filter(id => this.activity.get(id)?.state === 'idle');
+    const id = pick(idle, this.rng);
+    if (id === undefined || this.rng() >= SimConfig.idleTrainChance)
+      return;
+    this.grantXp(id, 3 + randomInt(4, this.rng));
   }
 }

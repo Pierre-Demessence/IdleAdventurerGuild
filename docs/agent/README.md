@@ -27,7 +27,11 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 - `src/sim/chronicle.ts` — narrated event log (primary observability surface).
 - `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
   `rollAdventurer`, names). Deepen abstractions here.
-- `src/sim/components/` — ECS component definitions (identity, stats, progress, vitals).
+- `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
+  `resolveEncounter`). Deepen combat/quest generation here.
+- `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate).
+- `src/sim/components/` — ECS component definitions (identity, stats, progress,
+  vitals, activity, assignment, quest).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
 - `src/ui/` — Preact observability app (`state.ts` signals, `app.tsx`, `styles.css`).
 - `docs/ideas.md` — idea backlog + slice roadmap.

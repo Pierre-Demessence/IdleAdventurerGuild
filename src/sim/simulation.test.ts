@@ -58,3 +58,36 @@ describe('adventurer progression', () => {
     expect(first).toBeGreaterThan(8);
   });
 });
+
+describe('quest loop', () => {
+  function runGuild(seed: number, ticks: number, rosterSize?: number) {
+    const sim = new Simulation(rosterSize === undefined ? { seed } : { rosterSize, seed });
+    for (let i = 0; i < ticks; i++) sim.step();
+    return sim.snapshot();
+  }
+
+  it('always keeps the quest board topped up', () => {
+    const snap = runGuild(5, 300);
+    const open = snap.quests.filter(q => q.phase === 'open').length;
+    expect(snap.quests.length).toBeGreaterThanOrEqual(open);
+    expect(open).toBeGreaterThan(0);
+  });
+
+  it('completes quests and grows the treasury over time', () => {
+    const snap = runGuild(5, 4000);
+    expect(snap.guild.questsCompleted).toBeGreaterThan(0);
+    expect(snap.guild.gold).toBeGreaterThan(0);
+  });
+
+  it('grows an empty guild through recruitment', () => {
+    const snap = runGuild(5, 3000, 0);
+    expect(snap.guild.rosterSize).toBeGreaterThan(0);
+  });
+
+  it('is deterministic in guild outcomes for a seed', () => {
+    const a = runGuild(21, 3000);
+    const b = runGuild(21, 3000);
+    expect(a.guild).toEqual(b.guild);
+    expect(a.guild).not.toEqual(runGuild(22, 3000).guild);
+  });
+});
