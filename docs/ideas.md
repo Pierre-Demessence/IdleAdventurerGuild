@@ -29,7 +29,7 @@ into `docs/plans/<feature>.md` when we actually build them.
 
 - [x] **Slice 0 — Skeleton.** Vite + TS + `@pierre/ecs`, seeded `Simulation`,
   fixed-tick real-time driver, Chronicle + console/DOM observers, determinism test.
-- [ ] **Slice 1 — Adventurers with substance (+ UI).** Class/archetype, primary
+- [x] **Slice 1 — Adventurers with substance (+ UI).** Class/archetype, primary
   stats + derived combat stats, XP/level curve, HP. They still idle — but they are
   *real*. **UI alongside:** Preact roster list + a character inspector panel.
 - [ ] **Slice 2 — The quest loop (+ UI).** Quest board → parties form → travel →

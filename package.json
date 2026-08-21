@@ -14,10 +14,13 @@
     "lint:fix": "eslint --cache --fix ."
   },
   "dependencies": {
-    "@pierre/ecs": "file:../Entity-Cornponent-System-Engine"
+    "@pierre/ecs": "file:../Entity-Cornponent-System-Engine",
+    "@preact/signals": "^2.11.1",
+    "preact": "^10.29.8"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^8.0.0",
+    "@preact/preset-vite": "^2.10.6",
     "eslint": "^10.2.0",
     "jiti": "^2.7.0",
     "typescript": "~5.9.3",

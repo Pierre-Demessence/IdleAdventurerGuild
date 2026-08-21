@@ -1,0 +1,35 @@
+import type { Archetype, PrimaryStat } from './archetypes.ts';
+
+import { ARCHETYPES } from './archetypes.ts';
+
+export type Stats = Record<PrimaryStat, number>;
+
+export interface CombatStats {
+  readonly attack: number;
+  readonly defense: number;
+  readonly maxHp: number;
+  readonly speed: number;
+}
+
+/**
+ * SEAM: maps primary stats + level to the combat numbers everything else reads.
+ * Deliberately a single pure function so the abstraction can deepen (armor,
+ * resistances, crit) without touching callers. North star: full derived-stat
+ * pipeline with equipment and status modifiers.
+ */
+export function deriveCombat(archetype: Archetype, stats: Stats, level: number): CombatStats {
+  return {
+    attack: Math.round(stats[ARCHETYPES[archetype].attackStat] * 1.5 + level),
+    defense: Math.round(stats.vit * 0.8 + stats.str * 0.4),
+    maxHp: Math.round(20 + stats.vit * 4 + level * 5),
+    speed: Math.round(stats.dex),
+  };
+}
+
+/**
+ * SEAM: XP required to advance from `level` to `level + 1`. A gentle power
+ * curve; swap the formula freely without disturbing callers.
+ */
+export function xpForLevel(level: number): number {
+  return Math.round(50 * level ** 1.5);
+}

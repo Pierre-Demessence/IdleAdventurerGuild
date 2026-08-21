@@ -21,17 +21,21 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 ## Key paths
 
-- `src/sim/simulation.ts` — the core; owns world, RNG, tick counter, Chronicle.
+- `src/sim/simulation.ts` — the core; owns world, RNG, tick counter, Chronicle,
+  and `snapshot()` (the engine-free view the UI reads).
 - `src/sim/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
 - `src/sim/chronicle.ts` — narrated event log (primary observability surface).
-- `src/sim/components/` — ECS component definitions.
-- `src/observers/` — read-only observability surfaces.
+- `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
+  `rollAdventurer`, names). Deepen abstractions here.
+- `src/sim/components/` — ECS component definitions (identity, stats, progress, vitals).
+- `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
+- `src/ui/` — Preact observability app (`state.ts` signals, `app.tsx`, `styles.css`).
 - `docs/ideas.md` — idea backlog + slice roadmap.
 
 ## Commands
 
-- `npm run dev` — Vite dev server (port 5210).
-- `npm test` — vitest (determinism + headless checks).
+- `npm run dev` — Vite dev server (port 5210), Preact observability UI.
+- `npm test` — vitest (determinism + progression + headless checks).
 - `npm run lint` — eslint (@antfu config).
 - `npm run build` — `tsc --noEmit && vite build`.
 
