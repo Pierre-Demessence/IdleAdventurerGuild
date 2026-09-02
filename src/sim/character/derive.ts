@@ -11,18 +11,26 @@ export interface CombatStats {
   readonly speed: number;
 }
 
+/** Flat additive combat bonuses from equipped gear (or status effects later). */
+export interface CombatMods {
+  readonly attack: number;
+  readonly defense: number;
+  readonly maxHp: number;
+  readonly speed: number;
+}
+
 /**
- * SEAM: maps primary stats + level to the combat numbers everything else reads.
- * Deliberately a single pure function so the abstraction can deepen (armor,
- * resistances, crit) without touching callers. North star: full derived-stat
- * pipeline with equipment and status modifiers.
+ * SEAM: maps primary stats + level (+ optional gear mods) to the combat numbers
+ * everything else reads. Deliberately a single pure function so the abstraction
+ * can deepen (armor, resistances, crit) without touching callers. North star:
+ * full derived-stat pipeline with equipment and status modifiers.
  */
-export function deriveCombat(archetype: Archetype, stats: Stats, level: number): CombatStats {
+export function deriveCombat(archetype: Archetype, stats: Stats, level: number, mods?: CombatMods): CombatStats {
   return {
-    attack: Math.round(stats[ARCHETYPES[archetype].attackStat] * 1.5 + level),
-    defense: Math.round(stats.vit * 0.8 + stats.str * 0.4),
-    maxHp: Math.round(20 + stats.vit * 4 + level * 5),
-    speed: Math.round(stats.dex),
+    attack: Math.round(stats[ARCHETYPES[archetype].attackStat] * 1.5 + level) + (mods?.attack ?? 0),
+    defense: Math.round(stats.vit * 0.8 + stats.str * 0.4) + (mods?.defense ?? 0),
+    maxHp: Math.round(20 + stats.vit * 4 + level * 5) + (mods?.maxHp ?? 0),
+    speed: Math.round(stats.dex) + (mods?.speed ?? 0),
   };
 }
 

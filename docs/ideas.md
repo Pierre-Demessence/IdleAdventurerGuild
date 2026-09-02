@@ -36,7 +36,7 @@ into `docs/plans/<feature>.md` when we actually build them.
   resolve an abstract encounter → XP/gold or death → narrated; persistent wounds +
   explicit resting; soft-equilibrium recruitment. **UI alongside:** guild header,
   quest board, roster activity column. First "it's alive" moment.
-- [ ] **Slice 3 — Economy & gear (+ UI).** Loot tables, shop/forge, adventurers buy
+- [x] **Slice 3 — Economy & gear (+ UI).** Loot tables, shop/forge, adventurers buy
   their own equipment (emergent economy). **UI alongside:** gear on the inspector.
 - [ ] **Slice 4+** — traits/relationships, injuries/infirmary, guild upgrades,
   richer combat, world map view — each with its own observability.
@@ -60,7 +60,8 @@ abstracted system deepens toward its star little by little.
 - **Cost-of-living → motivation** — star: adventurers pay periodic upkeep, so money
   is a *need* and questing has a real reason; a wounded, near-broke adventurer
   quests anyway and takes desperate risks. A simplified stand-in for hunger/rest/
-  thirst pressure without a life sim. Now: not modelled (gold just accrues).
+  thirst pressure without a life sim. Now: adventurers have personal wallets (a cut
+  of quest gold) and spend it on gear, but there is no upkeep/pressure yet.
 - **Resting/recuperation** — star: explicit rest/injury states with meaningful
   recovery time, interacting with cost-of-living (rest costs money/time). Now:
   slow passive HP regen while idle ("resting-lite").

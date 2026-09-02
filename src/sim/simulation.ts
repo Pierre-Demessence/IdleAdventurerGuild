@@ -2,7 +2,7 @@ import type { ComponentStore } from '@pierre/ecs/component-store';
 import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
 
-import type { Stats } from './character/derive.ts';
+import type { CombatMods, Stats } from './character/derive.ts';
 import type { Activity, ActivityState } from './components/activity.ts';
 
 import type { Assignment } from './components/assignment.ts';
@@ -10,6 +10,8 @@ import type { Identity } from './components/identity.ts';
 import type { Progress } from './components/progress.ts';
 import type { Quest } from './components/quest.ts';
 import type { Vitals } from './components/vitals.ts';
+import type { Wallet } from './components/wallet.ts';
+import type { EquipmentSet, Item, ItemSpec } from './economy/items.ts';
 import type { EncounterMember } from './quest/encounter.ts';
 import type { PartyCandidate } from './quest/party.ts';
 import type { RosterSnapshot } from './snapshot.ts';
@@ -27,7 +29,10 @@ import { ProgressDef } from './components/progress.ts';
 import { QuestDef } from './components/quest.ts';
 import { StatsDef } from './components/stats.ts';
 import { VitalsDef } from './components/vitals.ts';
+import { WalletDef } from './components/wallet.ts';
 import { SimConfig } from './config.ts';
+import { makeShopItem, rollLoot } from './economy/items.ts';
+import { choosePurchase } from './economy/shop.ts';
 import { resolveEncounter } from './quest/encounter.ts';
 import { chooseParty } from './quest/party.ts';
 import { questLabel, rollQuest } from './quest/quests.ts';
@@ -59,8 +64,14 @@ export class Simulation {
   private readonly roster: EntityId[] = [];
   private readonly stats: ComponentStore<Stats>;
   private readonly vitals: ComponentStore<Vitals>;
+  private readonly wallet: ComponentStore<Wallet>;
+  /** Equipped gear per adventurer — value objects, not ECS entities. */
+  private readonly equipment = new Map<EntityId, EquipmentSet>();
+  /** Items for sale at the guild shop; loot and restocks land here. */
+  private readonly shopStock: Item[] = [];
   private currentTick = 0;
   private gold = 0;
+  private nextItemId = 1;
   private questsCompleted = 0;
 
   constructor(options: SimulationOptions) {
@@ -72,6 +83,7 @@ export class Simulation {
     this.activity = this.world.registerComponent(ActivityDef);
     this.assignment = this.world.registerComponent(AssignmentDef);
     this.quest = this.world.registerComponent(QuestDef);
+    this.wallet = this.world.registerComponent(WalletDef);
     this.seedRoster(options.rosterSize ?? SimConfig.startingRoster);
   }
 
@@ -92,7 +104,9 @@ export class Simulation {
       return [{
         activity: this.activity.get(id)?.state ?? 'idle',
         archetype: identity.archetype,
-        combat: deriveCombat(identity.archetype, stats, progress.level),
+        combat: deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id)),
+        equipment: { ...(this.equipment.get(id) ?? {}) },
+        gold: this.wallet.get(id)?.gold ?? 0,
         hp: vitals.hp,
         id,
         level: progress.level,
@@ -126,7 +140,7 @@ export class Simulation {
 
     return {
       adventurers,
-      guild: { gold: this.gold, questsCompleted: this.questsCompleted, rosterSize: this.roster.length },
+      guild: { gold: this.gold, questsCompleted: this.questsCompleted, rosterSize: this.roster.length, shopStock: this.shopStock.length },
       quests,
       tick: this.currentTick,
     };
@@ -136,14 +150,18 @@ export class Simulation {
    * Advance the world by exactly one tick — the atomic unit of sim time.
    * Slice 2: quests post, parties form and travel, encounters resolve (with
    * persistent wounds and permadeath), survivors rest, and the roster refills.
+   * Slice 3: the shop restocks, quests drop loot, adventurers earn a pay cut and
+   * autonomously buy gear that feeds back into their combat power.
    */
   step(): void {
     this.currentTick++;
+    this.restockShop();
     this.postQuests();
     this.formParties();
     this.advanceExpeditions();
     this.cleanupQuests();
     this.restAdventurers();
+    this.shopping();
     this.recruit();
     this.trainIdle();
   }
@@ -187,8 +205,14 @@ export class Simulation {
       this.setActivity(id, wounded ? 'resting' : 'idle');
     }
     if (quest.succeeded) {
-      this.gold += quest.rewardGold;
+      // Guild keeps a cut; the party splits the rest into their personal wallets.
+      const guildCut = Math.round(quest.rewardGold * SimConfig.guildCutFraction);
+      const pool = quest.rewardGold - guildCut;
+      const share = survivors.length > 0 ? Math.floor(pool / survivors.length) : 0;
+      for (const id of survivors) this.addGold(id, share);
+      this.gold += quest.rewardGold - share * survivors.length;
       this.questsCompleted++;
+      for (const spec of rollLoot(this.rng, quest.tier)) this.addShopItem(spec);
     }
     this.chronicle.record(
       this.currentTick,
@@ -253,7 +277,7 @@ export class Simulation {
     if (!leveled)
       return;
     // A bigger HP pool from levelling heals by the increase, preserving wounds.
-    const combat = deriveCombat(identity.archetype, stats, progress.level);
+    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
     const gain = Math.max(0, combat.maxHp - vitals.maxHp);
     vitals.maxHp = combat.maxHp;
     vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
@@ -301,7 +325,7 @@ export class Simulation {
     const progress = this.progress.get(id);
     if (!identity || !stats || !progress)
       return undefined;
-    const combat = deriveCombat(identity.archetype, stats, progress.level);
+    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
     return combat.attack + combat.defense;
   }
 
@@ -320,9 +344,94 @@ export class Simulation {
 
   private removeAdventurer(id: EntityId): void {
     this.world.destroyEntity(id);
+    this.equipment.delete(id);
     const index = this.roster.indexOf(id);
     if (index >= 0)
       this.roster.splice(index, 1);
+  }
+
+  /** Combined combat bonus from everything an adventurer has equipped. */
+  private equipMods(id: EntityId): CombatMods {
+    const set = this.equipment.get(id);
+    const mods = { attack: 0, defense: 0, maxHp: 0, speed: 0 };
+    if (!set)
+      return mods;
+    for (const item of [set.weapon, set.armor, set.accessory]) {
+      if (!item)
+        continue;
+      mods.attack += item.mods.attack;
+      mods.defense += item.mods.defense;
+      mods.maxHp += item.mods.maxHp;
+      mods.speed += item.mods.speed;
+    }
+    return mods;
+  }
+
+  private addGold(id: EntityId, amount: number): void {
+    const wallet = this.wallet.get(id);
+    if (!wallet)
+      return;
+    wallet.gold += amount;
+    this.wallet.set(id, wallet);
+  }
+
+  private addShopItem(spec: ItemSpec): void {
+    this.shopStock.push({ id: this.nextItemId++, ...spec });
+  }
+
+  /** Keep cheap base-tier stock on the shelves so the economy can bootstrap. */
+  private restockShop(): void {
+    while (this.shopStock.length < SimConfig.shopStockTarget)
+      this.addShopItem(makeShopItem(this.rng));
+  }
+
+  /** Idle adventurers spend their own gold on the best affordable slot upgrade. */
+  private shopping(): void {
+    if (this.shopStock.length === 0)
+      return;
+    for (const id of this.roster) {
+      if (this.activity.get(id)?.state !== 'idle')
+        continue;
+      if (this.rng() >= SimConfig.shopBrowseChance)
+        continue;
+      const gold = this.wallet.get(id)?.gold ?? 0;
+      const equipped = this.equipment.get(id) ?? {};
+      const item = choosePurchase(gold, equipped, this.shopStock);
+      if (item)
+        this.buyAndEquip(id, item);
+    }
+  }
+
+  private buyAndEquip(id: EntityId, item: Item): void {
+    const index = this.shopStock.indexOf(item);
+    if (index < 0)
+      return;
+    this.shopStock.splice(index, 1);
+    this.addGold(id, -item.price);
+    // The guild runs the shop, so the payment returns to the treasury.
+    this.gold += item.price;
+    const set = this.equipment.get(id) ?? {};
+    set[item.slot] = item;
+    this.equipment.set(id, set);
+    this.refreshMaxHp(id);
+    const identity = this.identity.get(id);
+    if (identity)
+      this.chronicle.record(this.currentTick, `${identity.name} buys ${item.name} (${item.price}g).`);
+  }
+
+  /** Recompute maxHp after a gear change, adjusting the pool and preserving wounds. */
+  private refreshMaxHp(id: EntityId): void {
+    const identity = this.identity.get(id);
+    const stats = this.stats.get(id);
+    const progress = this.progress.get(id);
+    const vitals = this.vitals.get(id);
+    if (!identity || !stats || !progress || !vitals)
+      return;
+    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
+    const gain = Math.max(0, combat.maxHp - vitals.maxHp);
+    vitals.maxHp = combat.maxHp;
+    vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
+    this.vitals.set(id, vitals);
   }
 
   private resolveEncounterFor(questId: EntityId, quest: Quest): void {
@@ -333,7 +442,7 @@ export class Simulation {
       const vitals = this.vitals.get(id);
       if (!identity || !stats || !progress || !vitals)
         return [];
-      const combat = deriveCombat(identity.archetype, stats, progress.level);
+      const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
       return [{ attack: combat.attack, defense: combat.defense, hp: vitals.hp, id }];
     });
 
@@ -409,8 +518,10 @@ export class Simulation {
         progress: { level: 1, xp: 0 },
         stats: rolled.stats,
         vitals: { hp: combat.maxHp, maxHp: combat.maxHp },
+        wallet: { gold: 0 },
       },
     });
+    this.equipment.set(id, {});
     this.roster.push(id);
     return id;
   }

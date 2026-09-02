@@ -1,8 +1,24 @@
-import type { AdventurerSnapshot, QuestSnapshot } from '../sim/snapshot.ts';
+import type { EquipSlot, ItemMods } from '../sim/economy/items.ts';
 
+import type { AdventurerSnapshot, QuestSnapshot } from '../sim/snapshot.ts';
 import { chronicle, roster, select, selectedId, setSpeed, speed } from './state.ts';
 
 const SPEEDS = [0, 1, 4, 16];
+
+const EQUIP_SLOTS: readonly EquipSlot[] = ['weapon', 'armor', 'accessory'];
+
+function modSummary(mods: ItemMods): string {
+  const parts: string[] = [];
+  if (mods.attack)
+    parts.push(`+${mods.attack} ATK`);
+  if (mods.defense)
+    parts.push(`+${mods.defense} DEF`);
+  if (mods.maxHp)
+    parts.push(`+${mods.maxHp} HP`);
+  if (mods.speed)
+    parts.push(`+${mods.speed} SPD`);
+  return parts.join(' · ');
+}
 
 function Meter({ value, max, kind }: { kind: string; max: number; value: number }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
@@ -35,7 +51,9 @@ function Controls() {
         {snap.guild.questsCompleted}
         {' quests · '}
         {snap.guild.rosterSize}
-        {' adventurers · tick '}
+        {' adventurers · shop '}
+        {snap.guild.shopStock}
+        {' · tick '}
         {snap.tick}
       </span>
     </header>
@@ -168,6 +186,35 @@ function Inspector() {
           </dd>
         </div>
       </dl>
+      <div class="gear">
+        <h3>
+          Gear
+          <span class="muted">
+            {' · '}
+            {a.gold}
+            g
+          </span>
+        </h3>
+        <ul>
+          {EQUIP_SLOTS.map((slot) => {
+            const item = a.equipment[slot];
+            return (
+              <li key={slot}>
+                <span class="muted gear-slot">{slot}</span>
+                {item
+                  ? (
+                      <span>
+                        {item.name}
+                        {' '}
+                        <span class="muted">{modSummary(item.mods)}</span>
+                      </span>
+                    )
+                  : <span class="muted">—</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
       <div class="inspector-bar">
         <span class="muted">
           XP

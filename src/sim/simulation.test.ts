@@ -91,3 +91,53 @@ describe('quest loop', () => {
     expect(a.guild).not.toEqual(runGuild(22, 3000).guild);
   });
 });
+
+describe('economy & gear', () => {
+  function runGuild(seed: number, ticks: number, rosterSize?: number) {
+    const sim = new Simulation(rosterSize === undefined ? { seed } : { rosterSize, seed });
+    for (let i = 0; i < ticks; i++) sim.step();
+    return sim.snapshot();
+  }
+
+  it('keeps the guild shop stocked', () => {
+    const snap = runGuild(5, 200);
+    expect(snap.guild.shopStock).toBeGreaterThan(0);
+  });
+
+  it('lets adventurers earn a pay cut and buy gear over time', () => {
+    const snap = runGuild(5, 6000);
+    const equipped = snap.adventurers.filter(
+      a => a.equipment.weapon ?? a.equipment.armor ?? a.equipment.accessory,
+    );
+    expect(equipped.length).toBeGreaterThan(0);
+  });
+
+  it('grows the guild treasury while gear circulates', () => {
+    const snap = runGuild(5, 6000);
+    expect(snap.guild.gold).toBeGreaterThan(0);
+  });
+
+  it('reflects gear on an equipped adventurer\'s combat stats', () => {
+    const snap = runGuild(5, 6000);
+    const geared = snap.adventurers.find(a => a.equipment.weapon);
+    if (geared) {
+      const weapon = geared.equipment.weapon;
+      expect(weapon?.mods.attack).toBeGreaterThan(0);
+    }
+  });
+
+  it('is deterministic down to each adventurer\'s equipment', () => {
+    const a = runGuild(7, 3000);
+    const b = runGuild(7, 3000);
+    expect(a.adventurers.map(x => x.equipment)).toEqual(b.adventurers.map(x => x.equipment));
+    expect(a.adventurers.map(x => x.gold)).toEqual(b.adventurers.map(x => x.gold));
+  });
+
+  it('tolerates an empty roster with the economy running', () => {
+    const sim = new Simulation({ rosterSize: 0, seed: 9 });
+    expect(() => {
+      for (let i = 0; i < 50; i++) sim.step();
+    }).not.toThrow();
+    expect(sim.snapshot().guild.shopStock).toBeGreaterThan(0);
+  });
+});

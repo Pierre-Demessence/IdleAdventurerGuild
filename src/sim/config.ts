@@ -13,4 +13,11 @@ export const SimConfig = {
   rosterHardCap: 20,
   /** Adventurers the guild opens with. */
   startingRoster: 6,
+
+  /** Base-tier items to keep stocked in the guild shop. */
+  shopStockTarget: 6,
+  /** Fraction of a quest's gold the guild keeps; the rest is split among the party. */
+  guildCutFraction: 0.4,
+  /** Chance/tick an idle adventurer browses the shop for an upgrade. */
+  shopBrowseChance: 0.35,
 } as const;

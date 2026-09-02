@@ -197,6 +197,36 @@ button.active {
   font-size: 0.8rem;
 }
 
+.gear {
+  margin: 0 0 0.9rem;
+}
+
+.gear h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gear ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.gear li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gear-slot {
+  flex: 0 0 4.5rem;
+  text-transform: capitalize;
+}
+
 .chronicle {
   background: var(--panel);
   border: 1px solid var(--border);

@@ -29,9 +29,13 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
   `rollAdventurer`, names). Deepen abstractions here.
 - `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
   `resolveEncounter`). Deepen combat/quest generation here.
-- `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate).
+- `src/sim/economy/` — economy seams: `items.ts` (`makeItem`, `rollLoot`,
+  `makeShopItem`, `itemScore`) and `shop.ts` (`choosePurchase`). Gear is plain
+  value objects (not ECS entities); equipped sets live in a `Map` on `Simulation`.
+- `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate,
+  shop stock, guild cut, shop browse chance).
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
-  vitals, activity, assignment, quest).
+  vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
 - `src/ui/` — Preact observability app (`state.ts` signals, `app.tsx`, `styles.css`).
 - `docs/ideas.md` — idea backlog + slice roadmap.

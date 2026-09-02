@@ -1,6 +1,7 @@
 import type { Archetype, Role } from './character/archetypes.ts';
 import type { CombatStats, Stats } from './character/derive.ts';
 import type { ActivityState } from './components/activity.ts';
+import type { EquipmentSet } from './economy/items.ts';
 import type { QuestPhase, QuestType } from './quest/quests.ts';
 
 /**
@@ -12,6 +13,8 @@ export interface AdventurerSnapshot {
   readonly activity: ActivityState;
   readonly archetype: Archetype;
   readonly combat: CombatStats;
+  readonly equipment: EquipmentSet;
+  readonly gold: number;
   readonly hp: number;
   readonly id: number;
   readonly level: number;
@@ -37,6 +40,7 @@ export interface GuildSnapshot {
   readonly gold: number;
   readonly questsCompleted: number;
   readonly rosterSize: number;
+  readonly shopStock: number;
 }
 
 export interface RosterSnapshot {
