@@ -38,7 +38,10 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
   vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
 - `src/ui/` — Preact observability app (`state.ts` signals, `app.tsx`, `styles.css`).
-- `docs/ideas.md` — idea backlog + slice roadmap.
+- `docs/ROADMAP.md` — principles, slice roadmap, north stars for unbuilt systems.
+- `docs/design/` — per-system design (economy, combat, quests, adventurers): each
+  holds that axis's north star + current state + locked decisions.
+- `docs/ideas.md` — unfiltered idea backlog; `docs/TODO.md` — concrete near-term tasks.
 
 ## Commands
 

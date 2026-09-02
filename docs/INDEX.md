@@ -1,6 +1,24 @@
 # Documentation index
 
-- [ideas.md](ideas.md) — living idea backlog + slice roadmap.
+## Planning & direction
+
+- [ROADMAP.md](ROADMAP.md) — guiding principles, the slice roadmap, and north stars
+  for systems not yet built.
+- [ideas.md](ideas.md) — unfiltered idea backlog (the "imagine too much" wishlist).
+- [TODO.md](TODO.md) — concrete near-term tasks not yet scheduled into a slice.
+- [plans/](plans/) — active per-feature implementation plans; finished ones archive
+  to [plans/done/](plans/done/).
+
+## System design (built axes)
+
+- [design/adventurers.md](design/adventurers.md) — characters: generation, stats, XP,
+  activity, recruitment, permadeath.
+- [design/quests.md](design/quests.md) — the quest loop and party formation.
+- [design/combat.md](design/combat.md) — encounter resolution.
+- [design/economy.md](design/economy.md) — gold, wallets, loot, and gear.
+
+## Operations
+
 - [agent/README.md](agent/README.md) — concise operational notes for AI agents.
 
 Project overview lives in the top-level [README.md](../README.md).

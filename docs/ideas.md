@@ -2,69 +2,12 @@
 
 A living, unfiltered list of everything we might build. Nothing here is a
 commitment — it is the "imagine too much first" pile. Items graduate from here
-into `docs/plans/<feature>.md` when we actually build them.
+into a [slice](ROADMAP.md), a per-system [design doc](design/), or a concrete
+[TODO](TODO.md) when we actually commit to them.
 
-## Guiding principles (the load-bearing ones)
-
-- **Headless-first.** The simulation is a pure, deterministic function of
-  `(seed + state + ticks)`. It runs identically in the browser, in Node, and in
-  tests. One seeded RNG owned by the sim — never `Math.random()` scattered around.
-- **Graphics are observability, never a dependency.** Delete every observer and
-  the sim behaves identically. Observers read state / subscribe to the Chronicle;
-  they never write back.
-- **Ticks are the only clock.** "Real-time" just means a wall-clock driver fires
-  ticks; "step" means a test/button fires them. Same tick function either way.
-- **Simulate a world, not a life.** No hunger/thirst/sleep. The fun is dozens
-  (target 100–200) of RPG characters doing RPG things.
-- **Vertical slices.** Each slice runs fully headless first, then gets its UI.
-- **Observability grows with every slice.** Whenever a slice adds a concept, it
-  ships the relevant read-only UI alongside it (characters → roster + inspector;
-  quests → quest board). UI is never batched into one far-off "dashboard" slice.
-- **Abstract behind seams, and note the north star.** Most systems start heavily
-  abstracted (combat = a stat roll). That is fine *if* (a) the deep end-goal we may
-  never fully reach is written down as a "North star" note, and (b) the abstraction
-  sits behind a seam so deepening it is an extension, not a rewrite.
-
-## Slice roadmap (current thinking)
-
-- [x] **Slice 0 — Skeleton.** Vite + TS + `@pierre/ecs`, seeded `Simulation`,
-  fixed-tick real-time driver, Chronicle + console/DOM observers, determinism test.
-- [x] **Slice 1 — Adventurers with substance (+ UI).** Class/archetype, primary
-  stats + derived combat stats, XP/level curve, HP. They still idle — but they are
-  *real*. **UI alongside:** Preact roster list + a character inspector panel.
-- [x] **Slice 2 — The quest loop (+ UI).** Quest board → parties form → travel →
-  resolve an abstract encounter → XP/gold or death → narrated; persistent wounds +
-  explicit resting; soft-equilibrium recruitment. **UI alongside:** guild header,
-  quest board, roster activity column. First "it's alive" moment.
-- [x] **Slice 3 — Economy & gear (+ UI).** Loot tables, shop/forge, adventurers buy
-  their own equipment (emergent economy). **UI alongside:** gear on the inspector.
-- [ ] **Slice 4+** — traits/relationships, injuries/infirmary, guild upgrades,
-  richer combat, world map view — each with its own observability.
-
-> Note: UI is no longer a standalone slice — per the "observability grows with every
-> slice" principle it is folded into each slice above.
-
-## North stars (deep end-goals for abstracted systems)
-
-The "turbo mega deep" versions we deliberately defer but must not forget. Each
-abstracted system deepens toward its star little by little.
-
-- **Combat** — star: per-tick tactical resolution (positioning, skills on cooldown,
-  targeting, status effects) optionally visualised on a grid. Now: a single
-  party-power-vs-difficulty stat roll with tick-by-tick HP attrition, behind a
-  `resolveEncounter` seam so richer resolvers drop in without touching callers.
-- **World map** — star: a spatial world with travel time, biomes, territory. Now:
-  an abstract list/graph of locations with a danger tier.
-- **Economy** — star: supply/demand-driven prices, crafting chains. Now: fixed
-  loot tables + flat shop prices.
-- **Cost-of-living → motivation** — star: adventurers pay periodic upkeep, so money
-  is a *need* and questing has a real reason; a wounded, near-broke adventurer
-  quests anyway and takes desperate risks. A simplified stand-in for hunger/rest/
-  thirst pressure without a life sim. Now: adventurers have personal wallets (a cut
-  of quest gold) and spend it on gear, but there is no upkeep/pressure yet.
-- **Resting/recuperation** — star: explicit rest/injury states with meaningful
-  recovery time, interacting with cost-of-living (rest costs money/time). Now:
-  slow passive HP regen while idle ("resting-lite").
+> Process principles, the slice roadmap, and per-system north stars have moved out
+> of this file — see [ROADMAP.md](ROADMAP.md) and [design/](design/). This file is
+> now *only* the wishlist.
 
 ## World & structure
 
