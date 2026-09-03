@@ -17,6 +17,8 @@
 - [design/quests.md](design/quests.md) — the quest loop and party formation.
 - [design/combat.md](design/combat.md) — encounter resolution.
 - [design/economy.md](design/economy.md) — gold, wallets, loot, and gear.
+- [design/items.md](design/items.md) — the compositional item model: bases, materials,
+  tags, affixes, enhancement (design ahead of implementation).
 
 ## Operations
 

@@ -19,7 +19,7 @@ whether it is built yet, and a link to its full design doc once one exists.
 | Quests | Built | Contracts that grow out of the world — bounties, escorts, and reputation-gated jobs pinned to a map | [quests.md](quests.md) |
 | Combat | Built | Moment-to-moment tactical fights with abilities, targeting, and status effects | [combat.md](combat.md) |
 | Economy | Built | A supply-and-demand market fed entirely by sourced loot, with crafting and cost-of-living pressure | [economy.md](economy.md) |
-| Items &amp; equipment | Built · inside economy.md, to split out | Every item has an origin — loot, crafting, rarity, and worth set by scarcity | — |
+| Items &amp; equipment | Placeholder built (in economy.md) · deep design drafted, to split out | Every item has an origin — loot, crafting, rarity, and worth set by scarcity | [items.md](items.md) |
 | Monsters | Planned | Encounters as real stat-bearing foes and bosses with their own tricks — and the origin of themed loot | — |
 | Guild &amp; facilities | Planned | Training yard, infirmary, tavern, forge, and library that passively buff the roster and gate progression | — |
 | World map | Planned | A spatial world with travel time, biomes, and territory that quests pin to | — |
