@@ -2,8 +2,7 @@
 
 ## Planning & direction
 
-- [ROADMAP.md](ROADMAP.md) — guiding principles, the slice roadmap, and north stars
-  for systems not yet built.
+- [ROADMAP.md](ROADMAP.md) — guiding principles and the slice roadmap (build order).
 - [ideas.md](ideas.md) — unfiltered idea backlog (the "imagine too much" wishlist).
 - [TODO.md](TODO.md) — concrete near-term tasks not yet scheduled into a slice.
 - [plans/](plans/) — active per-feature implementation plans; finished ones archive
@@ -11,6 +10,8 @@
 
 ## System design (built axes)
 
+- [design/index.md](design/index.md) — the axis catalog: every big system, built or
+  planned, with its north star.
 - [design/adventurers.md](design/adventurers.md) — characters: generation, stats, XP,
   activity, recruitment, permadeath.
 - [design/quests.md](design/quests.md) — the quest loop and party formation.

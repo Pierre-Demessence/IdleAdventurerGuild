@@ -23,8 +23,8 @@ near-term tasks live in [TODO.md](TODO.md).
 - **Abstract behind seams, and note the north star.** Most systems start heavily
   abstracted (combat = a stat roll). That is fine *if* (a) the deep end-goal is
   written down as a north star (in that system's [design/](design/) doc once the
-  system exists, or in the list below until then), and (b) the abstraction sits
-  behind a seam so deepening it is an extension, not a rewrite.
+  system exists, or in the [axis catalog](design/index.md) until then), and (b) the
+  abstraction sits behind a seam so deepening it is an extension, not a rewrite.
 
 ## Slices
 
@@ -47,28 +47,8 @@ near-term tasks live in [TODO.md](TODO.md).
 > UI is never a standalone slice — per "observability grows with every slice" it is
 > folded into each slice above.
 
-## North stars — not yet detailed
+## North stars
 
-Deep end-goals for systems we have **not** started. Each stays a one-liner here
-until a slice builds a first abstraction, at which point it graduates into a
-`design/<axis>.md`. (Built systems' north stars already live in
-[design/](design/): combat, quests, economy, adventurers.)
-
-- **World map** — a spatial world with travel time, biomes, territory. Now: quests
-  carry only an abstract danger tier; there is no map.
-- **Skills & spells** — learnable, leveled, cooldown-gated abilities (engine has a
-  cooldown module). Now: none.
-- **Personality traits** — greedy/cowardly/brave/loyal/reckless bias autonomous
-  choices (a coward flees earlier; a greedy one hoards loot). Now: none.
-- **Relationships** — friendships, rivalries, romances → morale + who teams up. Now: none.
-- **Injuries & infirmary** — wounds needing facility recovery, distinct from HP. Now:
-  only HP damage + resting-lite (see [design/adventurers.md](design/adventurers.md)).
-- **Aging / retirement** — veterans retire, become trainers, or die of old age. Now: none.
-- **Fame / reputation** — per-adventurer and per-guild; fame attracts better quests
-  and recruits. Now: none.
-- **Guild upgrades / facilities** — training yard, infirmary, tavern, forge, library
-  that passively buff the roster. Now: the guild is treasury + roster only.
-- **Legends / history** — notable events recorded permanently → readable guild history.
-  Now: the Chronicle is an in-memory rolling log only.
-- **Monsters & bosses** — encounters as real stat-bearing foes with abilities. Now:
-  an encounter is a single difficulty number.
+The catalog of the game's big axes and their north stars — built and planned — lives
+in [design/index.md](design/index.md). Granular ideas that feed them live in
+[ideas.md](ideas.md). This file stays focused on *what order* we build them in.
