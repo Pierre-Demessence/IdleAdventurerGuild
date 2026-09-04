@@ -11,6 +11,10 @@ whether it is built yet, and a link to its full design doc once one exists.
 - Granular, unfiltered ideas that feed these axes live in [ideas.md](../ideas.md); the
   order we build them in lives in [ROADMAP.md](../ROADMAP.md).
 
+Cutting across the axes is the [creature model](creature-model.md) — the shared data
+spine every creature (adventurer or monster) is built from. It is a substrate the
+axes read, not an axis of its own.
+
 ## The axes
 
 | Axis | Status | North star | Doc |

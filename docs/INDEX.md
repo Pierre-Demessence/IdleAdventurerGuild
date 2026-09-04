@@ -12,6 +12,10 @@
 
 - [design/index.md](design/index.md) — the axis catalog: every big system, built or
   planned, with its north star.
+- [design/creature-model.md](design/creature-model.md) — the shared data spine under
+  every creature (adventurers and monsters): its categories and structure. Per-layer
+  detail lives in [design/creature/](design/creature/) — e.g.
+  [identity.md](design/creature/identity.md), [attributes.md](design/creature/attributes.md).
 - [design/adventurers.md](design/adventurers.md) — characters: generation, stats, XP,
   activity, recruitment, permadeath.
 - [design/quests.md](design/quests.md) — the quest loop and party formation.
