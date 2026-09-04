@@ -39,7 +39,7 @@ a stored source of truth or *computed* from other layers, and who *reads* it.
 | --- | --- | --- | --- | --- |
 | **[Identity](creature/identity.md)** | categorical labels — *what they are* | fixed | stored | tuning/branching + display |
 | **[Attributes](creature/attributes.md)** | innate capability (physical + mental) | slow-growing | stored | derived stats + skill checks |
-| **Personality** | dispositions / temperament | ~fixed | stored | the decision brain (weights) |
+| **[Personality](creature/personality.md)** | dispositions / temperament | ~fixed | stored | the decision brain (weights) |
 | **Skills** | learned proficiencies at activities | grow with use | stored | derived stats in context + decisions |
 | **Condition** | transient state — health, fatigue, morale, injuries | high-churn | stored | both combat and decisions |
 | **Derived stats** | the combat-facing numbers | recomputed | computed, not stored | combat |
@@ -52,7 +52,8 @@ life, which is what representation and save/load care about.
 
 Each layer graduates to its own doc under [`creature/`](creature/) as it is
 designed in depth, while this doc stays the hub. Designed so far:
-[Identity](creature/identity.md), [Attributes](creature/attributes.md).
+[Identity](creature/identity.md), [Attributes](creature/attributes.md),
+[Personality](creature/personality.md).
 
 ## The distinctions that define the structure
 
@@ -95,8 +96,8 @@ stay optional and how depth can grow without rewrites.
 
 Personality is not read directly by scattered `if` statements — it is the set of
 **weights** on a shared decision process: *score the available options by
-personality and current condition, then pick the best, and record why.* The same
-machinery serves every choice — which quest, which ally, buy or save, flee or
+personality and current condition, then pick weighted-random, and record why.* The
+same machinery serves every choice — which quest, which ally, buy or save, flee or
 fight, whom to heal — differing only in the menu of options it scores. Designing
 the creature first is what maximises this reuse: combat is just another menu the
 brain chews on.
