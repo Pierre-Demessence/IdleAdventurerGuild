@@ -110,8 +110,10 @@ it treats every status's modifier uniformly.
 ## Morale — what it is for
 
 Morale is the pool that could most easily have become a dump-stat, so its wiring is
-pinned down deliberately — three things **read** it, three **write** it, and none of
-them is Fear. As a rule Morale **colours *voluntary* decisions**, and nothing else:
+pinned down deliberately — three things **read** it, and — on top of the events that
+deplete any pool (a rough fight, a bonded ally falling) — three influences **write**
+it, none of them Fear. As a rule Morale **colours *voluntary* decisions**, and
+nothing else:
 
 - **Flee** blends the two low-state signals — **Morale and Health** — scaling the
   **Bravery** term the decision brain reserves ([personality.md](personality.md)):

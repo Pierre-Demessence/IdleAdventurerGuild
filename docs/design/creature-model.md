@@ -43,7 +43,7 @@ a stored source of truth or *computed* from other layers, and who *reads* it.
 | **[Skills](creature/skills.md)** | learned proficiencies at activities | grow with use | stored | derived stats in context + decisions |
 | **[Condition](creature/condition.md)** | transient state — health, fatigue, morale, injuries | high-churn | stored | both combat and decisions |
 | **Derived stats** | the combat-facing numbers | recomputed | computed, not stored | combat |
-| **Bonds & history** | relationships + accumulated record (fame, XP) | accumulating | stored | partying, fame, leveling — *later* |
+| **[Bonds & history](creature/bonds-history.md)** | relationships + accumulated record (fame, XP) | accumulating | stored | partying, fame, leveling — *later* |
 
 Read top to bottom, the stored layers form a **volatility gradient**: fixed
 identity, slowly-growing attributes, learned skills, constantly-churning condition.
@@ -54,7 +54,9 @@ Each layer graduates to its own doc under [`creature/`](creature/) as it is
 designed in depth, while this doc stays the hub. Designed so far:
 [Identity](creature/identity.md), [Attributes](creature/attributes.md),
 [Personality](creature/personality.md), [Skills](creature/skills.md),
-[Condition](creature/condition.md) — the five stored layers.
+[Condition](creature/condition.md) — the five stored layers — and
+[Bonds & history](creature/bonds-history.md). Every category now has its own doc;
+what remains is the **derived-stats** seam, sketched below.
 
 ## The distinctions that define the structure
 

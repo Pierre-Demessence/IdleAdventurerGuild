@@ -45,8 +45,8 @@ same one, so none is redundant.
 | Axis | Poles (low ↔ high) | Decision it owns | Also leans |
 | --- | --- | --- | --- |
 | **Bravery** | cowardly ↔ brave | flee-or-fight, and taking a quest above your weight | — |
-| **Aggression** | calm ↔ aggressive | who to attack / how hard to press a fight | damage / tank archetype |
-| **Altruism** | selfish ↔ selfless | who to heal or protect, vs saving yourself | healer / support archetype |
+| **Aggression** | calm ↔ aggressive | who to attack / how hard to press a fight | damage / tank archetype; bond appraisal (blame) |
+| **Altruism** | selfish ↔ selfless | who to heal or protect, vs saving yourself | healer / support archetype; bond appraisal (charity) |
 | **Greed** | generous ↔ greedy | buy or save, hoard, how loot is shared | haggling drive |
 | **Sociability** | solitary ↔ sociable | solo or group, who to party with | recruiting, future bonds |
 | **Diligence** | easygoing ↔ driven | train vs rest, how hard to chase work and fame | gear upkeep, saving discipline |
