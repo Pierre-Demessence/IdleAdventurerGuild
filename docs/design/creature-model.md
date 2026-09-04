@@ -41,7 +41,7 @@ a stored source of truth or *computed* from other layers, and who *reads* it.
 | **[Attributes](creature/attributes.md)** | innate capability (physical + mental) | slow-growing | stored | derived stats + skill checks |
 | **[Personality](creature/personality.md)** | dispositions / temperament | ~fixed | stored | the decision brain (weights) |
 | **[Skills](creature/skills.md)** | learned proficiencies at activities | grow with use | stored | derived stats in context + decisions |
-| **Condition** | transient state — health, fatigue, morale, injuries | high-churn | stored | both combat and decisions |
+| **[Condition](creature/condition.md)** | transient state — health, fatigue, morale, injuries | high-churn | stored | both combat and decisions |
 | **Derived stats** | the combat-facing numbers | recomputed | computed, not stored | combat |
 | **Bonds & history** | relationships + accumulated record (fame, XP) | accumulating | stored | partying, fame, leveling — *later* |
 
@@ -53,7 +53,8 @@ life, which is what representation and save/load care about.
 Each layer graduates to its own doc under [`creature/`](creature/) as it is
 designed in depth, while this doc stays the hub. Designed so far:
 [Identity](creature/identity.md), [Attributes](creature/attributes.md),
-[Personality](creature/personality.md), [Skills](creature/skills.md).
+[Personality](creature/personality.md), [Skills](creature/skills.md),
+[Condition](creature/condition.md) — the five stored layers.
 
 ## The distinctions that define the structure
 
