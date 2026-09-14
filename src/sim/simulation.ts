@@ -31,8 +31,8 @@ import { StatsDef } from './components/stats.ts';
 import { VitalsDef } from './components/vitals.ts';
 import { WalletDef } from './components/wallet.ts';
 import { SimConfig } from './config.ts';
-import { makeShopItem, rollLoot } from './economy/items.ts';
-import { choosePurchase } from './economy/shop.ts';
+import { rollLoot, sellValue } from './economy/items.ts';
+import { choosePurchase, shouldKeepLoot } from './economy/shop.ts';
 import { resolveEncounter } from './quest/encounter.ts';
 import { chooseParty } from './quest/party.ts';
 import { questLabel, rollQuest } from './quest/quests.ts';
@@ -67,7 +67,7 @@ export class Simulation {
   private readonly wallet: ComponentStore<Wallet>;
   /** Equipped gear per adventurer — value objects, not ECS entities. */
   private readonly equipment = new Map<EntityId, EquipmentSet>();
-  /** Items for sale at the guild shop; loot and restocks land here. */
+  /** Second-hand stock: quest loot and trade-ins only, never conjured. */
   private readonly shopStock: Item[] = [];
   private currentTick = 0;
   private gold = 0;
@@ -150,12 +150,13 @@ export class Simulation {
    * Advance the world by exactly one tick — the atomic unit of sim time.
    * Slice 2: quests post, parties form and travel, encounters resolve (with
    * persistent wounds and permadeath), survivors rest, and the roster refills.
-   * Slice 3: the shop restocks, quests drop loot, adventurers earn a pay cut and
-   * autonomously buy gear that feeds back into their combat power.
+   * Slice 3: adventurers earn a pay cut and autonomously buy gear that feeds
+   * back into their combat power.
+   * Slice 4: quest loot goes to the party, who keep upgrades and sell the rest
+   * on to the guild — every shelf item traces back to a drop.
    */
   step(): void {
     this.currentTick++;
-    this.restockShop();
     this.postQuests();
     this.formParties();
     this.advanceExpeditions();
@@ -212,7 +213,7 @@ export class Simulation {
       for (const id of survivors) this.addGold(id, share);
       this.gold += quest.rewardGold - share * survivors.length;
       this.questsCompleted++;
-      for (const spec of rollLoot(this.rng, quest.tier)) this.addShopItem(spec);
+      this.distributeLoot(survivors, quest.tier);
     }
     this.chronicle.record(
       this.currentTick,
@@ -343,6 +344,14 @@ export class Simulation {
   }
 
   private removeAdventurer(id: EntityId): void {
+    // A fallen adventurer's gear stays in the world, back on the guild's shelves.
+    const set = this.equipment.get(id);
+    if (set) {
+      for (const item of [set.weapon, set.armor, set.accessory]) {
+        if (item)
+          this.shopStock.push(item);
+      }
+    }
     this.world.destroyEntity(id);
     this.equipment.delete(id);
     const index = this.roster.indexOf(id);
@@ -375,14 +384,51 @@ export class Simulation {
     this.wallet.set(id, wallet);
   }
 
-  private addShopItem(spec: ItemSpec): void {
-    this.shopStock.push({ id: this.nextItemId++, ...spec });
+  private createItem(spec: ItemSpec): Item {
+    return { id: this.nextItemId++, ...spec };
   }
 
-  /** Keep cheap base-tier stock on the shelves so the economy can bootstrap. */
-  private restockShop(): void {
-    while (this.shopStock.length < SimConfig.shopStockTarget)
-      this.addShopItem(makeShopItem(this.rng));
+  /**
+   * A successful quest's drop goes to the party that earned it: each item is
+   * handed to one member, who keeps it if it upgrades the slot and sells it to
+   * the guild otherwise. Nothing reaches the shelf without being carried first.
+   */
+  private distributeLoot(party: readonly EntityId[], tier: number): void {
+    for (const spec of rollLoot(this.rng, tier)) {
+      const id = pick(party, this.rng);
+      if (id === undefined)
+        return;
+      const item = this.createItem(spec);
+      if (shouldKeepLoot(item, this.equipment.get(id) ?? {}))
+        this.keepLoot(id, item);
+      else
+        this.sellToGuild(id, item);
+    }
+  }
+
+  /** Equip a looted item, trading whatever it displaces back to the guild. */
+  private keepLoot(id: EntityId, item: Item): void {
+    const set = this.equipment.get(id) ?? {};
+    const replaced = set[item.slot];
+    set[item.slot] = item;
+    this.equipment.set(id, set);
+    this.refreshMaxHp(id);
+    const identity = this.identity.get(id);
+    if (identity)
+      this.chronicle.record(this.currentTick, `${identity.name} keeps ${item.name} from the haul.`);
+    if (replaced)
+      this.sellToGuild(id, replaced);
+  }
+
+  /** The guild buys an item into its second-hand stock, paying from the treasury. */
+  private sellToGuild(id: EntityId, item: Item): void {
+    const paid = Math.min(sellValue(item, SimConfig.sellFraction), this.gold);
+    this.gold -= paid;
+    this.addGold(id, paid);
+    this.shopStock.push(item);
+    const identity = this.identity.get(id);
+    if (identity)
+      this.chronicle.record(this.currentTick, `${identity.name} sells ${item.name} to the guild (${paid}g).`);
   }
 
   /** Idle adventurers spend their own gold on the best affordable slot upgrade. */
@@ -411,9 +457,13 @@ export class Simulation {
     // The guild runs the shop, so the payment returns to the treasury.
     this.gold += item.price;
     const set = this.equipment.get(id) ?? {};
+    const replaced = set[item.slot];
     set[item.slot] = item;
     this.equipment.set(id, set);
     this.refreshMaxHp(id);
+    // The displaced gear goes back on the shelf rather than vanishing.
+    if (replaced)
+      this.shopStock.push(replaced);
     const identity = this.identity.get(id);
     if (identity)
       this.chronicle.record(this.currentTick, `${identity.name} buys ${item.name} (${item.price}g).`);

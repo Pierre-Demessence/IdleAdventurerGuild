@@ -2,6 +2,21 @@ import type { EquipmentSet, Item } from './items.ts';
 
 import { itemScore } from './items.ts';
 
+/** Combat-score improvement `item` would give over whatever fills its slot now. */
+export function slotGain(item: Item, equipped: EquipmentSet): number {
+  const current = equipped[item.slot];
+  return itemScore(item.mods) - (current ? itemScore(current.mods) : 0);
+}
+
+/**
+ * SEAM: whether an adventurer keeps a looted item or sells it on. Keeps when it
+ * is a real upgrade for its slot. North star: need- and personality-driven
+ * hoarding (a greedy adventurer keeps spares it cannot use).
+ */
+export function shouldKeepLoot(item: Item, equipped: EquipmentSet): boolean {
+  return slotGain(item, equipped) > 0;
+}
+
 /**
  * SEAM: which item (if any) an idle adventurer buys this tick. Picks the
  * affordable stock item that most improves one of its slots over what it already
@@ -19,8 +34,7 @@ export function choosePurchase(
   for (const item of stock) {
     if (item.price > gold)
       continue;
-    const current = equipped[item.slot];
-    const gain = itemScore(item.mods) - (current ? itemScore(current.mods) : 0);
+    const gain = slotGain(item, equipped);
     if (gain <= 0)
       continue;
     if (

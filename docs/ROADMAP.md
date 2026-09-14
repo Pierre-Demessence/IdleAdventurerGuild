@@ -41,7 +41,11 @@ near-term tasks live in [TODO.md](TODO.md).
 - [x] **Slice 3 — Economy & gear (+ UI).** Loot, guild shop, personal wallets,
   adventurers buy their own gear; gear folds into combat. **UI:** gear on the
   inspector. See [design/economy.md](design/economy.md).
-- [ ] **Slice 4+** — traits/relationships, injuries/infirmary, guild upgrades,
+- [x] **Slice 4 — Sourced loot.** Every item traces back to a quest drop: loot goes to
+  the party, they keep upgrades and sell the rest on, and the guild shop becomes a
+  second-hand market rather than a source of goods. **UI:** the market narrated in the
+  Chronicle, second-hand stock in the header. See [design/economy.md](design/economy.md).
+- [ ] **Slice 5+** — traits/relationships, injuries/infirmary, guild upgrades,
   richer combat, world map view — each with its own observability.
 
 > UI is never a standalone slice — per "observability grows with every slice" it is

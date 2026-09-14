@@ -30,8 +30,11 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 - `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
   `resolveEncounter`). Deepen combat/quest generation here.
 - `src/sim/economy/` — economy seams: `items.ts` (`makeItem`, `rollLoot`,
-  `makeShopItem`, `itemScore`) and `shop.ts` (`choosePurchase`). Gear is plain
-  value objects (not ECS entities); equipped sets live in a `Map` on `Simulation`.
+  `itemScore`, `sellValue`) and `shop.ts` (`choosePurchase`, `shouldKeepLoot`). Gear is
+  plain value objects (not ECS entities); equipped sets live in a `Map` on
+  `Simulation`. Every item is sourced: quest loot goes to the party, who keep upgrades
+  and sell the rest to the guild, so the shop only ever holds second-hand stock
+  (`SimConfig.sellFraction` sets the guild's buy-back price).
 - `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate,
   shop stock, guild cut, shop browse chance).
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,

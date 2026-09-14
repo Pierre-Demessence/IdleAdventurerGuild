@@ -51,7 +51,7 @@ function Controls() {
         {snap.guild.questsCompleted}
         {' quests · '}
         {snap.guild.rosterSize}
-        {' adventurers · shop '}
+        {' adventurers · second-hand '}
         {snap.guild.shopStock}
         {' · tick '}
         {snap.tick}

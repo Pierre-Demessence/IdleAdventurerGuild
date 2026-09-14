@@ -20,7 +20,8 @@ The current model lives in [`economy.md`](economy.md)'s code and is deliberately
 - An item is a flat bundle of four combat mods (attack, defense, max HP, speed), a
   slot, a power `tier`, a cosmetic name, and a **baked-in price**.
 - Generation rolls per-slot mods scaled by tier and dresses them with a quality word.
-- The guild shop conjures cheap base items from nowhere to bootstrap the economy.
+- The guild shop resells what adventurers sell on, so every item traces back to a quest
+  drop (see [economy.md](economy.md)).
 
 Two things about this conflict with the vision and drive the redesign: items are a
 single power number in a costume (no real variety), and their price is baked in (so

@@ -10,14 +10,6 @@ move an item into `docs/plans/<feature>.md` when it becomes real work.
       snapshots (or drive them off a continuous value) so travel/XP/HP bars move
       smoothly instead of jumping.
 
-## Economy
-
-- [ ] **Sourced-loot economy.** Replace the "items from nowhere" shop (base restock +
-      loot dropped straight into the shop) with a sourced market: quests drop loot to
-      party members → they keep upgrades → sell the rest to the guild → others buy the
-      guild's second-hand stock. Every item must trace back to a quest drop. See the
-      target model in [design/economy.md](design/economy.md).
-
 ## Engine / architecture (noted, not urgent)
 
 - [ ] **Adopt the engine `Scheduler`** for `step()` once the number of ordered systems

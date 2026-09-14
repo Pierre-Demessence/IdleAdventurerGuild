@@ -99,12 +99,18 @@ describe('economy & gear', () => {
     return sim.snapshot();
   }
 
-  it('keeps the guild shop stocked', () => {
-    const snap = runGuild(5, 200);
+  it('opens with an empty shop — every item has to be sourced', () => {
+    const sim = new Simulation({ seed: 5 });
+    expect(sim.snapshot().guild.shopStock).toBe(0);
+  });
+
+  it('stocks the shop only with what adventurers sell on', () => {
+    const snap = runGuild(5, 6000);
+    expect(snap.guild.questsCompleted).toBeGreaterThan(0);
     expect(snap.guild.shopStock).toBeGreaterThan(0);
   });
 
-  it('lets adventurers earn a pay cut and buy gear over time', () => {
+  it('gears adventurers straight from quest loot', () => {
     const snap = runGuild(5, 6000);
     const equipped = snap.adventurers.filter(
       a => a.equipment.weapon ?? a.equipment.armor ?? a.equipment.accessory,
@@ -115,6 +121,20 @@ describe('economy & gear', () => {
   it('grows the guild treasury while gear circulates', () => {
     const snap = runGuild(5, 6000);
     expect(snap.guild.gold).toBeGreaterThan(0);
+  });
+
+  it('never lets the treasury go negative buying gear back', () => {
+    const snap = runGuild(5, 6000);
+    expect(snap.guild.gold).toBeGreaterThanOrEqual(0);
+  });
+
+  it('never lets one item be equipped by two adventurers', () => {
+    const snap = runGuild(5, 6000);
+    const ids = snap.adventurers.flatMap(a =>
+      [a.equipment.weapon, a.equipment.armor, a.equipment.accessory].flatMap(item => (item ? [item.id] : [])),
+    );
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('reflects gear on an equipped adventurer\'s combat stats', () => {
@@ -138,6 +158,7 @@ describe('economy & gear', () => {
     expect(() => {
       for (let i = 0; i < 50; i++) sim.step();
     }).not.toThrow();
-    expect(sim.snapshot().guild.shopStock).toBeGreaterThan(0);
+    // No adventurers means no quests and no drops, so nothing can be for sale.
+    expect(sim.snapshot().guild.shopStock).toBe(0);
   });
 });

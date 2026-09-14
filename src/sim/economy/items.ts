@@ -52,6 +52,15 @@ function priceFor(mods: ItemMods, tier: number): number {
   return Math.max(1, Math.round(itemScore(mods) * (3 + tier)));
 }
 
+/**
+ * SEAM: what the guild pays for an item it buys back second-hand. North star:
+ * market valuation from scarcity and demand; now a flat fraction of the item's
+ * nominal price, never nothing.
+ */
+export function sellValue(item: Item, fraction: number): number {
+  return Math.max(1, Math.floor(item.price * fraction));
+}
+
 function rollMods(rand: RandomFn, slot: EquipSlot, tier: number): ItemMods {
   const roll = (base: number): number => Math.round(base * tier * (0.6 + rand() * 0.8));
   switch (slot) {
@@ -89,9 +98,4 @@ export function rollLoot(rand: RandomFn, tier: number): ItemSpec[] {
   if (tier >= 4 && rand() < 0.3)
     items.push(makeItem(rand, tier));
   return items;
-}
-
-/** A cheap base-tier item the guild shop restocks so the economy can bootstrap. */
-export function makeShopItem(rand: RandomFn): ItemSpec {
-  return makeItem(rand, 1 + randomInt(2, rand));
 }
