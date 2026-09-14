@@ -1,263 +1,107 @@
-import type { EquipSlot, ItemMods } from '../sim/economy/items.ts';
+import { Window, WindowLayer } from '@pierre/winkit';
 
-import type { AdventurerSnapshot, QuestSnapshot } from '../sim/snapshot.ts';
-import { chronicle, roster, select, selectedId, setSpeed, speed } from './state.ts';
+import { questTypeLabel } from './format.ts';
+import { activeView, chronicleOpen, closeQuest, closeSheet, layoutEpoch, openQuests, openSheets, roster } from './state.ts';
+import { AdventurerSheet } from './views/adventurer-sheet.tsx';
+import { Chronicle } from './views/chronicle.tsx';
+import { GuildHeader } from './views/guild-header.tsx';
+import { MarketView } from './views/market.tsx';
+import { NavRail } from './views/nav-rail.tsx';
+import { QuestBoard } from './views/quest-board.tsx';
+import { QuestDetail } from './views/quest-detail.tsx';
+import { Roster } from './views/roster.tsx';
 
-const SPEEDS = [0, 1, 4, 16];
+const CHRONICLE_WIDTH = 380;
 
-const EQUIP_SLOTS: readonly EquipSlot[] = ['weapon', 'armor', 'accessory'];
-
-function modSummary(mods: ItemMods): string {
-  const parts: string[] = [];
-  if (mods.attack)
-    parts.push(`+${mods.attack} ATK`);
-  if (mods.defense)
-    parts.push(`+${mods.defense} DEF`);
-  if (mods.maxHp)
-    parts.push(`+${mods.maxHp} HP`);
-  if (mods.speed)
-    parts.push(`+${mods.speed} SPD`);
-  return parts.join(' · ');
+/**
+ * Window geometry persists, so these defaults only apply on a first run. The
+ * chronicle belongs on the right, which cannot be said in CSS — a window's
+ * position is absolute within the layer.
+ */
+function chronicleDefaultX(): number {
+  return Math.max(24, window.innerWidth - CHRONICLE_WIDTH - 24);
 }
 
-function Meter({ value, max, kind }: { kind: string; max: number; value: number }) {
-  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
-  return (
-    <div class="meter">
-      <div class={`meter-fill ${kind}`} style={{ width: `${pct}%` }} />
-    </div>
-  );
+/** New windows cascade, so a second sheet does not land exactly on the first. */
+function cascade(index: number): { x: number; y: number } {
+  return { x: 48 + index * 28, y: 116 + index * 28 };
 }
 
-function Controls() {
-  const snap = roster.value;
-  return (
-    <header class="controls">
-      <strong>Idle Adventurer Guild</strong>
-      <div class="speed-buttons">
-        {SPEEDS.map(s => (
-          <button
-            key={s}
-            class={speed.value === s ? 'active' : ''}
-            onClick={() => setSpeed(s)}
-          >
-            {s === 0 ? 'Pause' : `${s}×`}
-          </button>
-        ))}
-      </div>
-      <span class="status">
-        {snap.guild.gold}
-        {'g · '}
-        {snap.guild.questsCompleted}
-        {' quests · '}
-        {snap.guild.rosterSize}
-        {' adventurers · second-hand '}
-        {snap.guild.shopStock}
-        {' · tick '}
-        {snap.tick}
-      </span>
-    </header>
-  );
-}
-
-function RosterRow({ a }: { a: AdventurerSnapshot }) {
-  return (
-    <tr class={selectedId.value === a.id ? 'selected' : ''} onClick={() => select(a.id)}>
-      <td>{a.name}</td>
-      <td class="muted">
-        {a.archetype}
-        {' · '}
-        {a.role}
-      </td>
-      <td class="num">{a.level}</td>
-      <td class={`activity ${a.activity}`}>{a.activity === 'onQuest' ? 'on quest' : a.activity}</td>
-      <td>
-        <Meter kind="hp" max={a.maxHp} value={a.hp} />
-      </td>
-      <td>
-        <Meter kind="xp" max={a.xpForNext} value={a.xp} />
-      </td>
-    </tr>
-  );
-}
-
-function RosterTable() {
-  return (
-    <table class="roster">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Class</th>
-          <th class="num">Lv</th>
-          <th>Status</th>
-          <th>HP</th>
-          <th>XP</th>
-        </tr>
-      </thead>
-      <tbody>
-        {roster.value.adventurers.map(a => <RosterRow key={a.id} a={a} />)}
-      </tbody>
-    </table>
-  );
-}
-
-function QuestRow({ q }: { q: QuestSnapshot }) {
-  const phase = q.phase === 'open' ? 'open' : q.phase === 'outbound' ? 'travelling' : q.phase === 'returning' ? 'returning' : 'done';
-  return (
-    <li class="quest">
-      <span class="quest-title">
-        T
-        {q.tier}
-        {' '}
-        {q.type}
-      </span>
-      <span class="muted quest-meta">
-        {q.partySize > 0 ? `party ${q.partySize} · ` : ''}
-        {phase}
-        {' · '}
-        {q.rewardGold}
-        g
-      </span>
-      <Meter kind="xp" max={1} value={q.progress} />
-    </li>
-  );
-}
-
-function QuestBoard() {
-  return (
-    <section class="quest-board">
-      <h3>Quest board</h3>
-      <ul>
-        {roster.value.quests.map(q => <QuestRow key={q.id} q={q} />)}
-      </ul>
-    </section>
-  );
-}
-
-function Inspector() {
-  const a = roster.value.adventurers.find(x => x.id === selectedId.value);
-  if (!a)
-    return <aside class="inspector empty">Select an adventurer to inspect.</aside>;
-  return (
-    <aside class="inspector">
-      <h2>{a.name}</h2>
-      <p class="muted">
-        {a.archetype}
-        {' · '}
-        {a.role}
-        {' · level '}
-        {a.level}
-      </p>
-      <dl class="stat-grid">
-        <div>
-          <dt>STR</dt>
-          <dd>{a.stats.str}</dd>
-        </div>
-        <div>
-          <dt>DEX</dt>
-          <dd>{a.stats.dex}</dd>
-        </div>
-        <div>
-          <dt>INT</dt>
-          <dd>{a.stats.int}</dd>
-        </div>
-        <div>
-          <dt>VIT</dt>
-          <dd>{a.stats.vit}</dd>
-        </div>
-        <div>
-          <dt>ATK</dt>
-          <dd>{a.combat.attack}</dd>
-        </div>
-        <div>
-          <dt>DEF</dt>
-          <dd>{a.combat.defense}</dd>
-        </div>
-        <div>
-          <dt>SPD</dt>
-          <dd>{a.combat.speed}</dd>
-        </div>
-        <div>
-          <dt>HP</dt>
-          <dd>
-            {a.hp}
-            /
-            {a.maxHp}
-          </dd>
-        </div>
-      </dl>
-      <div class="gear">
-        <h3>
-          Gear
-          <span class="muted">
-            {' · '}
-            {a.gold}
-            g
-          </span>
-        </h3>
-        <ul>
-          {EQUIP_SLOTS.map((slot) => {
-            const item = a.equipment[slot];
-            return (
-              <li key={slot}>
-                <span class="muted gear-slot">{slot}</span>
-                {item
-                  ? (
-                      <span>
-                        {item.name}
-                        {' '}
-                        <span class="muted">{modSummary(item.mods)}</span>
-                      </span>
-                    )
-                  : <span class="muted">—</span>}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <div class="inspector-bar">
-        <span class="muted">
-          XP
-          {' '}
-          {a.xp}
-          {' / '}
-          {a.xpForNext}
-        </span>
-        <Meter kind="xp" max={a.xpForNext} value={a.xp} />
-      </div>
-    </aside>
-  );
-}
-
-function ChronicleLog() {
-  return (
-    <section class="chronicle">
-      {chronicle.value.map((e, i) => (
-        <div key={`${e.tick}-${i}`}>
-          <span class="tick">
-            t
-            {e.tick}
-          </span>
-          {'  '}
-          {e.message}
-        </div>
-      ))}
-    </section>
-  );
+/** The one docked view. Everything else is a floating window. */
+function ActiveView() {
+  if (activeView.value === 'quests')
+    return <QuestBoard />;
+  if (activeView.value === 'market')
+    return <MarketView />;
+  return <Roster />;
 }
 
 export function App() {
+  const sheets = openSheets.value;
+  const quests = openQuests.value;
+  const adventurers = roster.value.adventurers;
+  const board = roster.value.quests;
+
   return (
     <div class="app">
-      <Controls />
-      <main class="layout">
-        <div class="left-column">
-          <RosterTable />
-          <QuestBoard />
-        </div>
-        <Inspector />
-      </main>
-      <ChronicleLog />
+      <GuildHeader />
+      <div class="shell">
+        <NavRail />
+        <main class="work">
+          <ActiveView />
+        </main>
+      </div>
+
+      {/*
+        * Windows float over the whole page, header and rail included.
+        * The `key` remounts them all on a layout reset, so they re-read their
+        * default positions without a page reload.
+        */}
+      <WindowLayer key={layoutEpoch.value}>
+        <Window
+          defaultPosition={{ x: chronicleDefaultX(), y: 92 }}
+          defaultSize={{ h: 460, w: CHRONICLE_WIDTH }}
+          minSize={{ h: 220, w: 280 }}
+          open={chronicleOpen.value}
+          persistKey="iag.window.chronicle"
+          title="Chronicle"
+          onClose={() => {
+            chronicleOpen.value = false;
+          }}
+        >
+          <Chronicle />
+        </Window>
+
+        {sheets.map((id, index) => (
+          <Window
+            key={`adventurer-${id}`}
+            defaultPosition={cascade(index)}
+            defaultSize={{ h: 430, w: 300 }}
+            minSize={{ h: 240, w: 240 }}
+            open
+            persistKey={`iag.window.adventurer.${id}`}
+            title={adventurers.find(a => a.id === id)?.name ?? 'Adventurer'}
+            onClose={() => closeSheet(id)}
+          >
+            <AdventurerSheet id={id} />
+          </Window>
+        ))}
+
+        {quests.map((id, index) => (
+          <Window
+            key={`quest-${id}`}
+            defaultPosition={cascade(index + sheets.length)}
+            defaultSize={{ h: 250, w: 300 }}
+            minSize={{ h: 180, w: 240 }}
+            open
+            persistKey={`iag.window.quest.${id}`}
+            title={questTypeLabel(board.find(q => q.id === id)?.type ?? 'huntBounty')}
+            onClose={() => closeQuest(id)}
+          >
+            <QuestDetail id={id} />
+          </Window>
+        ))}
+      </WindowLayer>
     </div>
   );
 }

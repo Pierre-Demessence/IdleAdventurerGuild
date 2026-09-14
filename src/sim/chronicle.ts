@@ -6,7 +6,17 @@
  * observer leaves the sim behaviour identical.
  */
 
+/**
+ * Which stream an entry belongs to. Deliberately mirrors the design axes
+ * (`docs/design/index.md`) one-for-one, so a new system either lands in an
+ * existing category or clearly needs a new axis rather than a new bucket.
+ *
+ * Observer-only: nothing in the simulation branches on this.
+ */
+export type ChronicleKind = 'adventurer' | 'combat' | 'economy' | 'guild' | 'quest';
+
 export interface ChronicleEntry {
+  readonly kind: ChronicleKind;
   readonly message: string;
   readonly tick: number;
 }
@@ -22,8 +32,8 @@ export class Chronicle {
     this.maxEntries = maxEntries;
   }
 
-  record(tick: number, message: string): void {
-    const entry: ChronicleEntry = { message, tick };
+  record(tick: number, kind: ChronicleKind, message: string): void {
+    const entry: ChronicleEntry = { kind, message, tick };
     this.entries.push(entry);
     if (this.entries.length > this.maxEntries)
       this.entries.shift();

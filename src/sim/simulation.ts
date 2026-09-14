@@ -140,7 +140,7 @@ export class Simulation {
 
     return {
       adventurers,
-      guild: { gold: this.gold, questsCompleted: this.questsCompleted, rosterSize: this.roster.length, shopStock: this.shopStock.length },
+      guild: { gold: this.gold, questsCompleted: this.questsCompleted, rosterSize: this.roster.length, shopStock: this.shopStock.length, stock: [...this.shopStock] },
       quests,
       tick: this.currentTick,
     };
@@ -217,6 +217,7 @@ export class Simulation {
     }
     this.chronicle.record(
       this.currentTick,
+      'quest',
       quest.succeeded
         ? `The party returns victorious from the quest to ${questLabel(quest.type)} (+${quest.rewardGold}g).`
         : `The party returns empty-handed from the quest to ${questLabel(quest.type)}.`,
@@ -248,6 +249,7 @@ export class Simulation {
       this.quest.set(questId, quest);
       this.chronicle.record(
         this.currentTick,
+        'quest',
         `A party of ${members.length} sets out to ${questLabel(quest.type)} (tier ${quest.tier}).`,
       );
     }
@@ -284,7 +286,7 @@ export class Simulation {
     vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
     this.stats.set(id, stats);
     this.vitals.set(id, vitals);
-    this.chronicle.record(this.currentTick, `${identity.name} reaches level ${progress.level}.`);
+    this.chronicle.record(this.currentTick, 'adventurer', `${identity.name} reaches level ${progress.level}.`);
   }
 
   private idleCandidates(): PartyCandidate[] {
@@ -340,7 +342,7 @@ export class Simulation {
     const id = this.spawnAdventurer();
     const identity = this.identity.get(id);
     if (identity)
-      this.chronicle.record(this.currentTick, `${identity.name} joins the guild.`);
+      this.chronicle.record(this.currentTick, 'adventurer', `${identity.name} joins the guild.`);
   }
 
   private removeAdventurer(id: EntityId): void {
@@ -415,7 +417,7 @@ export class Simulation {
     this.refreshMaxHp(id);
     const identity = this.identity.get(id);
     if (identity)
-      this.chronicle.record(this.currentTick, `${identity.name} keeps ${item.name} from the haul.`);
+      this.chronicle.record(this.currentTick, 'economy', `${identity.name} keeps ${item.name} from the haul.`);
     if (replaced)
       this.sellToGuild(id, replaced);
   }
@@ -428,7 +430,7 @@ export class Simulation {
     this.shopStock.push(item);
     const identity = this.identity.get(id);
     if (identity)
-      this.chronicle.record(this.currentTick, `${identity.name} sells ${item.name} to the guild (${paid}g).`);
+      this.chronicle.record(this.currentTick, 'economy', `${identity.name} sells ${item.name} to the guild (${paid}g).`);
   }
 
   /** Idle adventurers spend their own gold on the best affordable slot upgrade. */
@@ -466,7 +468,7 @@ export class Simulation {
       this.shopStock.push(replaced);
     const identity = this.identity.get(id);
     if (identity)
-      this.chronicle.record(this.currentTick, `${identity.name} buys ${item.name} (${item.price}g).`);
+      this.chronicle.record(this.currentTick, 'economy', `${identity.name} buys ${item.name} (${item.price}g).`);
   }
 
   /** Recompute maxHp after a gear change, adjusting the pool and preserving wounds. */
@@ -500,7 +502,7 @@ export class Simulation {
     for (const outcome of result.outcomes) {
       if (outcome.died) {
         const identity = this.identity.get(outcome.id);
-        this.chronicle.record(this.currentTick, `${identity?.name ?? 'An adventurer'} falls in battle.`);
+        this.chronicle.record(this.currentTick, 'combat', `${identity?.name ?? 'An adventurer'} falls in battle.`);
         this.removeAdventurer(outcome.id);
       }
       else {
@@ -516,7 +518,7 @@ export class Simulation {
     const survivors = this.partyMembers(questId);
     if (survivors.length === 0) {
       quest.phase = 'done';
-      this.chronicle.record(this.currentTick, `A whole party is lost trying to ${questLabel(quest.type)} — none return.`);
+      this.chronicle.record(this.currentTick, 'combat', `A whole party is lost trying to ${questLabel(quest.type)} — none return.`);
     }
     else {
       quest.phase = 'returning';
@@ -524,6 +526,7 @@ export class Simulation {
       quest.ticksRemaining = quest.travelTicks;
       this.chronicle.record(
         this.currentTick,
+        'combat',
         result.success ? 'The encounter is won; the party heads home.' : 'The party is beaten back and retreats.',
       );
     }
@@ -543,14 +546,14 @@ export class Simulation {
         this.setActivity(id, 'idle');
         const identity = this.identity.get(id);
         if (identity)
-          this.chronicle.record(this.currentTick, `${identity.name} has fully recovered.`);
+          this.chronicle.record(this.currentTick, 'adventurer', `${identity.name} has fully recovered.`);
       }
     }
   }
 
   private seedRoster(count: number): void {
     for (let i = 0; i < count; i++) this.spawnAdventurer();
-    this.chronicle.record(0, `The guild opens its doors with ${count} adventurers.`);
+    this.chronicle.record(0, 'guild', `The guild opens its doors with ${count} adventurers.`);
   }
 
   private setActivity(id: EntityId, state: ActivityState): void {

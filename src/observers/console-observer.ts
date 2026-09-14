@@ -7,6 +7,6 @@ import type { Simulation } from '../sim/simulation.ts';
 export function attachConsoleObserver(sim: Simulation): () => void {
   return sim.chronicle.subscribe((entry) => {
     // eslint-disable-next-line no-console
-    console.log(`[t${entry.tick}] ${entry.message}`);
+    console.log(`[t${entry.tick}] (${entry.kind}) ${entry.message}`);
   });
 }

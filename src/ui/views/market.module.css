@@ -1,0 +1,50 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line-faint);
+  font-size: 0.82rem;
+}
+
+.row:hover {
+  background: var(--surface-raised);
+}
+
+.slot {
+  flex: 0 0 64px;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.mods {
+  flex: none;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price {
+  flex: 0 0 64px;
+  color: var(--gold);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

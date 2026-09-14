@@ -1,0 +1,136 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.filters {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter {
+  padding: 2px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.filter:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.filter.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* The host frame clips overflow, so the ring has to be drawn inward. */
+.log:focus-visible {
+  outline-offset: -2px;
+}
+
+.log::-webkit-scrollbar {
+  width: 10px;
+}
+
+.log::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--line-strong);
+  background-clip: content-box;
+}
+
+.log::-webkit-scrollbar-thumb:hover {
+  background: var(--line-hover);
+  background-clip: content-box;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+/*
+ * A quiet per-row marker rather than a labelled badge: with five streams and a
+ * few hundred rows, a badge on every row would read as noise.
+ */
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.dotAccent {
+  background: var(--accent);
+}
+
+.dotDanger {
+  background: var(--danger);
+}
+
+.dotGold {
+  background: var(--gold);
+}
+
+.dotOk {
+  background: var(--ok);
+}
+
+.dotMuted {
+  background: var(--text-dim);
+}
+
+.tick {
+  flex: 0 0 52px;
+  color: var(--text-dim);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  min-width: 0;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.row:last-child .text {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter {
+    transition: none;
+  }
+}

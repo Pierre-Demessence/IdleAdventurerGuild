@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@pierre/ecs": "file:../Entity-Cornponent-System-Engine",
+    "@pierre/winkit": "file:../../Packages/winkit",
     "@preact/signals": "^2.11.1",
     "preact": "^10.29.8"
   },

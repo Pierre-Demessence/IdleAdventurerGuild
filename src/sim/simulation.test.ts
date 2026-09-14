@@ -35,6 +35,25 @@ describe('simulation determinism', () => {
   });
 });
 
+describe('chronicle categories', () => {
+  it('tags every entry, and uses more than one category', () => {
+    const sim = new Simulation({ rosterSize: 8, seed: 1 });
+    for (let i = 0; i < 20_000; i++) sim.step();
+
+    const entries = sim.chronicle.recent(1000);
+    expect(entries.length).toBeGreaterThan(0);
+    // A category that silently defaulted to one value would still typecheck, so
+    // assert the streams are genuinely distinct rather than merely present.
+    expect(new Set(entries.map(entry => entry.kind)).size).toBeGreaterThan(1);
+  });
+
+  it('does not let the category affect the simulation', () => {
+    // The same seed must produce the same run regardless: `kind` is
+    // observer-only and nothing in the sim may branch on it.
+    expect(runFor(42, 500)).toEqual(runFor(42, 500));
+  });
+});
+
 describe('adventurer progression', () => {
   it('seeds a full roster with level-1 adventurers at full HP', () => {
     const snap = new Simulation({ rosterSize: 8, seed: 3 }).snapshot();

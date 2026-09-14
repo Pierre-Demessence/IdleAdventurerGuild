@@ -1,0 +1,82 @@
+/*
+ * The application frame: header, nav rail, one docked view, and the floating
+ * window layer over all of it.
+ *
+ * This file never reaches into a component's hashed module class names. The
+ * `.wk-*` selectors below are winkit's documented theming surface (its own class
+ * names plus `--wk-*` custom properties) — a public API, not an internal.
+ *
+ * Loaded after the component modules (see `src/main.tsx`), so a declaration here
+ * wins any tie on a shared element. That is only ever intended for `grid-area`:
+ * never add a property here that a module also sets, because the module could not
+ * override it.
+ */
+
+/*
+ * The second row is given a floor so the work area never collapses to nothing; if
+ * the header alone outgrows the viewport the document scrolls instead.
+ */
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(240px, 1fr);
+  gap: var(--gap);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--gap);
+}
+
+.shell {
+  display: grid;
+  grid-template-areas: 'rail work';
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
+
+.rail {
+  grid-area: rail;
+}
+
+/* Holds the one docked view, stretched to the area whatever it renders. */
+.work {
+  display: grid;
+  grid-area: work;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+/*
+ * winkit is themed from the app palette instead of shipping its own look. Only
+ * variables are set here; the library's own layout stays its business.
+ */
+.wk-layer {
+  --wk-bg: var(--surface);
+  --wk-border: var(--line);
+  --wk-btn-bg: var(--surface-sunken);
+  --wk-btn-bg-hover: var(--surface-hover);
+  --wk-btn-border: var(--line-strong);
+  --wk-btn-fg: var(--text);
+  --wk-fg: var(--text);
+  --wk-focus: var(--accent);
+  --wk-font: 14px / 1.45 var(--font-ui);
+  --wk-radius: var(--radius);
+  --wk-resize: var(--line-strong);
+  --wk-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+  --wk-title: var(--surface-raised);
+}
+
+/*
+ * Below this width the rail becomes a strip above the work area so the view keeps
+ * the full width. Floating windows keep floating for now — they still work, just
+ * with less room — and become docked stacked panels in a later pass.
+ */
+@media (max-width: 1080px) {
+  .shell {
+    grid-template-areas: 'rail' 'work';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

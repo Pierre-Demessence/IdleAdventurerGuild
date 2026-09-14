@@ -1,7 +1,7 @@
 import type { Archetype, Role } from './character/archetypes.ts';
 import type { CombatStats, Stats } from './character/derive.ts';
 import type { ActivityState } from './components/activity.ts';
-import type { EquipmentSet } from './economy/items.ts';
+import type { EquipmentSet, Item } from './economy/items.ts';
 import type { QuestPhase, QuestType } from './quest/quests.ts';
 
 /**
@@ -40,7 +40,10 @@ export interface GuildSnapshot {
   readonly gold: number;
   readonly questsCompleted: number;
   readonly rosterSize: number;
+  /** Count only, kept because it is the cheapest thing to render in a header. */
   readonly shopStock: number;
+  /** The shelf itself, so a view can list what is actually for sale. */
+  readonly stock: readonly Item[];
 }
 
 export interface RosterSnapshot {
