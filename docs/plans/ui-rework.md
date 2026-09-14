@@ -174,13 +174,12 @@ header, which is why the rail carries a "Reset windows" escape hatch.
 - [x] Market view, backed by a new `stock` field on `GuildSnapshot`
 - [x] Reset-windows control, which remounts via `layoutEpoch` rather than reloading
 - [x] Auto-close a window whose adventurer died or whose quest left the board
-- [ ] Narrow screens: rail → tabs is done; windows still float instead of
-      becoming docked stacked panels
-- [ ] Raise a newly opened window above ones already on screen — blocked on a
-      one-line `@pierre/winkit` change (raise on mount), since a window that
-      mounts already-open never fires its open transition. The repo is owned
-      separately, so this is a request to that owner, not a local fix
-- [ ] Verify + peer review of the remaining items
+- [x] Narrow screens: the rail becomes tabs and the floating panels are docked and
+      stacked instead, so the same content is hosted rather than reimplemented
+- [x] Raise a newly opened window above ones already on screen — fixed in
+      `@pierre/winkit` by raising on mount, since a window that mounts already-open
+      never fires its open transition
+- [x] Verify + peer review
 
 ## Deliberate decisions
 

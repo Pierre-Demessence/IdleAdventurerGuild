@@ -134,3 +134,13 @@
     transition: none;
   }
 }
+
+/*
+ * Docked at narrow widths: the host panel body stops scrolling, so the log caps
+ * itself and stays the one scroll container of the region.
+ */
+@media (max-width: 1080px) {
+  .log {
+    max-height: 420px;
+  }
+}

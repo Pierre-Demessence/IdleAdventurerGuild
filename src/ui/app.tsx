@@ -1,7 +1,9 @@
 import { Window, WindowLayer } from '@pierre/winkit';
 
 import { questTypeLabel } from './format.ts';
+import { Panel } from './primitives/index.ts';
 import { activeView, chronicleOpen, closeQuest, closeSheet, layoutEpoch, openQuests, openSheets, roster } from './state.ts';
+import { useIsNarrow } from './use-media-query.ts';
 import { AdventurerSheet } from './views/adventurer-sheet.tsx';
 import { Chronicle } from './views/chronicle.tsx';
 import { GuildHeader } from './views/guild-header.tsx';
@@ -27,7 +29,7 @@ function cascade(index: number): { x: number; y: number } {
   return { x: 48 + index * 28, y: 116 + index * 28 };
 }
 
-/** The one docked view. Everything else is a floating window. */
+/** The one docked view. Everything else is a panel beside it. */
 function ActiveView() {
   if (activeView.value === 'quests')
     return <QuestBoard />;
@@ -37,10 +39,15 @@ function ActiveView() {
 }
 
 export function App() {
+  const narrow = useIsNarrow();
   const sheets = openSheets.value;
   const quests = openQuests.value;
   const adventurers = roster.value.adventurers;
   const board = roster.value.quests;
+
+  const sheetTitle = (id: number): string => adventurers.find(a => a.id === id)?.name ?? 'Adventurer';
+  const questTitle = (id: number): string =>
+    questTypeLabel(board.find(q => q.id === id)?.type ?? 'huntBounty');
 
   return (
     <div class="app">
@@ -49,59 +56,88 @@ export function App() {
         <NavRail />
         <main class="work">
           <ActiveView />
+
+          {/*
+           * Narrow screens dock the same content instead of floating it: a
+           * free-floating window on a small screen can be dragged out of reach
+           * with no snapping to rescue it. Only the host changes — the content
+           * components stay host-agnostic. Closing is still done from the card
+           * that opened the panel.
+           */}
+          {narrow && sheets.map(id => (
+            <Panel key={`sheet-${id}`} title={sheetTitle(id)}>
+              <AdventurerSheet id={id} />
+            </Panel>
+          ))}
+          {narrow && quests.map(id => (
+            <Panel key={`quest-${id}`} title={questTitle(id)}>
+              <QuestDetail id={id} />
+            </Panel>
+          ))}
+          {/*
+            * The chronicle goes last so a panel the user just opened is not
+            * pushed below the fold by the log's height.
+            */}
+          {narrow && chronicleOpen.value && (
+            <Panel title="Chronicle">
+              <Chronicle />
+            </Panel>
+          )}
         </main>
       </div>
 
-      {/*
-        * Windows float over the whole page, header and rail included.
-        * The `key` remounts them all on a layout reset, so they re-read their
-        * default positions without a page reload.
-        */}
-      <WindowLayer key={layoutEpoch.value}>
-        <Window
-          defaultPosition={{ x: chronicleDefaultX(), y: 92 }}
-          defaultSize={{ h: 460, w: CHRONICLE_WIDTH }}
-          minSize={{ h: 220, w: 280 }}
-          open={chronicleOpen.value}
-          persistKey="iag.window.chronicle"
-          title="Chronicle"
-          onClose={() => {
-            chronicleOpen.value = false;
-          }}
-        >
-          <Chronicle />
-        </Window>
-
-        {sheets.map((id, index) => (
+      {!narrow && (
+        /*
+         * Windows float over the whole page, header and rail included. The `key`
+         * remounts them all on a layout reset, so they re-read their defaults
+         * without a page reload.
+         */
+        <WindowLayer key={layoutEpoch.value}>
           <Window
-            key={`adventurer-${id}`}
-            defaultPosition={cascade(index)}
-            defaultSize={{ h: 430, w: 300 }}
-            minSize={{ h: 240, w: 240 }}
-            open
-            persistKey={`iag.window.adventurer.${id}`}
-            title={adventurers.find(a => a.id === id)?.name ?? 'Adventurer'}
-            onClose={() => closeSheet(id)}
+            defaultPosition={{ x: chronicleDefaultX(), y: 92 }}
+            defaultSize={{ h: 460, w: CHRONICLE_WIDTH }}
+            minSize={{ h: 220, w: 280 }}
+            open={chronicleOpen.value}
+            persistKey="iag.window.chronicle"
+            title="Chronicle"
+            onClose={() => {
+              chronicleOpen.value = false;
+            }}
           >
-            <AdventurerSheet id={id} />
+            <Chronicle />
           </Window>
-        ))}
 
-        {quests.map((id, index) => (
-          <Window
-            key={`quest-${id}`}
-            defaultPosition={cascade(index + sheets.length)}
-            defaultSize={{ h: 250, w: 300 }}
-            minSize={{ h: 180, w: 240 }}
-            open
-            persistKey={`iag.window.quest.${id}`}
-            title={questTypeLabel(board.find(q => q.id === id)?.type ?? 'huntBounty')}
-            onClose={() => closeQuest(id)}
-          >
-            <QuestDetail id={id} />
-          </Window>
-        ))}
-      </WindowLayer>
+          {sheets.map((id, index) => (
+            <Window
+              key={`adventurer-${id}`}
+              defaultPosition={cascade(index)}
+              defaultSize={{ h: 430, w: 300 }}
+              minSize={{ h: 240, w: 240 }}
+              open
+              persistKey={`iag.window.adventurer.${id}`}
+              title={sheetTitle(id)}
+              onClose={() => closeSheet(id)}
+            >
+              <AdventurerSheet id={id} />
+            </Window>
+          ))}
+
+          {quests.map((id, index) => (
+            <Window
+              key={`quest-${id}`}
+              defaultPosition={cascade(index + sheets.length)}
+              defaultSize={{ h: 250, w: 300 }}
+              minSize={{ h: 180, w: 240 }}
+              open
+              persistKey={`iag.window.quest.${id}`}
+              title={questTitle(id)}
+              onClose={() => closeQuest(id)}
+            >
+              <QuestDetail id={id} />
+            </Window>
+          ))}
+        </WindowLayer>
+      )}
     </div>
   );
 }

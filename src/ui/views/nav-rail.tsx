@@ -1,6 +1,7 @@
 import type { ViewId } from '../state.ts';
 import { cx } from '../format.ts';
 import { activeView, chronicleOpen, resetWindowLayout, showView } from '../state.ts';
+import { useIsNarrow } from '../use-media-query.ts';
 import styles from './nav-rail.module.css';
 
 const VIEWS: readonly { id: ViewId; label: string }[] = [
@@ -10,6 +11,8 @@ const VIEWS: readonly { id: ViewId; label: string }[] = [
 ];
 
 export function NavRail() {
+  const narrow = useIsNarrow();
+
   return (
     <nav aria-label="Views" class={cx('rail', styles.rail)}>
       {VIEWS.map(view => (
@@ -44,11 +47,14 @@ export function NavRail() {
 
       {/*
        * The escape hatch for floating windows: geometry persists, so without this
-       * a messy arrangement would be permanent.
+       * a messy arrangement would be permanent. It is hidden when panels are
+       * docked, because there is no geometry to reset.
        */}
-      <button class={cx(styles.button, styles.reset)} type="button" onClick={resetWindowLayout}>
-        Reset windows
-      </button>
+      {!narrow && (
+        <button class={cx(styles.button, styles.reset)} type="button" onClick={resetWindowLayout}>
+          Reset windows
+        </button>
+      )}
     </nav>
   );
 }

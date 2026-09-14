@@ -69,14 +69,25 @@
 }
 
 /*
- * Below this width the rail becomes a strip above the work area so the view keeps
- * the full width. Floating windows keep floating for now — they still work, just
- * with less room — and become docked stacked panels in a later pass.
+ * Below this width the rail becomes a strip above the work area, and the panels
+ * that floated are docked and stacked instead — a free-floating window on a small
+ * screen can be dragged out of reach with no snapping to rescue it. The work area
+ * is then the region's scroll container; its panels stop scrolling themselves
+ * (`panel.module.css`), except the chronicle, whose log keeps its own bounded
+ * scroller so a long history cannot bury everything below it.
  */
 @media (max-width: 1080px) {
   .shell {
     grid-template-areas: 'rail' 'work';
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .work {
+    grid-template-rows: none;
+    align-content: start;
+    gap: var(--gap);
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 }

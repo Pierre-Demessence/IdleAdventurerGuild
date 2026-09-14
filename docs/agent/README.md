@@ -61,6 +61,14 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
   details. Views are for browsing; windows are for watching or comparing. Window
   geometry persists to `localStorage` under `iag.window.*`; the rail's "Reset
   windows" control clears it and remounts the windows via `layoutEpoch`.
+- **Widths:** the `1080px` breakpoint is written five times — once as
+  `NARROW_QUERY` in `src/ui/use-media-query.ts` and once in each of
+  `styles/shell.css`, `primitives/panel.module.css`, `views/nav-rail.module.css`
+  and `views/chronicle.module.css`. CSS cannot read a TS constant, so they must be
+  changed together. Below it the rail becomes a tab strip and `useIsNarrow` swaps
+  the floating windows for docked stacked panels of the *same* content components
+  (which is why those components own no frame); the reset control is hidden, since
+  nothing has geometry.
 - `@pierre/winkit` — a local `file:` dependency at `../../Packages/winkit`, built
   by its own `prepare` script. Import `'@pierre/winkit/styles.css'` before the app
   stylesheets so the app's palette wins. The library is owned separately; do not
