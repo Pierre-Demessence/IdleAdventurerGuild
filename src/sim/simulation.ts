@@ -1,4 +1,4 @@
-import type { ComponentStore } from '@pierre/ecs/component-store';
+import type { ComponentStoreLike } from '@pierre/ecs/component-store';
 import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
 
@@ -54,17 +54,17 @@ export class Simulation {
   readonly chronicle = new Chronicle();
   readonly world = new EcsWorld();
 
-  private readonly activity: ComponentStore<Activity>;
-  private readonly assignment: ComponentStore<Assignment>;
-  private readonly identity: ComponentStore<Identity>;
-  private readonly progress: ComponentStore<Progress>;
-  private readonly quest: ComponentStore<Quest>;
+  private readonly activity: ComponentStoreLike<Activity>;
+  private readonly assignment: ComponentStoreLike<Assignment>;
+  private readonly identity: ComponentStoreLike<Identity>;
+  private readonly progress: ComponentStoreLike<Progress>;
+  private readonly quest: ComponentStoreLike<Quest>;
   private readonly quests: EntityId[] = [];
   private readonly rng: RandomFn;
   private readonly roster: EntityId[] = [];
-  private readonly stats: ComponentStore<Stats>;
-  private readonly vitals: ComponentStore<Vitals>;
-  private readonly wallet: ComponentStore<Wallet>;
+  private readonly stats: ComponentStoreLike<Stats>;
+  private readonly vitals: ComponentStoreLike<Vitals>;
+  private readonly wallet: ComponentStoreLike<Wallet>;
   /** Equipped gear per adventurer — value objects, not ECS entities. */
   private readonly equipment = new Map<EntityId, EquipmentSet>();
   /** Second-hand stock: quest loot and trade-ins only, never conjured. */

@@ -15,7 +15,6 @@ Next ID: B35
 
 ## Tests & tech debt
 
-- B34 `npm run build` fails: the engine's `registerComponent` now returns `ComponentStoreLike<T>`, which the `ComponentStore<T>` fields on `Simulation` no longer accept (8 type errors) — `Simulation` constructor in `src/sim/simulation.ts`.
 - B5 Missing quest-loop tests: a death removes the adventurer, and wounds persist then heal through resting — `src/sim/simulation.test.ts`.
 - B6 Show who is on a quest: `QuestSnapshot` exposes `partySize` only; the quest detail needs a `party` field — `src/sim/snapshot.ts`, `QuestDetail` view.
 - B7 Adopt the engine `Scheduler` for `step()` once the ordered systems warrant a DAG instead of hand-ordered calls — `Simulation.step`.
