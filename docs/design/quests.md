@@ -34,6 +34,6 @@ guild has earned the reputation to be trusted with them.
 
 ## Where it's headed
 
-- A world map that quests are pinned to (see [../ROADMAP.md](../ROADMAP.md)).
+- A world map that quests are pinned to (see the [axis catalog](index.md)).
 - Reputation and factions shaping which quests appear.
 - Friendships and rivalries shaping who teams up.

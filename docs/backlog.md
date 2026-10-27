@@ -1,0 +1,66 @@
+# Backlog
+
+Everything not done. One line each; a slice tag (`[S5]`) when scheduled. Work that
+becomes real moves into a plan in `docs/plans/`; the build order lives in
+[roadmap.md](roadmap.md).
+
+Next ID: B35
+
+## Bugs & balance
+
+- B1 Progress bars advance in visible chunks because the UI mirrors a snapshot every ~200 ms; the CSS transition only softens it. Interpolate between snapshots or drive fills off a continuous value — `MeterLine` in `src/ui/primitives/meter.tsx`.
+- B2 Chronicle rows are keyed by `tick` + index, so every drop-off from the sliding buffer re-creates all visible rows; give `ChronicleEntry` a monotonic `id` — `src/sim/chronicle.ts`, `Chronicle` view in `src/ui/views/chronicle.tsx`.
+- B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 5: 427 items after 20 000 ticks). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `Simulation.sellToGuild`.
+- B4 Long-run loot tuning: with no conjured stock, the shop depends entirely on quest success rate and `rollLoot`'s 50% drop chance — `src/sim/economy/items.ts`, `src/sim/config.ts`.
+
+## Tests & tech debt
+
+- B34 `npm run build` fails: the engine's `registerComponent` now returns `ComponentStoreLike<T>`, which the `ComponentStore<T>` fields on `Simulation` no longer accept (8 type errors) — `Simulation` constructor in `src/sim/simulation.ts`.
+- B5 Missing quest-loop tests: a death removes the adventurer, and wounds persist then heal through resting — `src/sim/simulation.test.ts`.
+- B6 Show who is on a quest: `QuestSnapshot` exposes `partySize` only; the quest detail needs a `party` field — `src/sim/snapshot.ts`, `QuestDetail` view.
+- B7 Adopt the engine `Scheduler` for `step()` once the ordered systems warrant a DAG instead of hand-ordered calls — `Simulation.step`.
+- B8 Save/load via `EcsWorld` `toJSON`/`loadJSON`, plus the non-ECS sim state (treasury, quest list, shop stock, equipment map, item-id counter) — `Simulation`.
+
+## Ideas
+
+The unfiltered wishlist: nothing here is a commitment. Big axes and their north stars are in [design/index.md](design/index.md).
+
+### World & structure
+
+- B9 The guild as a persistent hub with reputation and facilities (training yard, infirmary, tavern, forge, library) that passively buff the roster and gate progression.
+- B10 A world map of locations (dungeons, wilds, towns, ruins) with danger tier and biome; an abstract graph or list first, not a tile grid, to stay cheap at 100–200 agents.
+- B11 Map sim ticks to in-world days and hours.
+- B12 Quests tied to the world: biome, reputation and faction state shape which quests appear — see [design/quests.md](design/quests.md).
+
+### Adventurers
+
+- B13 Skills and spells: learnable, levelled, cooldown-gated (the engine has a cooldown module) — see [design/creature/skills.md](design/creature/skills.md).
+- B14 Personality traits that bias behaviour (a coward flees earlier, a greedy one hoards loot) — see [design/creature/personality.md](design/creature/personality.md).
+- B15 Relationships (friendships, rivalries, romances) feeding morale and who teams up — see [design/creature/bonds-history.md](design/creature/bonds-history.md).
+- B16 Injuries that need infirmary recovery, beyond lost HP — see [design/creature/condition.md](design/creature/condition.md).
+- B17 Needs-lite drives (morale, stamina, greed, ambition) behind autonomous choices — not survival needs.
+- B18 Aging and retirement: veterans retire, become trainers, or die of old age.
+- B19 Fame per adventurer: famous ones attract better quests and recruits; earned titles.
+- B20 The player hires newcomers who appear at the tavern.
+
+### Combat & economy
+
+- B21 Monsters with stats and abilities, and boss encounters; the origin of themed loot.
+- B22 Push deeper or retreat mid-run, driven by traits and current HP.
+- B23 Loot tables with equipment, gold, materials and rare artifacts — see [design/items.md](design/items.md).
+- B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
+- B25 Cost of living: adventurers pay upkeep, so money becomes a need — see [design/economy.md](design/economy.md).
+
+### Emergent life
+
+- B26 Legends: notable events recorded permanently as a readable guild history — see [design/creature/bonds-history.md](design/creature/bonds-history.md).
+- B27 Inter-adventurer conflict: duels, rival guilds, factions.
+- B28 Several guilds competing on one world map.
+- B29 World events (invasions, festivals, plagues) shifting quest availability.
+
+### Observability
+
+- B30 Charts of the guild over time.
+- B31 A 2D map view with adventurers moving between locations (engine canvas renderer).
+- B32 A grid battle visualizer for individual dungeon runs.
+- B33 Item rarity in the UI once items carry it — see [design/items.md](design/items.md).

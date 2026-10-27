@@ -1,0 +1,39 @@
+# Decisions
+
+Technical choices a reader of the code would question. Game-design decisions live in
+each [design/](design/) doc.
+
+## Simulation
+
+- **Gear is plain value objects, not ECS entities.** Equipped sets live in a
+  `Map<EntityId, EquipmentSet>` on `Simulation` and the shelf is an `Item[]`. A
+  component schema holds flat primitives, so it cannot nest item objects, and value
+  objects stay cheap at 100–200 agents. Items graduate to entities only when a
+  feature needs per-item state.
+- **Party membership is derived, not stored.** An on-quest adventurer carries
+  `Assignment { questId }` and the party is a query over assignments, rather than an
+  array on the quest, for the same flat-primitive reason.
+- **The second-hand shelf has no cap, and buy-back never refuses an item.** A cap or
+  a refused sale would make items vanish and break provenance. When the treasury
+  cannot pay the full buy-back price, the seller gets what is there and the item
+  still goes on the shelf, so the treasury never goes negative. Clearing the shelf by
+  price is the intended fix.
+
+## UI
+
+- **Plain CSS tokens and CSS Modules, no Tailwind or component library.** The panels
+  are bespoke widgets (meters, adventurer cards, quest cards, a log) that a kit does
+  not provide, and the 200 ms snapshot re-render path stays dependency-free.
+- **The UI handles the `done` quest phase although no snapshot contains it.**
+  `cleanupQuests()` runs in the same `step()` that sets `done`, so the "Resolved"
+  badge, the settled card style and the `ok` meter tone are unreachable today. They
+  stay because `QuestPhase` declares `done` and the UI handles every value of the DTO
+  contract it reads.
+- **Roster cards carry one `aria-label` and decorative meters.** A `<button>` is a
+  presentational container, so nested `role="progressbar"` elements are not exposed
+  anyway; without the label the card's accessible name was every visible number
+  concatenated.
+- **The chronicle is `role="log"` with `aria-live="off"` and `tabIndex={0}`.** The
+  role's implicit polite live region would announce several lines per tick, and the
+  log is meant to be read, not narrated. The tab stop lets keyboard users scroll it
+  in browsers that do not focus scrollable regions.

@@ -46,4 +46,4 @@ Today it is simpler — a hurt adventurer simply rests until they are whole agai
 ## Where it's headed
 
 - Skills and spells, personalities, relationships, aging and retirement, and fame —
-  each a one-line goal in [../ROADMAP.md](../ROADMAP.md) until a slice brings it to life.
+  each a north star in the [axis catalog](index.md) until a slice brings it to life.

@@ -1,7 +1,7 @@
 /**
  * Archetype = the class template an adventurer is generated from. Kept as a
  * data registry (not behaviour) so classes are just tuning, and adding one is a
- * single entry. North star (see docs/ideas.md): skills, spells, subclasses.
+ * single entry. North star (see docs/design/adventurers.md): skills, spells, subclasses.
  */
 
 export type Archetype = 'cleric' | 'mage' | 'ranger' | 'rogue' | 'warrior';

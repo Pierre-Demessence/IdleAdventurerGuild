@@ -6,10 +6,10 @@ whether it is built yet, and a link to its full design doc once one exists.
 
 - **Built axes** have a `design/<axis>.md` with their current behaviour and where they
   are headed.
-- **Planned axes** have no doc yet — they graduate to one when a [slice](../ROADMAP.md)
+- **Planned axes** have no doc yet — they graduate to one when a [slice](../roadmap.md)
   builds their first abstraction.
-- Granular, unfiltered ideas that feed these axes live in [ideas.md](../ideas.md); the
-  order we build them in lives in [ROADMAP.md](../ROADMAP.md).
+- Granular, unfiltered ideas that feed these axes live in the [backlog](../backlog.md);
+  the order we build them in lives in the [roadmap](../roadmap.md).
 
 Cutting across the axes is the [creature model](creature-model.md) — the shared data
 spine every creature (adventurer or monster) is built from. It is a substrate the

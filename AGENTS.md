@@ -1,23 +1,36 @@
-# Agent operational notes
+# Agent notes
 
-Concise, machine-oriented facts for working in this repo.
-
-## What this is
-
-Headless-first idle RPG guild simulation. Vite + TypeScript, consuming the
+Headless-first idle RPG guild simulation. Vite + TypeScript + Preact, consuming the
 sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
+
+## Commands
+
+- `npm run dev` — Vite dev server (port 5210), Preact observability UI.
+- `npm test` — vitest (determinism + progression + headless checks).
+- `npm run lint` — eslint (@antfu config).
+- `npm run build` — `tsc --noEmit && vite build`.
+
+The user owns the dev server and playtesting/E2E on this project: verification is
+lint + build + tests, not browser runs.
 
 ## Invariants (do not break)
 
 - **Determinism.** The sim is a pure function of `(seed + state + ticks)`. All
   randomness flows through the single seeded RNG owned by `Simulation`
   (`makeSeededRng`). Never call `Math.random()` in `src/sim/`.
-- **No DOM / timers in `src/sim/`.** The core must run in Node/tests unchanged.
-  Timers and the DOM live only in drivers/observers/entry (`src/main.tsx`).
+- **No DOM / timers in the sim core.** `Simulation` must run in Node/tests
+  unchanged. Timers live only in drivers (`src/sim/driver.ts` is the one timer user
+  in `src/sim/`), and the DOM only in observers, the UI and the entry
+  (`src/main.tsx`).
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time. Drivers
   decide when to call it; the sim never reads wall-clock time.
+- **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
+  the simulation), it never imports `@pierre/ecs`, nor a sim module that
+  transitively pulls it in; engine-free sim data such as `ARCHETYPES` is fine. That
+  is why `src/ui/format.ts` keeps its own display labels instead of reusing
+  `questLabel()`.
 
 ## Key paths
 
@@ -43,20 +56,27 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
-- `src/ui/` — Preact observability app, split by reusability. `state.ts` mirrors
-  the sim into signals, is the only module that constructs the simulation, and
-  owns UI-only state (active view, which windows are open, the log filter).
-  `format.ts` holds display labels, colour tones and number formatting (no JSX, no
-  DOM); `app.tsx` is shell composition only. `primitives/` holds generic building
-  blocks (Badge, Meter/MeterLine, Panel, SectionTitle, StatGrid) — one file per
-  component with a co-located `*.module.css`, re-exported from
-  `primitives/index.ts`. `views/` holds one file per region, each with its own
-  module: `guild-header`, `nav-rail`, `roster`, `quest-board`, `market`,
-  `adventurer-sheet`, `quest-detail`, `chronicle`. `styles/tokens.css` is the
-  global palette, reset and the two shared utilities (`.num`, `.empty`);
-  `styles/shell.css` owns the frame (rail | work), the breakpoints, and the
-  winkit theme variables. `primitives/` must never import from `views/`.
-- **UI shape:** a docked spine — header, nav rail, one active view — plus floating
+
+## UI (`src/ui/`)
+
+- **Split by reusability.** `state.ts` mirrors the sim into signals, is the only
+  module that constructs the simulation, and owns UI-only state (active view, which
+  windows are open, the log filter). `format.ts` holds display labels, colour tones
+  and number formatting (no JSX, no DOM); `app.tsx` is shell composition only.
+  `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
+  SectionTitle, StatGrid), re-exported from `primitives/index.ts`. `views/` holds one
+  file per region: `guild-header`, `nav-rail`, `roster`, `quest-board`, `market`,
+  `adventurer-sheet`, `quest-detail`, `chronicle`.
+- **A piece is born inside the view that needs it**, and moves up to `primitives/`
+  only once it stops knowing about the domain. `primitives/` must never import from
+  `views/`.
+- **Styling.** One file per component with a co-located `*.module.css`, so a
+  component cannot style another's markup. The only global classes are `.num` and
+  `.empty` in `styles/tokens.css` (palette, reset, shared utilities) and the frame
+  classes `.app`, `.shell`, `.rail`, `.work` in `styles/shell.css` (which also owns
+  the breakpoints and the winkit theme variables on `.wk-layer`). `shell.css` loads last and wins ties, so it must never set a property a
+  module also sets.
+- **Shape:** a docked spine — header, nav rail, one active view — plus floating
   windows from `@pierre/winkit` for the chronicle, adventurer sheets and quest
   details. Views are for browsing; windows are for watching or comparing. Window
   geometry persists to `localStorage` under `iag.window.*`; the rail's "Reset
@@ -73,17 +93,19 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
   by its own `prepare` script. Import `'@pierre/winkit/styles.css'` before the app
   stylesheets so the app's palette wins. The library is owned separately; do not
   change it from this repo.
-- `docs/ROADMAP.md` — principles, slice roadmap, north stars for unbuilt systems.
-- `docs/design/` — per-system design (economy, combat, quests, adventurers): each
-  holds that axis's north star + current state + locked decisions.
-- `docs/ideas.md` — unfiltered idea backlog; `docs/TODO.md` — concrete near-term tasks.
 
-## Commands
+## Docs map
 
-- `npm run dev` — Vite dev server (port 5210), Preact observability UI.
-- `npm test` — vitest (determinism + progression + headless checks).
-- `npm run lint` — eslint (@antfu config).
-- `npm run build` — `tsc --noEmit && vite build`.
+- `docs/roadmap.md` — build principles and the next slice.
+- `docs/backlog.md` — everything not done: bugs, tech debt, the idea wishlist.
+- `docs/decisions.md` — technical decisions a reader of the code would question.
+- `docs/design/` — game design, written for a reader without the code.
+  `design/index.md` is the axis catalog (every big system, built or planned, with
+  its north star); one doc per built axis (adventurers, quests, combat, economy,
+  items) holds its current behaviour, design decisions and direction.
+  `design/creature-model.md` is the data spine shared by every creature, with one
+  doc per layer in `design/creature/`.
+- `docs/plans/` — plans in progress; deleted when finished.
 
 ## Engine discovery
 

@@ -5,10 +5,20 @@ dozens of them going on quests, diving dungeons, buying gear, and dying. The
 simulation is a deterministic, DOM-free core; graphics are pure observability
 layered on top and are never a dependency of the sim.
 
+## Features
+
+- A self-running guild: adventurers with classes, stats and levels take quests in
+  parties, fight, earn gold, get wounded, rest, and die for good; recruits drift in
+  to replace them.
+- A sourced economy: quest loot goes to the party, who keep their upgrades and sell
+  the rest to the guild's second-hand market, where others buy it.
+- A live view of it all: roster, quest board and market, plus movable windows for
+  the narrated chronicle, adventurer sheets and quest details, with speed controls.
+
 ## Quick start
 
 ```sh
-npm install      # installs deps + links @pierre/ecs (sibling repo)
+npm install      # installs deps + links the local @pierre/ecs and @pierre/winkit
 npm run dev      # live observability view at http://localhost:5210
 npm test         # headless determinism tests
 ```
@@ -23,4 +33,6 @@ npm test         # headless determinism tests
 - **Observers** (`src/observers/`) read state / subscribe to the Chronicle to
   render. Deleting them leaves sim behaviour identical.
 
-Built on the sibling `@pierre/ecs` engine. See [docs/INDEX.md](docs/INDEX.md).
+Built on the sibling `@pierre/ecs` engine. The game design lives in
+[docs/design/](docs/design/index.md), the build order in
+[docs/roadmap.md](docs/roadmap.md), and agent conventions in [AGENTS.md](AGENTS.md).
