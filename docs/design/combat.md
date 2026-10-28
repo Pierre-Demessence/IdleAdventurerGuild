@@ -5,10 +5,11 @@ describes the fight as the world experiences it, not how it is built.
 
 ## The vision
 
-Fights that play out moment to moment — adventurers positioning themselves, spending
-special abilities as they come off cooldown, choosing targets, and suffering status
-effects. The kind of tactical dungeon run you could sit and watch on a grid. Monsters
-and bosses are real foes with their own tricks, not a faceless difficulty.
+Fights that play out moment to moment — adventurers holding a front and a back rank,
+spending special abilities as they come off cooldown, choosing targets, covering a
+fallen friend, and suffering status effects. The kind of tactical dungeon run you could
+sit and watch, replayed blow by blow. Monsters and bosses are real foes with their own
+tricks, not a faceless difficulty.
 
 ## How it works today
 
@@ -33,9 +34,19 @@ and bosses are real foes with their own tricks, not a faceless difficulty.
   (see [adventurers.md](adventurers.md)), and death is permanent.
 - **Total wipes are rare.** A whole party is only lost when it takes on something well
   beyond its strength.
+- **A fight happens in one moment of world time.** However many rounds it has, a fight
+  starts and ends within one hour of the world's clock; its rounds only order the
+  actions inside it. Its blow-by-blow record is kept so it can be replayed.
+- **Two ranks, no map.** Fighters stand in a front or a back rank: melee reaches the
+  back rank only once the front has fallen, while ranged attacks and spells reach
+  either. Where exactly anyone stands is for show. This keeps fights cheap enough for
+  every party of a large guild while still giving bravery and loyalty something to
+  decide (see [expedition.md](expedition.md)).
 
 ## Where it's headed
 
 - Monsters and bosses as real foes with their own abilities.
 - A moment-to-moment fight instead of a single clash.
+- Falling before dying: an adventurer whose health runs out goes down, and dies only if
+  no ally saves them in time (see [expedition.md](expedition.md)).
 - An optional battle view to watch a dungeon run unfold.

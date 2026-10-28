@@ -39,7 +39,7 @@ its *level* are different layers.
 
 | Pool | Max (derived from) | Current (Condition) | Floor event |
 | --- | --- | --- | --- |
-| **Health** | Constitution | churny stored value | `0 HP` → **permanent death** |
+| **Health** | Constitution | churny stored value | `0 HP` → **downed**, then death unless saved |
 | **Mana** | Intelligence (± Willpower, open) | stored value | `0` → cannot cast |
 | **Stamina** | Constitution | stored value | `0` → cannot take strenuous action |
 | **Morale** | Willpower (floor) + Charisma (buffs) | stored value | low → mental ailment (see below) |
@@ -104,8 +104,11 @@ it treats every status's modifier uniformly.
 - **Recovery** — pools regenerate with rest and time (Health at the guild, Morale at
   the future **tavern**); injuries heal over a real duration, sped later by the
   **Medicine** skill and an infirmary, with a cost-of-living price tag per
-  [adventurers.md](../adventurers.md). Death is the floor: `0 HP` is permanent, and
-  already wired today.
+  [adventurers.md](../adventurers.md). Death is the floor, and it is permanent. At
+  `0 HP` a creature is **downed**, a status the floor triggers: it cannot fight or
+  walk, and it dies on further harm or after a few hours unless an ally stabilises it;
+  being carried pauses that clock ([expedition.md](../expedition.md)). Today's build
+  skips the downed step and kills at `0 HP`.
 
 ## Morale — what it is for
 
@@ -152,6 +155,9 @@ recompute) and the full status list.
   **stored current** (pools straddle the derive seam).
 - **Pools are thresholds, statuses are the only modifier.** A pool never touches a
   combat number; changing a stat is always a status. Pools trigger statuses.
+- **`0 HP` downs, it does not kill outright.** Downed is a status with a death clock
+  that stabilising stops and carrying pauses, so a fall is something allies can act
+  on; death stays permanent.
 - **One status shape, typed by category** — injuries, ailments, control, and buffs
   share one derive-seam mechanic; `category` is a real discriminant that recovery
   and the UI read, while the derive seam treats every status uniformly.

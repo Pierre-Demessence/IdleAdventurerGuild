@@ -2,7 +2,8 @@
 
 How work reaches the guild and how adventurers are sent to do it. This is a
 game-design document: it describes the quest cycle as it plays out in the world. The
-fight at the heart of a quest is its own topic — see [combat.md](combat.md).
+fight at the heart of a quest is its own topic — see [combat.md](combat.md) — and so
+is the journey between leaving and coming home — see [expedition.md](expedition.md).
 
 ## The vision
 
@@ -34,6 +35,8 @@ guild has earned the reputation to be trusted with them.
 
 ## Where it's headed
 
+- Expeditions of stages (travel, camps, hazards, fights, finds) with choices to press
+  on or turn back, in place of one clash (see [expedition.md](expedition.md)).
 - A world map that quests are pinned to (see the [axis catalog](index.md)).
 - Reputation and factions shaping which quests appear.
 - Friendships and rivalries shaping who teams up.

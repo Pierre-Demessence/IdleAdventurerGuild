@@ -27,7 +27,8 @@ lint + build + tests, not browser runs.
   and `main.tsx`.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
-- **Ticks are the clock.** One `step()` = one atomic unit of sim time. Drivers
+- **Ticks are the clock.** One `step()` = one atomic unit of sim time, one in-game
+  hour (a fight resolves inside a single tick). Drivers
   decide when to call it; the sim never reads wall-clock time.
 - **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
   the simulation), it never imports `@pierre/ecs` (types included),
@@ -108,7 +109,8 @@ lint + build + tests, not browser runs.
 - `docs/design/` — game design, written for a reader without the code.
   `design/index.md` is the axis catalog (every big system, built or planned, with
   its north star); one doc per built axis (adventurers, quests, combat, economy,
-  items) holds its current behaviour, design decisions and direction.
+  items) holds its current behaviour, design decisions and direction, and
+  `design/expedition.md` designs a quest's journey for the Quests axis.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
 - `docs/research/` — reviews and research awaiting decisions; deleted once decided.

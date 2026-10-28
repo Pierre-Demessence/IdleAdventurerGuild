@@ -16,6 +16,9 @@ Next ID: S6
   they never write back.
 - **Ticks are the only clock.** "Real-time" just means a wall-clock driver fires
   ticks; "step" means a test/button fires them. Same tick function either way.
+  One tick is one in-game hour. A fight resolves inside a single tick: its rounds
+  order actions within that tick, they are not a second clock (see
+  [design/expedition.md](design/expedition.md)).
 - **Simulate a world, not a life.** No hunger/thirst/sleep. The fun is dozens
   (target 100–200) of RPG characters doing RPG things.
 - **Vertical slices.** Each slice runs fully headless first, then gets its UI.

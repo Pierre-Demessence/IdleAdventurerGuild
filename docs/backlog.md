@@ -28,7 +28,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 
 - B9 The guild as a persistent hub with reputation and facilities (training yard, infirmary, tavern, forge, library) that passively buff the roster and gate progression.
 - B10 A world map of locations (dungeons, wilds, towns, ruins) with danger tier and biome; an abstract graph or list first, not a tile grid, to stay cheap at 100–200 agents.
-- B11 Map sim ticks to in-world days and hours.
+- B11 Show the in-world day and hour (one tick is one hour, see [roadmap.md](roadmap.md)), and check that the per-tick rates read sensibly as hourly (rest healing, recruitment chance, quest travel) — `src/sim/config.ts`, `rollQuest`.
 - B12 Quests tied to the world: biome, reputation and faction state shape which quests appear — see [design/quests.md](design/quests.md).
 
 ### Adventurers
@@ -38,14 +38,14 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B15 Relationships (friendships, rivalries, romances) feeding morale and who teams up — see [design/creature/bonds-history.md](design/creature/bonds-history.md).
 - B16 Injuries that need infirmary recovery, beyond lost HP — see [design/creature/condition.md](design/creature/condition.md).
 - B17 Needs-lite drives (morale, stamina, greed, ambition) behind autonomous choices — not survival needs.
-- B18 Aging and retirement: veterans retire, become trainers, or die of old age.
+- B18 Aging and retirement: veterans retire, become trainers, or die of old age. Decide the in-game year's length first: at one tick per hour and 10 ticks per second, a 365-day year lasts about 15 minutes at 1× and a 30-year career about 7 hours.
 - B19 Fame per adventurer: famous ones attract better quests and recruits; earned titles.
 - B20 The player hires newcomers who appear at the tavern.
 
 ### Combat & economy
 
 - B21 Monsters with stats and abilities, and boss encounters; the origin of themed loot.
-- B22 Push deeper or retreat mid-run, driven by traits and current HP.
+- B22 Push deeper or retreat mid-run, driven by traits and current HP — designed in [design/expedition.md](design/expedition.md).
 - B23 Loot tables with equipment, gold, materials and rare artifacts — see [design/items.md](design/items.md).
 - B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
 - B25 Cost of living: adventurers pay upkeep, so money becomes a need — see [design/economy.md](design/economy.md).
@@ -63,5 +63,5 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 
 - B30 Charts of the guild over time.
 - B31 A 2D map view with adventurers moving between locations (engine canvas renderer).
-- B32 A grid battle visualizer for individual dungeon runs.
+- B32 A battle view that replays a fight from its action log, showing the two ranks; any movement is for show only — see [design/expedition.md](design/expedition.md).
 - B33 Item rarity in the UI once items carry it — see [design/items.md](design/items.md).

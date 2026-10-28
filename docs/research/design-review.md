@@ -111,32 +111,6 @@ zero-player game the observer surface *is* the game.
   from the same ranking, so leaving the tab running for hours stays worth it.
 - Make "Observability & stories" an axis with its own north star.
 
-### R4 — One clock for a sword swing and a generation
-
-Ticks are the only clock ([roadmap.md](../roadmap.md)). [combat.md](../design/combat.md)
-already keeps the fight behind a seam ("a deeper, blow-by-blow version can replace it
-later without changing how quests, rewards, or the rest of the world work"), and aims
-for moment-to-moment fights with cooldowns, watchable on a grid. Adventurers are meant
-to age, retire and, one day, leave lineages
-([identity.md](../design/creature/identity.md), B18). Two things stay unfixed: what one
-tick is (B11 maps ticks to days and hours but fixes no ratio), and whether a
-blow-by-blow fight spends world ticks. If it does, a tick has to be a combat moment and
-a career spans hundreds of millions of ticks; if a tick is an hour, a fight cannot
-spend them.
-
-**Recommendation.**
-
-- Make explicit what combat.md's seam already leans toward: a fight is atomic. It
-  resolves to completion inside one world step, seeded from
-  the world's RNG, with its action log kept for the battle viewer to replay (R12). Its
-  rounds order actions within that step the way systems already run in a fixed order
-  within one step; they are not a second clock the world reads, so "ticks are the only
-  clock" holds unchanged.
-- Fix the world tick and, from it, the real-time length of a generation: the main
-  pacing number of a zero-player game. For example, one tick per in-game hour at 10
-  ticks per second makes a year last about 15 real minutes and a 30-year career about
-  7 hours at 1×.
-
 ## Creatures
 
 ### R5 — The decision brain needs a sharpness control and an honest "why"
@@ -200,21 +174,6 @@ fame around.
   converge on the same profile. Drive it with events of both signs (betrayal, trauma,
   a rescue) so it diversifies.
 
-### R8 — Death leaves no room for anyone to act
-
-At 0 HP a creature dies on the spot ([condition.md](../design/creature/condition.md)).
-Altruism owns "who to heal or protect, vs saving yourself", and bonds feed "protect or
-heal a friend first", so creatures can act while an ally is still standing. At 0 HP
-the story stops on the spot: there is no rescue and no carrying the fallen home, and
-the moment richest in story offers nobody a choice.
-
-**Recommendation.** A downed state between alive and dead: at 0 HP a creature falls,
-and dies only after a delay or further harm unless someone stabilises or carries it.
-That is a choice weighed by Altruism, Bravery and the bond, at a real cost to the
-rescuer. Its outcomes feed everything downstream: lasting injuries, a bond swing
-("saved by her rival"), a deed. Death stays permanent; it becomes something the others
-can act on.
-
 ### R9 — Monsters: persistent or disposable?
 
 Monsters share the creature model so that, for instance, a cowardly monster can flee
@@ -237,30 +196,6 @@ pays off, and it gives the storyteller (R1) its most personal instrument.
 
 ## Quests & combat
 
-### R10 — The expedition is undesigned, and it is the hub
-
-[quests.md](../design/quests.md) designs where quests come from;
-[combat.md](../design/combat.md) designs the fight. Nothing designs what happens between
-leaving and coming home, yet most of the creature model waits on it:
-
-- the profession skills (Herbalism, Lockpicking, Stealth, Searching, Insight) and the
-  Roll and Gate read modes ([skills.md](../design/creature/skills.md)) need checks to
-  read them;
-- the central bonds example, "I took the hit ← the trap sprang ← the Rogue failed the
-  check" ([bonds-history.md](../design/creature/bonds-history.md)), is an expedition
-  event;
-- pushing deeper or retreating (B22) is an expedition decision;
-- Stamina's reader waits on the activity systems
-  ([condition.md](../design/creature/condition.md));
-- the quest kinds (dungeon, escort, gather, bounty, retrieve) only differ if their
-  stages differ.
-
-**Recommendation.** Design the expedition as a sequence of stages generated from the
-quest kind and location (travel, hazards, checks, fights, finds, decisions to press on
-or turn back), each emitting events shaped `{ cause, actor, affected, stakes }`. It
-deserves its own design doc in the Quests axis, written before skills or bonds are
-built, since both read its events.
-
 ### R11 — Autonomous parties need a formation protocol
 
 The design moves party choice from the guild to the adventurers ([quests.md](../design/quests.md):
@@ -277,20 +212,6 @@ contract (Diligence, Curiosity, Bravery) founds a party, invites by role need an
 bonds, and each invitee accepts or declines by its own scores. Parties that do well
 together persist as *companies* with a name and a shared history. Companies give
 "party need" a meaning, give bonds a home, and give the watcher a unit to follow (R3).
-
-### R12 — Decide whether position is mechanics or spectacle
-
-The combat north star includes positioning on a grid ([combat.md](../design/combat.md)).
-In an autonomous sim most fights are never watched. What produces stories is the
-individual action: who struck whom, who shielded whom, who fled, and why. Positioning
-mostly produces spectacle, at a high cost: a grid and pathing for every fight of
-100–200 adventurers, and abilities authored with spatial rules for every archetype.
-
-**Recommendation.** Make the fight an action-level simulation (actors, targets,
-abilities, statuses, reasons) without space, and have the battle viewer (B32) animate
-its action log with cosmetic positions. Add spatial rules only where a
-story-producing decision needs them (stepping between an ally and a monster). The
-viewer then animates a log rather than re-running a fight, which also suits R4.
 
 ## Economy & items
 
@@ -400,9 +321,9 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 - **New axes for the catalog:** World pressure (R1) and Observability & stories (R3);
   the guildmaster (R2) inside Guild & facilities.
 - **Designed before they are built on:**
-  - the expedition (R10) and party formation (R11), before skills, personality-driven
-    questing or bonds, since they produce the events those systems read;
-  - the tick unit (R4), before aging or deeper combat;
+  - party formation (R11), before skills, personality-driven questing or bonds, since
+    with the expedition ([expedition.md](../design/expedition.md)) it produces the
+    events those systems read;
   - the money and item loops (R13, R14), before cost of living, the priced market or
     the forge;
   - the story ranking (R3), alongside bonds, which multiply the chronicle's volume.
@@ -411,12 +332,8 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 
 - A storyteller-style pacing force, and how far it may steer (R1).
 - A guildmaster agent for the guild's decisions (R2).
-- The tick unit and the real-time length of a generation (R4).
 - Renown derived with recency instead of accumulated (R6).
-- A downed state before death, which changes condition.md's "0 HP → permanent death"
-  (R8).
 - Monsters: disposable, persistent, or two tiers (R9).
-- Fight positions: mechanics or cosmetic (R12).
 - "No unexplained vanishing" in place of "no vanishing" for items (R14), which changes
   a [decisions.md](../decisions.md) entry.
 - Demand-side valuation in place of scarcity for item worth (R15).
