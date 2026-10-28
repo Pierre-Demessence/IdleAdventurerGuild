@@ -1,6 +1,6 @@
 # F1 F2 F4 Simulation restructure
 
-Status: R5 done; next open item R6 (remaining methods move to src/sim/systems/).
+Status: R6 done; next open item R7 (docs).
 
 ## Goal
 
@@ -105,7 +105,7 @@ Source: findings F1, F2 and F4 (state grouping) in
   `shop.test.ts` builds views with a small local helper, expectations unchanged. Verify: lint,
   build, tests, golden unchanged.
   Visible after: nothing: refactor. Needs you: nothing.
-- [ ] **R6 Systems.** Move the remaining methods into `src/sim/systems/*.ts` as `SimSystem`
+- [x] **R6 Systems.** Move the remaining methods into `src/sim/systems/*.ts` as `SimSystem`
   functions; `simulation.ts` keeps only constructor, `tick`, `step()`, `snapshot()`. Verify:
   lint, build, tests, golden unchanged, criteria 4 and 8.
   Visible after: nothing: refactor. Needs you: nothing.

@@ -68,6 +68,9 @@ export interface SimContext {
   readonly rng: RandomFn;
 }
 
+/** One phase of a tick: a plain function over the state, run in the order `Simulation` lists. */
+export type SimSystem = (state: SimState, ctx: SimContext) => void;
+
 /** Builds an empty world with the sim's components registered in a fixed order. */
 export function createSimState(): SimState {
   const world = new EcsWorld();
