@@ -4,7 +4,7 @@ import type { RosterSnapshot } from '../sim/snapshot.ts';
 import { signal } from '@preact/signals';
 
 import { attachConsoleObserver } from '../observers/console-observer.ts';
-import { SimDriver } from '../sim/driver.ts';
+import { SimDriver } from '../runtime/driver.ts';
 import { Simulation } from '../sim/simulation.ts';
 
 const REFRESH_MS = 200;

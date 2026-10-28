@@ -19,24 +19,30 @@ lint + build + tests, not browser runs.
   randomness flows through the single seeded RNG owned by `Simulation`
   (`makeSeededRng`). Never call `Math.random()` in `src/sim/`.
 - **No DOM / timers in the sim core.** `Simulation` must run in Node/tests
-  unchanged. Timers live only in drivers (`src/sim/driver.ts` is the one timer user
-  in `src/sim/`), and the DOM only in observers, the UI and the entry
-  (`src/main.tsx`).
+  unchanged. Timers live only in drivers under `src/runtime/`, and the DOM only in
+  observers, the UI and the entry (`src/main.tsx`).
+- **Enforced by lint.** The ESLint override `iag/sim-core` in `eslint.config.ts`
+  enforces both rules above for `src/sim/`: it bans `Math.random`, wall-clock, timer,
+  DOM and I/O globals, and imports of UI libraries, `ui/`, `observers/`, `runtime/`
+  and `main.tsx`.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time. Drivers
   decide when to call it; the sim never reads wall-clock time.
 - **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
-  the simulation), it never imports `@pierre/ecs`, nor a sim module that
-  transitively pulls it in; engine-free sim data such as `ARCHETYPES` is fine. That
-  is why `src/ui/format.ts` keeps its own display labels instead of reusing
-  `questLabel()`.
+  the simulation), it never imports `@pierre/ecs` (types included),
+  `sim/simulation` or `runtime/`, and imports other sim modules as types only,
+  except the engine-free `sim/snapshot`, `sim/chronicle`, `sim/config` and
+  `sim/character/archetypes`. That is why `src/ui/format.ts` keeps its own display
+  labels instead of reusing `questLabel()`. The ESLint override `iag/ui-boundary` in
+  `eslint.config.ts` enforces this; a new engine-free sim module the UI needs as a
+  value goes on its allow-list.
 
 ## Key paths
 
 - `src/sim/simulation.ts` — the core; owns world, RNG, tick counter, Chronicle,
   and `snapshot()` (the engine-free view the UI reads).
-- `src/sim/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
+- `src/runtime/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
 - `src/sim/chronicle.ts` — narrated event log (primary observability surface).
   Every entry carries a `kind` (`adventurer | combat | economy | guild | quest`)
   that observers can filter or colour by. The set mirrors the design axes, and

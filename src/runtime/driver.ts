@@ -1,4 +1,4 @@
-import type { Simulation } from './simulation.ts';
+import type { Simulation } from '../sim/simulation.ts';
 
 import { FixedIntervalTickSource } from '@pierre/ecs/modules/tick';
 
