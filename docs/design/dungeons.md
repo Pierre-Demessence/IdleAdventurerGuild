@@ -184,8 +184,9 @@ seed.
 
 - **The numbers:** how long a room stays quiet, how deep dungeons go, how pay scales
   with depth.
-- **Where dungeons come from:** how often the guild learns of a new one, and how many
-  uncleared ones exist at once, until world events and the world map decide it.
+- **Where dungeons come from:** the guild learns of new ones as windfalls the world
+  sends ([world-pressure.md](world-pressure.md)); how often, and how many uncleared
+  ones exist at once, wait on its numbers and the world map.
 - **How many parties may hold one contract,** and how the board keeps a handful of
   contracts open when they no longer leave it once taken.
 - **Retrievals:** whether a retrieval contract is raced like a bounty, since the thing
@@ -206,3 +207,5 @@ seed.
 - Each adventurer holds what it saw, and reporting to the guild is a choice: a greedy
   party keeps a vault to itself and comes back for it first.
 - Parties that meet inside a dungeon help, race or rob each other.
+- A dungeon that overflows, its monsters spilling onto the roads, as a world crisis
+  ([world-pressure.md](world-pressure.md)).

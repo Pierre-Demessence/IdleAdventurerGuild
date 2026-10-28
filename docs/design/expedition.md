@@ -384,7 +384,7 @@ a fight by reading its log, never by rolling it again.
 ## Where it's headed
 
 - The world map supplies each quest's location, terrain and real distance.
-- World events and notable monsters shape what a stage meets, since stage content
-  rolls on entry.
+- World events ([world-pressure.md](world-pressure.md)) and notable monsters shape
+  what a stage meets, since stage content rolls on entry.
 - Rescue and recovery outside dungeons, once the world map gives every place a memory.
 - A battle view replays any fight from its log.

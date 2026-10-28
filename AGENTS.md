@@ -133,6 +133,8 @@ lint + build + tests, not browser runs.
   quest's journey, the lasting dungeons it explores and who sets out on it, for the
   Quests axis. `design/renown.md` designs fame and rank for adventurers, companies
   and the guild, shared by the Adventurers and Quests axes.
+  `design/world-pressure.md` designs the storyteller that paces world events, for the
+  planned World pressure axis.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
 - `docs/research/` — reviews and research awaiting decisions; deleted once decided.

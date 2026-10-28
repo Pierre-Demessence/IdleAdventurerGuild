@@ -6,8 +6,8 @@ whether it is built yet, and a link to its full design doc once one exists.
 
 - **Built axes** have a `design/<axis>.md` with their current behaviour and where they
   are headed.
-- **Planned axes** have no doc yet — they graduate to one when a [slice](../roadmap.md)
-  builds their first abstraction.
+- **Planned axes** have no doc until they are designed; a drafted doc stays marked
+  "not implemented" until a [slice](../roadmap.md) builds its first abstraction.
 - Granular, unfiltered ideas that feed these axes live in the [backlog](../backlog.md);
   the order we build them in lives in the [roadmap](../roadmap.md).
 
@@ -36,3 +36,4 @@ around player input.
 | Monsters | Planned | Encounters as real stat-bearing foes and bosses with their own tricks — and the origin of themed loot | — |
 | Guild &amp; facilities | Planned | Training yard, infirmary, tavern, forge, and library that passively buff the roster and gate progression | — |
 | World map | Planned | A spatial world with travel time, biomes, and territory that quests pin to | — |
+| World pressure | Planned · drafted, not implemented | A world that never settles — crises, windfalls and shifts in a rhythm of build-up, crisis and aftermath, sized to the guild, so a long run rises, falls and recovers | [world-pressure.md](world-pressure.md) |

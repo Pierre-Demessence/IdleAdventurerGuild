@@ -112,9 +112,15 @@ work it has done lately.**
   already done, or comes home with it after another party has fulfilled the contract,
   is paid nothing and charged nothing; its notable deeds still count if they were
   firsts. Turning back is a failure whatever other parties do.
+- **Leaving a crisis unanswered.** Each step a world crisis climbs because nobody
+  answered it ([world-pressure.md](world-pressure.md)) charges the guild alone, as a
+  failed contract at the crisis's rank, since nobody took the work. It counts as one
+  failed contract wherever the guild's failures count, its track record included. An
+  ordinary contract nobody takes costs nothing: its pay rises until someone does
+  ([quests.md](quests.md)).
 
-Only contracts can fail. A trip with no contract has nothing to fail: turning back
-from a treasure hunt costs no fame.
+Besides a crisis left unanswered, only contracts can fail. A trip with no contract has
+nothing to fail: turning back from a treasure hunt costs no fame.
 
 ### How much, and to whom
 
@@ -223,7 +229,10 @@ falling one loses them.
 - **The guild's own contracts are never withheld.** Rescue, search and recovery are
   the guild looking after its people, not work the world entrusts to it. Like every
   contract, they carry the rank of the place they point at, which sets their worth.
-  Every other contract follows the limit, obstacle contracts included.
+- **Neither are a crisis's.** In a world crisis the world asks whoever is there, so its
+  contracts are posted at their rank whatever the limit
+  ([world-pressure.md](world-pressure.md)); the rank gate still keeps weaker parties
+  away. Every other contract follows the limit, obstacle contracts included.
 - **A hero can outgrow its guild.** An adventurer two ranks above the guild finds
   nothing on the board at its own rank. It can still lead the guild's hardest
   contracts, and the fame they bring lifts the guild.
@@ -311,6 +320,9 @@ peak; fame is recomputed from the record.
   to whoever led, and half to the company and to the guild. Breaking ranks is a
   failure even when the party succeeds; losing the race home is not. Fame never drops
   below nothing.
+- **Only a crisis punishes neglect:** each step a world crisis climbs unanswered costs
+  the guild alone, as a failed contract; an ordinary contract nobody takes costs
+  nothing.
 - **No floor:** a legend fades to F, and its record keeps its peak rank for the
   watcher.
 - **One record, three readers:** adventurers, companies and the guild read the same
@@ -325,7 +337,7 @@ peak; fame is recomputed from the record.
 - **The guild's rank caps the board at one rank above it.** When it falls, contracts
   above the limit that nobody holds leave the board, and held ones stay with their
   holders until they come home. The guild's own rescue, search and recovery contracts
-  are never withheld.
+  are never withheld, and neither are a world crisis's.
 
 ## Open questions
 
@@ -336,8 +348,6 @@ peak; fame is recomputed from the record.
 - **Whether fame changes what adventurers want:** Diligence owns how hard a creature
   chases fame ([personality.md](creature/personality.md)), so a driven hero whose
   rank is slipping may take harder work to win it back.
-- **Whether neglect costs the guild:** a bounty nobody takes for a season, a village
-  left to its fate.
 - **Whether losing adventurers costs the guild renown,** beyond the contracts they
   failed.
 

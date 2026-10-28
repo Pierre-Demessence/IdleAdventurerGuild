@@ -30,39 +30,6 @@ watching: stories that emerge on their own and can be found.
 
 ## The whole game
 
-### R1 — Nothing keeps the world out of equilibrium
-
-Per-creature ceilings are fine. Skills level off at 100, attributes stop at species
-caps and class levels cap around 10–20 ([identity.md](../design/creature/identity.md)),
-and death, aging and recruitment reset all of them with each generation. The problem is
-what never dies. The guild only accumulates item stock (R14) and gold (R13), and the
-pool of authored uniques only empties (R16). Its renown fades and falls with failed
-contracts ([renown.md](../design/renown.md)), but only through the guild's own
-results: a guild that keeps succeeding holds the top rank, the board offers the top
-contracts forever, and the world has no reason to change.
-World events (B29) and rival guilds (B28) are listed as ideas, but nothing designs them
-to answer the guild's situation.
-
-A self-running sim settles into a steady state, and with no player to disturb it, a
-steady state is the end of the stories. The design has rich mechanics for single
-moments and none for the *shape of a long run*: rise, crisis, decline, recovery.
-
-**Recommendation.**
-
-- Give the guild a leadership that changes (R2).
-- Add a pacing force, a *storyteller* in the RimWorld sense: a seeded, deterministic
-  rule that reads the guild's recent state (prosperity, losses, quiet stretches) and
-  schedules world events in a rhythm of build-up, crisis and aftermath, scaled to that
-  state. It must be a rhythm, not a thermostat: a force that only pushes back against
-  prosperity pins the guild at one level, which is the steady state again. World
-  events, notable monsters (R9) and rival guilds become its instruments.
-- The storyteller sits in tension with "stories come from creatures making their own
-  choices" ([creature-model.md](../design/creature-model.md)). Keep it to setting the
-  stage, meaning what the world sends at the guild; every response stays a creature's
-  choice.
-- Make it an axis in the [catalog](../design/index.md) ("World pressure"): it is the
-  system that decides what hour ten of a run looks like.
-
 ### R2 — The guild has no mind
 
 Every creature gets a decision brain, but the guild as an institution also decides
@@ -78,10 +45,11 @@ story, or the choice of an agent.
 all): drawn from the veterans, so retirement (B18, "become trainers") gains a top
 rung, and deciding through the same brain with personality weights. A greedy
 guildmaster raises the cut and builds the forge first; an altruistic one builds the
-infirmary. Succession on death or retirement creates eras the chronicle can name
-(R1). It also prepares player levers: each one is already a scored decision with a
-defined menu, and a future player replaces the guildmaster instead of bolting controls
-onto the sim.
+infirmary. Succession on death or retirement creates eras the chronicle can name,
+beside the arcs the world sends ([world-pressure.md](../design/world-pressure.md)). It
+also prepares player levers: each one is already a scored decision with a defined
+menu, and a future player replaces the guildmaster instead of bolting controls onto
+the sim.
 
 ### R3 — At 100–200 adventurers the stories drown
 
@@ -178,7 +146,8 @@ survives a fight, is promoted to a *notable*: named, persistent, with its own hi
 and renown. It becomes the origin of a bounty that grows out of the world
 ([quests.md](../design/quests.md)); its victims' friends are the likeliest volunteers;
 its death is where items.md's named foes drop their uniques (R16). This is where the one-model rule
-pays off, and it gives the storyteller (R1) its most personal instrument.
+pays off, and it gives the storyteller
+([world-pressure.md](../design/world-pressure.md)) its most personal instrument.
 
 ## Quests & combat
 
@@ -287,8 +256,8 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 
 ## Consequences for the order of work
 
-- **New axes for the catalog:** World pressure (R1) and Observability & stories (R3);
-  the guildmaster (R2) inside Guild & facilities.
+- **New axes for the catalog:** Observability & stories (R3); the guildmaster (R2)
+  inside Guild & facilities.
 - **Designed before they are built on:**
   - the money and item loops (R13, R14), before cost of living, the priced market or
     the forge;
@@ -296,7 +265,6 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 
 ## Open decisions
 
-- A storyteller-style pacing force, and how far it may steer (R1).
 - A guildmaster agent for the guild's decisions (R2).
 - Monsters: disposable, persistent, or two tiers (R9).
 - "No unexplained vanishing" in place of "no vanishing" for items (R14), which changes

@@ -52,6 +52,9 @@ guild has earned the reputation to be trusted with them.
 - Contracts that change on the board. One that nobody takes pays more the longer it
   waits, until someone bites. One that party after party fails is raised in rank, so
   the rank gate keeps weaker parties away, and it pays as its new rank does.
+- World events that bring crises, windfalls and shifts to the board in a rhythm,
+  sized to the guild: a crisis climbs from step to step toward the guild's door unless
+  parties hold it off, until one slays it (see [world-pressure.md](world-pressure.md)).
 - A world map that quests are pinned to (see the [axis catalog](index.md)).
 - Reputation shaping which quests appear: the guild's rank caps the board at one rank
   above it, and when the guild falls, the contracts above its new limit that nobody
