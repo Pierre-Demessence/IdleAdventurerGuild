@@ -4,7 +4,7 @@ Everything not done. One line each; a slice tag (`[S5]`) when scheduled. Work th
 becomes real moves into a plan in `docs/plans/`; the build order lives in
 [roadmap.md](roadmap.md).
 
-Next ID: B37
+Next ID: B40
 
 ## Bugs & balance
 
@@ -27,7 +27,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 ### World & structure
 
 - B9 The guild as a persistent hub with reputation and facilities (training yard, infirmary, tavern, forge, library) that passively buff the roster and gate progression.
-- B10 A world map of locations (dungeons, wilds, towns, ruins) with danger tier and biome; an abstract graph or list first, not a tile grid, to stay cheap at 100–200 agents.
+- B10 A world map of locations (dungeons, wilds, towns, ruins) with danger tier and biome; an abstract graph or list first, not a tile grid, to stay cheap at 100–200 agents. Dungeons are designed as lasting places in [design/dungeons.md](design/dungeons.md).
 - B11 Show the in-world day and hour (one tick is one hour, see [roadmap.md](roadmap.md)), and check that the per-tick rates read sensibly as hourly (rest healing, recruitment chance, quest travel) — `src/sim/config.ts`, `rollQuest`.
 - B12 Quests tied to the world: biome, reputation and faction state shape which quests appear — see [design/quests.md](design/quests.md).
 
@@ -50,7 +50,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
 - B25 Cost of living: adventurers pay upkeep, so money becomes a need — see [design/economy.md](design/economy.md).
 - B35 Replaced gear is kept or sold, never given away: an adventurer who replaces an item, bought or looted, either carries the old one or sells it. Today a purchase puts the old item on the shelf for nothing, a looted upgrade sells it, and nobody carries spares; needs a carried inventory and a keep-or-sell choice (greed, see [design/creature/personality.md](design/creature/personality.md)) — `buyAndEquip` and `keepLoot` in `src/sim/systems/economy.ts`, `equip` in `src/sim/creature.ts`, `shouldKeepLoot`.
-- B36 A fallen adventurer's gold and gear stay where they fell, as loot a later party can find; today the gold vanishes with the entity and the gear goes back on the guild shelf. Needs a place that holds loot between quests (see B10) — `removeAdventurer` in `src/sim/systems/recruitment.ts`.
+- B36 A fallen adventurer's gold and gear stay where they fell, as loot a later party can find; today the gold vanishes with the entity and the gear goes back on the guild shelf. Needs a place that holds loot between quests (see B10); designed for dungeons in [design/dungeons.md](design/dungeons.md) — `removeAdventurer` in `src/sim/systems/recruitment.ts`.
 
 ### Emergent life
 
@@ -58,6 +58,9 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B27 Inter-adventurer conflict: duels, rival guilds, factions.
 - B28 Several guilds competing on one world map.
 - B29 World events (invasions, festivals, plagues) shifting quest availability.
+- B37 Trips adventurers start on their own, without a contract: training on a known dungeon's refilling floors, hunting its treasure, exploring (Diligence, Greed, Curiosity) — see [design/dungeons.md](design/dungeons.md). Comes with personality-driven questing.
+- B38 Knowledge per adventurer: each one holds what it saw, and reporting it to the guild is a choice, so a greedy party can keep a vault to itself and come back for it first — see [design/dungeons.md](design/dungeons.md).
+- B39 Parties that meet inside a dungeon help, race or rob each other — see [design/dungeons.md](design/dungeons.md).
 
 ### Observability
 

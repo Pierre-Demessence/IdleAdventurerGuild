@@ -50,6 +50,10 @@ between each two.
 - **Each stage's content is rolled when the party enters it:** which foes, which trap,
   what lies in the side chamber. Rolling late lets the world as it is *then* shape what
   the party meets.
+- **In a dungeon, the route is the dungeon's own layout,** and a room holds what the
+  dungeon remembers: a room cleared days ago is still quiet, a vault another party
+  opened is empty ([dungeons.md](dungeons.md)). The party and the watcher see only the
+  floors the guild knows of.
 - **The way home is the way back.** A party that turns back walks home the distance it
   has covered, through the same terrain; one that completes the objective walks the
   full distance home. The return has its own nights and its own ambushes.
@@ -97,7 +101,7 @@ skill registry: a new kind is a new row, not new rules.
 
 | Kind | Route | Objective | Leans on |
 | --- | --- | --- | --- |
-| **Clear a dungeon** | travel to the site, then rooms of fights, hazards and finds; optional deeper levels past the objective | the last room's boss | combat, Searching, Lockpicking |
+| **Explore a dungeon** | travel to the site, then floor by floor through its rooms of fights, hazards and finds ([dungeons.md](dungeons.md)); floors past the objective are optional | the next unknown floor, or the boss of the deepest one | combat, Searching, Lockpicking |
 | **Escort** | long travel, few hazards, frequent ambushes | reach the destination with the client alive | Perception, covering the client |
 | **Gather** | travel into the wilds, then search for patches until the contract's quantity is gathered | the last patch harvested | Herbalism |
 | **Hunt a bounty** | travel, then follow the quarry's trail (finds that take hours, repeated until found) | the fight with the quarry, which may flee and send the party back to the trail | Searching, Insight (asking locals) |
@@ -189,7 +193,8 @@ state:
   and an event every remaining member appraises. A member who flees a fight rejoins the
   party if it wins, and walks home alone if it loses.
 - **Turning back before the objective fails the quest,** and the party keeps what it
-  found. Turning back after it is simply going home with the contract done.
+  found and still reports what it saw. Turning back after it is simply going home with
+  the contract done.
 
 ### Downed, rescued, carried or left
 
@@ -213,11 +218,15 @@ on. One clock decides it:
   may cover it instead, a choice of Altruism and the bond: foes must strike the
   coverer first, and covering moves the ally to the front rank if the fallen lies
   there.
-- **Left behind is dead.** A downed creature that nobody carries when the party moves
-  on dies where it lies, stabilised or not, since it cannot walk home alone. Each
-  member who could have carried it and didn't is recorded as a choice of its own.
+- **Left behind is dead, except in a dungeon.** A downed creature that nobody carries
+  when the party moves on dies where it lies, since it cannot walk home alone. In a
+  dungeon, one that was stabilised lies where it was left until its room refills and
+  the newcomers find it, and its rescue becomes a contract ([dungeons.md](dungeons.md));
+  there, it counts as left behind once the party leaves the dungeon without it.
+  Each member who could have carried it and didn't is recorded as a choice of its own.
 - **A wipe,** with every member downed or fled, ends the expedition: nobody is left to
-  carry the downed, so they die where they lie, and any who fled carry the news home.
+  carry the downed, so they are left behind as above, and any who fled carry the news
+  home.
 
 ### Stamina, Morale and recovery
 
@@ -289,6 +298,7 @@ warmly.
 | **Bonds** ([bonds-history.md](creature/bonds-history.md)) | each party member appraises the events it witnessed, those that landed on it hardest, walking back the cause chain |
 | **History** | high-stakes deeds (a boss slain, a friend carried home, a unique found) and the quest's outcome as the final event |
 | **Condition** ([condition.md](creature/condition.md)) | harm, pool changes, statuses gained and cleared |
+| **The guild's map** ([dungeons.md](dungeons.md)) | what returning members saw in a dungeon: floors, rooms, obstacles, the fallen |
 | **The chronicle** | stage outcomes and high-stakes events (below) |
 | **A battle view** | each fight's action log, to replay |
 
@@ -316,9 +326,10 @@ once a battle view exists.
 
 ## Expeditions and determinism
 
-The skeleton rolls at departure and each stage's content on entry, both from the
-world's single seeded RNG, as do every check, ambush, fight and the noise in every
-choice. An expedition therefore replays identically from a seed. A battle view replays
+The skeleton rolls at departure and each stage's content on entry (a dungeon rolls its
+own, see [dungeons.md](dungeons.md)), both from the world's single seeded RNG, as do
+every check, ambush, fight and the noise in every choice. An expedition therefore
+replays identically from a seed. A battle view replays
 a fight by reading its log, never by rolling it again.
 
 ## Design decisions
@@ -329,7 +340,8 @@ a fight by reading its log, never by rolling it again.
   it, and its log is kept for replay.
 - **A route of stages of five closed types** (Travel, Camp, Hazard, Encounter, Find),
   with the objective a role, not a type.
-- **The skeleton is fixed at departure; content rolls on entry.**
+- **The skeleton is fixed at departure; content rolls on entry,** except in a dungeon,
+  whose layout and contents are the dungeon's own.
 - **Quest kinds are route templates** in a data table.
 - **Every check reads its skill as a Roll, a Gate or a Modifier,** or Roll then
   Modifier for gathering; crossing rough ground is not a check.
@@ -340,7 +352,8 @@ a fight by reading its log, never by rolling it again.
 - **The leader decides whether to press on; a member can break ranks** and go home
   alone.
 - **0 HP downs a creature,** which dies to further harm or after a few hours;
-  stabilising stops that clock and carrying pauses it. A creature left behind dies.
+  stabilising stops that clock and carrying pauses it. A creature left behind dies,
+  unless it was stabilised inside a dungeon.
 - **One event shape,** `{ cause, actor, affected, stakes }` plus the roll or the reason;
   **cause chains live within one expedition.**
 - **The expedition log keeps everything; the chronicle prints stage outcomes and
@@ -362,7 +375,8 @@ a fight by reading its log, never by rolling it again.
   turns back.
 - **Night marches:** whether a party may push through the night (Diligence against
   Stamina) or always camps.
-- **What remains where a creature fell:** its body and gear.
+- **What remains where a creature fell outside a dungeon:** its body and gear, which
+  wait on the world map to give roads and wilds a memory.
 - **How long a finished expedition's log is kept,** once its deeds and bond changes are
   recorded.
 - **Downed monsters:** finished, spared or left to flee; part of the monsters'
@@ -373,6 +387,5 @@ a fight by reading its log, never by rolling it again.
 - The world map supplies each quest's location, terrain and real distance.
 - World events and notable monsters shape what a stage meets, since stage content
   rolls on entry.
-- The gear of fallen adventurers becomes the subject of retrieval quests, and a
-  stabilised creature left behind might one day survive to be rescued.
+- Rescue and recovery outside dungeons, once the world map gives every place a memory.
 - A battle view replays any fight from its log.

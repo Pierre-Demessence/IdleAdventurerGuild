@@ -37,6 +37,12 @@ guild has earned the reputation to be trusted with them.
 
 - Expeditions of stages (travel, camps, hazards, fights, finds) with choices to press
   on or turn back, in place of one clash (see [expedition.md](expedition.md)).
+- Dungeons as lasting places that contracts point at, explored floor by floor with
+  their depth unknown (see [dungeons.md](dungeons.md)).
+- Contracts that stay on the board until fulfilled: several parties can hold the same
+  dungeon, bounty or gathering contract at once, the first to fulfil it is paid, and
+  the others keep what they found. An escort stays one party's, since its client is
+  one.
 - A world map that quests are pinned to (see the [axis catalog](index.md)).
 - Reputation and factions shaping which quests appear.
 - Friendships and rivalries shaping who teams up.
