@@ -16,7 +16,7 @@ describe('xpForLevel', () => {
 
 describe('deriveCombat', () => {
   it('yields positive integer combat stats', () => {
-    const combat = deriveCombat('warrior', { dex: 6, int: 3, str: 12, vit: 10 }, 3);
+    const combat = deriveCombat({ archetype: 'warrior', level: 3, stats: { dex: 6, int: 3, str: 12, vit: 10 } });
     for (const value of Object.values(combat)) {
       expect(Number.isInteger(value)).toBe(true);
       expect(value).toBeGreaterThan(0);
@@ -24,8 +24,8 @@ describe('deriveCombat', () => {
   });
 
   it('scales maxHp with vitality and level', () => {
-    const low = deriveCombat('warrior', { dex: 5, int: 5, str: 5, vit: 5 }, 1);
-    const high = deriveCombat('warrior', { dex: 5, int: 5, str: 5, vit: 12 }, 5);
+    const low = deriveCombat({ archetype: 'warrior', level: 1, stats: { dex: 5, int: 5, str: 5, vit: 5 } });
+    const high = deriveCombat({ archetype: 'warrior', level: 5, stats: { dex: 5, int: 5, str: 5, vit: 12 } });
     expect(high.maxHp).toBeGreaterThan(low.maxHp);
   });
 });

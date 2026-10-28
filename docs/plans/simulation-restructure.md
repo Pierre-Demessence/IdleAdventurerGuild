@@ -1,6 +1,6 @@
 # F1 F2 F4 Simulation restructure
 
-Status: R1 done; next open item R2 (`deriveCombat` input object).
+Status: R2 done; next open item R3 (`SimState` and `SeededRng`).
 
 ## Goal
 
@@ -90,7 +90,7 @@ Source: findings F1, F2 and F4 (state grouping) in
   files from the current code with `npm test`; commit them with this plan. Verify: a second
   `npm test` passes and the files are unchanged.
   Visible after: nothing: test only. Needs you: nothing.
-- [ ] **R2 `deriveCombat` input object** (mechanical). `src/sim/character/derive.ts`, its six
+- [x] **R2 `deriveCombat` input object** (mechanical). `src/sim/character/derive.ts`, its six
   call sites in `simulation.ts`, `derive.test.ts`. Verify: lint, build, tests, golden unchanged.
   Visible after: nothing: refactor. Needs you: nothing.
 - [ ] **R3 `SimState` and `SeededRng`.** Add `src/sim/state.ts`; replace `Simulation`'s private

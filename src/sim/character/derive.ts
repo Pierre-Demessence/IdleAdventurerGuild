@@ -19,13 +19,21 @@ export interface CombatMods {
   readonly speed: number;
 }
 
+/** Everything `deriveCombat` reads; later inputs (attributes, statuses) add fields here. */
+export interface DeriveInput {
+  readonly archetype: Archetype;
+  readonly level: number;
+  readonly mods?: CombatMods;
+  readonly stats: Stats;
+}
+
 /**
  * SEAM: maps primary stats + level (+ optional gear mods) to the combat numbers
  * everything else reads. Deliberately a single pure function so the abstraction
  * can deepen (armor, resistances, crit) without touching callers. North star:
  * full derived-stat pipeline with equipment and status modifiers.
  */
-export function deriveCombat(archetype: Archetype, stats: Stats, level: number, mods?: CombatMods): CombatStats {
+export function deriveCombat({ archetype, level, mods, stats }: DeriveInput): CombatStats {
   return {
     attack: Math.round(stats[ARCHETYPES[archetype].attackStat] * 1.5 + level) + (mods?.attack ?? 0),
     defense: Math.round(stats.vit * 0.8 + stats.str * 0.4) + (mods?.defense ?? 0),

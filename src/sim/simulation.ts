@@ -104,7 +104,7 @@ export class Simulation {
       return [{
         activity: this.activity.get(id)?.state ?? 'idle',
         archetype: identity.archetype,
-        combat: deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id)),
+        combat: deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats }),
         equipment: { ...(this.equipment.get(id) ?? {}) },
         gold: this.wallet.get(id)?.gold ?? 0,
         hp: vitals.hp,
@@ -280,7 +280,7 @@ export class Simulation {
     if (!leveled)
       return;
     // A bigger HP pool from levelling heals by the increase, preserving wounds.
-    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
+    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
     const gain = Math.max(0, combat.maxHp - vitals.maxHp);
     vitals.maxHp = combat.maxHp;
     vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
@@ -328,7 +328,7 @@ export class Simulation {
     const progress = this.progress.get(id);
     if (!identity || !stats || !progress)
       return undefined;
-    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
+    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
     return combat.attack + combat.defense;
   }
 
@@ -479,7 +479,7 @@ export class Simulation {
     const vitals = this.vitals.get(id);
     if (!identity || !stats || !progress || !vitals)
       return;
-    const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
+    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
     const gain = Math.max(0, combat.maxHp - vitals.maxHp);
     vitals.maxHp = combat.maxHp;
     vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
@@ -494,7 +494,7 @@ export class Simulation {
       const vitals = this.vitals.get(id);
       if (!identity || !stats || !progress || !vitals)
         return [];
-      const combat = deriveCombat(identity.archetype, stats, progress.level, this.equipMods(id));
+      const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
       return [{ attack: combat.attack, defense: combat.defense, hp: vitals.hp, id }];
     });
 
@@ -562,7 +562,7 @@ export class Simulation {
 
   private spawnAdventurer(): EntityId {
     const rolled = rollAdventurer(this.rng);
-    const combat = deriveCombat(rolled.archetype, rolled.stats, 1);
+    const combat = deriveCombat({ archetype: rolled.archetype, level: 1, stats: rolled.stats });
     const id = this.world.spawn({
       name: 'adventurer',
       components: {
