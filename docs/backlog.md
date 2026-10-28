@@ -10,15 +10,15 @@ Next ID: B37
 
 - B1 Progress bars advance in visible chunks because the UI mirrors a snapshot every ~200 ms; the CSS transition only softens it. Interpolate between snapshots or drive fills off a continuous value — `MeterLine` in `src/ui/primitives/meter.tsx`.
 - B2 Chronicle rows are keyed by `tick` + index, so every drop-off from the sliding buffer re-creates all visible rows; give `ChronicleEntry` a monotonic `id` — `src/sim/chronicle.ts`, `Chronicle` view in `src/ui/views/chronicle.tsx`.
-- B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 5: 427 items after 20 000 ticks). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `Simulation.sellToGuild`.
+- B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 5: 427 items after 20 000 ticks). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `sellToGuild` in `src/sim/systems/economy.ts`.
 - B4 Long-run loot tuning: with no conjured stock, the shop depends entirely on quest success rate and `rollLoot`'s 50% drop chance — `src/sim/economy/items.ts`, `src/sim/config.ts`.
 
 ## Tests & tech debt
 
 - B5 Missing quest-loop tests: a death removes the adventurer, and wounds persist then heal through resting — `src/sim/simulation.test.ts`.
 - B6 Show who is on a quest: `QuestSnapshot` exposes `partySize` only; the quest detail needs a `party` field — `src/sim/snapshot.ts`, `QuestDetail` view.
-- B7 Adopt the engine `Scheduler` for `step()` once the ordered systems warrant a DAG instead of hand-ordered calls — `Simulation.step`.
-- B8 Save/load via `EcsWorld` `toJSON`/`loadJSON`, plus the non-ECS sim state (treasury, quest list, shop stock, equipment map, item-id counter) — `Simulation`.
+- B7 Adopt the engine `Scheduler` for `step()` once the ordered systems warrant a DAG instead of hand-ordered calls — `SYSTEMS` and `Simulation.step` in `src/sim/simulation.ts`.
+- B8 Save/load: `EcsWorld` `toJSON`/`loadJSON` (they preserve entity ids, so `Assignment.questId` and the equipment map keys stay valid) plus the rest of `SimState` (guild gold, quests completed and shelf, the ordered `roster` and `quests` lists, the equipment map as entries, `nextItemId`, `tick`), `Simulation`'s `SeededRng` state (`rng.state`, assigned back on load) and the Chronicle log. No save API exists yet; New game and load also need a session object instead of the module-level simulation in `src/ui/state.ts` — `src/sim/state.ts`, `Simulation`.
 
 ## Ideas
 
@@ -49,8 +49,8 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B23 Loot tables with equipment, gold, materials and rare artifacts — see [design/items.md](design/items.md).
 - B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
 - B25 Cost of living: adventurers pay upkeep, so money becomes a need — see [design/economy.md](design/economy.md).
-- B35 Replaced gear is kept or sold, never given away: an adventurer who replaces an item, bought or looted, either carries the old one or sells it. Today a purchase puts the old item on the shelf for nothing, a looted upgrade sells it, and nobody carries spares; needs a carried inventory and a keep-or-sell choice (greed, see [design/creature/personality.md](design/creature/personality.md)) — `Simulation.buyAndEquip`, `Simulation.keepLoot`, `shouldKeepLoot`.
-- B36 A fallen adventurer's gold and gear stay where they fell, as loot a later party can find; today the gold vanishes with the entity and the gear goes back on the guild shelf. Needs a place that holds loot between quests (see B10) — `Simulation.removeAdventurer`.
+- B35 Replaced gear is kept or sold, never given away: an adventurer who replaces an item, bought or looted, either carries the old one or sells it. Today a purchase puts the old item on the shelf for nothing, a looted upgrade sells it, and nobody carries spares; needs a carried inventory and a keep-or-sell choice (greed, see [design/creature/personality.md](design/creature/personality.md)) — `buyAndEquip` and `keepLoot` in `src/sim/systems/economy.ts`, `equip` in `src/sim/creature.ts`, `shouldKeepLoot`.
+- B36 A fallen adventurer's gold and gear stay where they fell, as loot a later party can find; today the gold vanishes with the entity and the gear goes back on the guild shelf. Needs a place that holds loot between quests (see B10) — `removeAdventurer` in `src/sim/systems/recruitment.ts`.
 
 ### Emergent life
 

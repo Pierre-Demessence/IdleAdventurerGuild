@@ -1,6 +1,6 @@
 # F1 F2 F4 Simulation restructure
 
-Status: R6 done; next open item R7 (docs).
+Status: finished, waiting for the user's review.
 
 ## Goal
 
@@ -109,7 +109,7 @@ Source: findings F1, F2 and F4 (state grouping) in
   functions; `simulation.ts` keeps only constructor, `tick`, `step()`, `snapshot()`. Verify:
   lint, build, tests, golden unchanged, criteria 4 and 8.
   Visible after: nothing: refactor. Needs you: nothing.
-- [ ] **R7 Docs.** `AGENTS.md`: key paths (`state.ts`, `creature.ts`, `systems/`,
+- [x] **R7 Docs.** `AGENTS.md`: key paths (`state.ts`, `creature.ts`, `systems/`,
   `simulation.ts`) and a convention that the golden files change only with a deliberate
   behaviour change (`vitest -u`, said in the commit). `docs/decisions.md`: systems are plain
   `(state, ctx)` functions in a hand-ordered list rather than engine systems; the gear map now

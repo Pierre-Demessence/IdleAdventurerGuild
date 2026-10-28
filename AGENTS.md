@@ -25,6 +25,12 @@ lint + build + tests, not browser runs.
   enforces both rules above for `src/sim/`: it bans `Math.random`, wall-clock, timer,
   DOM and I/O globals, and imports of UI libraries, `ui/`, `observers/`, `runtime/`
   and `main.tsx`.
+- **The golden run is the behaviour spec.** `src/sim/golden.test.ts` replays seed 42
+  (5000 ticks) against the committed files in `src/sim/__snapshots__/`. A pure refactor
+  leaves them byte-identical; a failure means the change is wrong, so never regenerate
+  to make it pass. They change only with a deliberate behaviour change: run
+  `vitest -u`, review the diff, and say so in the commit message. Run tests from the
+  `S:\…` path; from lowercase `s:\…` Vitest loads twice and every suite fails.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time, one in-game
@@ -41,8 +47,21 @@ lint + build + tests, not browser runs.
 
 ## Key paths
 
-- `src/sim/simulation.ts` — the core; owns world, RNG, tick counter, Chronicle,
-  and `snapshot()` (the engine-free view the UI reads).
+- `src/sim/simulation.ts` — the core's shell: constructor, `tick`, `step()` (runs the
+  ordered `SYSTEMS` list) and `snapshot()` (the engine-free view the UI reads). It owns
+  the `SeededRng` and the Chronicle and holds no game rule; a rule goes in a system.
+- `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
+  `quests` id lists, the equipment map, guild gold/stock, `tick`, `nextItemId`),
+  `SimContext` (`rng`, `chronicle`) and `SimSystem = (state, ctx) => void`. New sim
+  state is a field here, not a loose field on `Simulation`.
+- `src/sim/creature.ts` — the one place that reads and changes a creature:
+  `creature()` returns the readonly `CreatureView`, and `refreshDerived`, `equip`,
+  `grantXp`, `addGold`, `setActivity` write. Only `refreshDerived` writes the cached
+  `Vitals.maxHp` and only `equip` writes an equipment slot.
+- `src/sim/systems/` — one file per phase of a tick (`quest-board`, `expeditions`,
+  `recovery`, `economy`, `recruitment`, `training`). `step()` increments `tick`, then
+  runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
+  part of determinism because they share one RNG.
 - `src/runtime/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
 - `src/sim/chronicle.ts` — narrated event log (primary observability surface).
   Every entry carries a `kind` (`adventurer | combat | economy | guild | quest`)
@@ -55,7 +74,7 @@ lint + build + tests, not browser runs.
 - `src/sim/economy/` — economy seams: `items.ts` (`makeItem`, `rollLoot`,
   `itemScore`, `sellValue`) and `shop.ts` (`choosePurchase`, `shouldKeepLoot`). Gear is
   plain value objects (not ECS entities); equipped sets live in a `Map` on
-  `Simulation`. Every item is sourced: quest loot goes to the party, who keep upgrades
+  `SimState`. Every item is sourced: quest loot goes to the party, who keep upgrades
   and sell the rest to the guild, so the shop only ever holds second-hand stock
   (`SimConfig.sellFraction` sets the guild's buy-back price).
 - `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate,

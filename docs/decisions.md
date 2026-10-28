@@ -6,7 +6,7 @@ each [design/](design/) doc.
 ## Simulation
 
 - **Gear is plain value objects, not ECS entities.** Equipped sets live in a
-  `Map<EntityId, EquipmentSet>` on `Simulation` and the shelf is an `Item[]`. A
+  `Map<EntityId, EquipmentSet>` on `SimState` and the shelf is an `Item[]`. A
   component schema holds flat primitives, so it cannot nest item objects, and value
   objects stay cheap at 100–200 agents. Items graduate to entities only when a
   feature needs per-item state.
@@ -18,6 +18,12 @@ each [design/](design/) doc.
   cannot pay the full buy-back price, the seller gets what is there and the item
   still goes on the shelf, so the treasury never goes negative. Clearing the shelf by
   price is the intended fix.
+
+- **Systems are plain `(state, ctx)` functions in a hand-ordered list, not engine
+  systems.** Every system draws from the one shared RNG, so their order is part of
+  determinism, and a literal `SYSTEMS` array in `simulation.ts` shows that order at a
+  glance. The engine `Scheduler` (B7) is for once the order becomes a real dependency
+  graph; adopting it earlier adds machinery without removing a hand-written line.
 
 ## UI
 

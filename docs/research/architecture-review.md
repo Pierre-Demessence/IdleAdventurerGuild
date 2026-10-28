@@ -23,11 +23,10 @@ it is deleted here; the doc is deleted once empty.
 
 The foundations are sound: a deterministic, DOM-free core; one seeded RNG; pure seam
 functions with their north stars written down; an engine-free snapshot boundary; a UI
-split by reusability; decisions and debt already recorded. The weak point is that
-everything outside the seams lives in one class, `Simulation`, and at least six planned
-axes (personality, condition, skills, bonds & history, monsters, facilities) will land
-there and read creatures the same way. That is cheap to restructure now and expensive
-after S5.
+split by reusability; decisions and debt already recorded. The remaining weak
+points are the chronicle's prose built inside the sim (F3) and the smaller findings
+below; the sim is already split into grouped state, one creature module and ordered
+systems.
 
 ## Strengths worth keeping
 
@@ -35,67 +34,13 @@ after S5.
   `rollQuest`, `rollLoot`, `deriveCombat`) are pure and take a `RandomFn`, so they are
   unit-testable and deterministic.
 - Deterministic tie-breaks throughout (`chooseParty` sorts by power then id,
-  `partyMembers` sorts ids, `choosePurchase` breaks ties by price then id).
+  `partyOf` sorts ids, `choosePurchase` breaks ties by price then id).
 - The UI reads only `snapshot.ts` DTOs; content components own no frame, so the same
   component is hosted in a floating window or a docked panel.
 - Entity ids carry a generation, so a recycled slot never collides with an id the UI
   still holds (`@pierre/ecs/entity-id`).
 
 ## Findings — before the next slice
-
-### F1 `Simulation` is a god class
-
-[simulation.ts](../../src/sim/simulation.ts) (589 lines) holds the quest lifecycle,
-encounter application, XP and levelling, loot distribution, the shop, buy-back, resting,
-recruitment, idle training and snapshot building, as private methods over shared private
-fields. The ECS is used only as component storage. Every S5 candidate and every planned
-axis adds methods to it.
-
-Recommendation: split by system, keeping the explicit ordered `step()`. The engine
-`Scheduler` (B7) is not needed for this; the hand-ordered list stays clearer until
-ordering becomes a real dependency graph.
-
-```text
-src/sim/state.ts       SimState: stores, guild fields, ordered id lists, counters (F4)
-src/sim/creature.ts    creature(id) / combatOf(id) / partyOf(questId) read helpers (F2)
-src/sim/systems/*.ts   quest-board, expeditions, recovery, economy, recruitment, training
-src/sim/simulation.ts  constructor + step() as an ordered list of systems + snapshot()
-```
-
-Each system is a function of `(state, ctx)` where `ctx` carries the RNG, the tick, the
-config (F8) and the event sink (F3).
-
-### F2 No single way to read a creature, and the copies already diverge
-
-- The block "get identity/stats/progress/vitals, bail if any is missing, then
-  `deriveCombat(archetype, stats, level, equipMods(id))`" is written five times:
-  `snapshot` ([L97-107](../../src/sim/simulation.ts#L97-L107)), `grantXp`
-  ([L259-283](../../src/sim/simulation.ts#L259-L283)), `power`
-  ([L325-332](../../src/sim/simulation.ts#L325-L332)), `refreshMaxHp`
-  ([L475-482](../../src/sim/simulation.ts#L475-L482)), `resolveEncounterFor`
-  ([L490-498](../../src/sim/simulation.ts#L490-L498)). `deriveCombat` has six call
-  sites in all, counting `spawnAdventurer`.
-- The max-HP refresh is duplicated: `grantXp`
-  ([L282-288](../../src/sim/simulation.ts#L282-L288)) repeats `refreshMaxHp`
-  ([L482-486](../../src/sim/simulation.ts#L482-L486)).
-- "Equip and displace" is written twice with different outcomes (`keepLoot` sells the
-  displaced item, `buyAndEquip` gives it to the shelf); the intended behaviour is B35
-  in the backlog.
-- `maxHp` is a stored cache of a derived value (`Vitals.maxHp` next to
-  `combat.maxHp`). It stays correct today only because every gear and level change
-  calls the refresh; any new modifier source (statuses, skills) must remember to as
-  well.
-
-Why it matters: the creature model plans nine attributes, skills read "in context" of
-the equipped item's tags, and statuses as the only condition input to the derive seam.
-With the positional `deriveCombat(archetype, stats, level, mods)`, every new input
-touches every call site.
-
-Recommendation: `deriveCombat` takes one input object; one `creature(id)` helper builds
-it; one `equip(id, item)` and one `refreshDerived(id)` own gear changes and cached
-maxima. The decision seams (`chooseParty`, `choosePurchase`, `shouldKeepLoot`) receive
-that creature view rather than precomputed numbers such as `power`, so wiring
-personality and condition into them later adds fields instead of changing signatures.
 
 ### F3 Record events as data; render prose only in the UI
 
@@ -145,29 +90,10 @@ Target: the simulation records typed events, and the prose exists only in the UI
     ([chronicle.ts:31](../../src/sim/chronicle.ts#L31)). How much of it a save keeps,
     and whether permanent history (deeds, legends, B26) is a separate curated store, is
     open (Q3).
-- **Verification path.** Before converting, record seed 42's chronicle text as a
-  reference; after converting, `narrate()` over seed 42's events must reproduce it
+- **Verification path.** The reference is seed 42's chronicle text,
+  `src/sim/__snapshots__/golden-seed-42.chronicle.txt`; after converting, `narrate()` over seed 42's events must reproduce it
   exactly. That proves the conversion lost nothing, then the reference switches to the
   event sequence.
-
-### F4 Save/load (B8): RNG state and scattered state
-
-- The engine's `makeSeededRng` returns a `SeededRng` with a read/write `state` (engine
-  commit `b461802`,
-  [rng.ts](../../../Entity-Cornponent-System-Engine/src/modules/rng/rng.ts)).
-  `Simulation` still types its RNG as `RandomFn`
-  ([simulation.ts:63](../../src/sim/simulation.ts#L63)); it should hold a `SeededRng`
-  so a save stores `rng.state` and a load assigns it back.
-- Non-ECS state is nine private fields
-  ([simulation.ts:62-75](../../src/sim/simulation.ts#L62-L75)): `quests`, `roster`,
-  `rng`, `equipment`, `shopStock`, `currentTick`, `gold`, `nextItemId`,
-  `questsCompleted`. Grouping them into one plain object makes a save
-  `world.toJSON()` + that object + the RNG state + the event log (F3), and prepares for
-  several guilds (B28) by making "the guild" a value rather than loose fields.
-- Keep the ordered `roster` and `quests` id lists: they make iteration order explicit
-  instead of depending on store internals, which determinism needs.
-- `world.toJSON`/`loadJSON` preserve entity ids, so `Assignment.questId`, the equipment
-  map keys and event payload ids stay valid across a load (the engine's `src/world.md`).
 
 ## Findings — with the feature that needs them
 
@@ -180,9 +106,8 @@ Target: the simulation records typed events, and the prose exists only in the UI
 - The slot list exists four times: `SLOTS`
   ([items.ts:36](../../src/sim/economy/items.ts#L36)), `EQUIP_SLOTS`
   ([format.ts:14](../../src/ui/format.ts#L14)), and two literal arrays in
-  `removeAdventurer` and `equipMods`
-  ([simulation.ts:352](../../src/sim/simulation.ts#L352),
-  [:370](../../src/sim/simulation.ts#L370)). `SLOTS` order feeds `pick()`, so it is
+  `removeAdventurer` (`src/sim/systems/recruitment.ts`) and `equipMods`
+  (`src/sim/creature.ts`). `SLOTS` order feeds `pick()`, so it is
   RNG-relevant; the UI order is display order.
 - `item.price` is read directly in `choosePurchase`, `buyAndEquip`, `sellValue` and the
   UI, while items.md says price leaves the item for a market.
@@ -222,8 +147,8 @@ surfaced B36 in the backlog (a fallen adventurer's gold vanishes).
 - The `questBoardTarget` comment says "Idle adventurers to keep on the quest board"; it
   counts open quests ([config.ts:3](../../src/sim/config.ts#L3)).
 - Several tunables live elsewhere despite the file's "tweak here" header: failure XP
-  fraction ([simulation.ts:200](../../src/sim/simulation.ts#L200)), idle training XP
-  ([simulation.ts:587](../../src/sim/simulation.ts#L587)), loot drop chance
+  fraction (`src/sim/systems/expeditions.ts`), idle training XP
+  (`src/sim/systems/training.ts`), loot drop chance
   ([items.ts:95](../../src/sim/economy/items.ts#L95)). Formula constants inside a seam
   can stay there; cross-system knobs belong in the config.
 
@@ -260,9 +185,6 @@ surfaced B36 in the backlog (a fallen adventurer's gold vanishes).
 
 ## Suggested order
 
-1. Add a golden-run reference test (seed 42's chronicle over a few thousand ticks).
-2. F1 + F2 + F4's state grouping as a pure refactor, approved before S5: the reference
-   must not change. It becomes a plan in `docs/plans/`.
 3. F3: convert to events, prove `narrate()` reproduces the reference, switch the
    reference to events.
 4. F6–F14 with the features that touch them.
