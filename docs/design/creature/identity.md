@@ -65,7 +65,8 @@ layer, not here). That single change is what carries a lot of the long-term visi
   into is chosen by the shared decision brain: score each archetype by *fit*
   (personality + attributes + party need + noise) and pick **weighted-random**, not
   best-fit. Sampling instead of maximising is what stops every empathetic
-  adventurer from becoming a healer.
+  adventurer from becoming a healer. Party need is the roles missing from the
+  creature's company ([parties.md](../parties.md)).
 - **Active abilities** belong to the combat layer, seeded by archetype — they land
   with the combat pass, not here.
 

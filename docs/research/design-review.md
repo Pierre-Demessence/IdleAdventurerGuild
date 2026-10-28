@@ -67,13 +67,12 @@ moments and none for the *shape of a long run*: rise, crisis, decline, recovery.
 
 Every creature gets a decision brain, but the guild as an institution also decides
 things, and nothing makes those decisions: which of the world's requests to take on
-and post to its board (adventurers then choose among them, R11), its cut of rewards,
-what to build or upgrade (the Guild & facilities axis; presumably paid from the
-treasury, though no doc prices facilities), whom to take on as recruits (B20 assumes a
-player), how to respond to feuds (B27).
-Archetype choice also scores a "party need" ([identity.md](../design/creature/identity.md),
-multiclassing) that someone has to state. In an autonomous sim each of these is either
-a constant, which tells no story, or the choice of an agent.
+and post to its board (adventurers then choose among them,
+[parties.md](../design/parties.md)), its cut of rewards, what to build or upgrade (the
+Guild & facilities axis; presumably paid from the treasury, though no doc prices
+facilities), whom to take on as recruits (B20 assumes a player), how to respond to
+feuds (B27). In an autonomous sim each of these is either a constant, which tells no
+story, or the choice of an agent.
 
 **Recommendation.** A guildmaster who is a creature like any other (one model for
 all): drawn from the veterans, so retirement (B18, "become trainers") gains a top
@@ -104,7 +103,8 @@ zero-player game the observer surface *is* the game.
   (a rivalry from first slight to duel) instead of listing every line. Because an
   event's weight is only known once its consequences arrive, the ranking must let an
   old entry rise later: the minor fumble that, an hour on, cost a life.
-- Give the watcher units bigger than one adventurer: companies (R11), the guildmaster's
+- Give the watcher units bigger than one adventurer: companies
+  ([parties.md](../design/parties.md)), the guildmaster's
   eras (R2), notable monsters (R9). Thirty companies are watchable; 150 individuals are
   not.
 - Add "follow" (pin an adventurer or company) and a "while you were away" digest built
@@ -156,6 +156,10 @@ recency weighting ("what have you done lately"). It follows the model's own rule
 never store what can be derived, and lets a hero or a guild fade, come back, and pass
 fame around.
 
+**Direction chosen.** Fame and renown fade with time and drop with failed contracts,
+for adventurers, companies and the guild alike; how they are derived from deeds is
+still to design.
+
 ### R7 — Feedback loops the design does not yet watch
 
 - **Survival selects personality.** Personality decides who takes risky contracts and
@@ -195,23 +199,6 @@ its death is where items.md's named foes drop their uniques (R16). This is where
 pays off, and it gives the storyteller (R1) its most personal instrument.
 
 ## Quests & combat
-
-### R11 — Autonomous parties need a formation protocol
-
-The design moves party choice from the guild to the adventurers ([quests.md](../design/quests.md):
-"one day personalities and relationships will decide who volunteers") and lists the
-inputs: Bravery for taking a quest above one's weight, Sociability for solo or group,
-bonds for friends and rivals, archetype roles. It does not say how independent agents
-end up together in one party with a workable mix. Each picking a quest alone gives
-parties of strangers with no healer; the guild assigning contradicts volunteering. And
-the "party need" that archetype choice scores has no referent if a party lasts one
-quest.
-
-**Recommendation.** A founder-and-invitation protocol: an adventurer who wants a
-contract (Diligence, Curiosity, Bravery) founds a party, invites by role need and
-bonds, and each invitee accepts or declines by its own scores. Parties that do well
-together persist as *companies* with a name and a shared history. Companies give
-"party need" a meaning, give bonds a home, and give the watcher a unit to follow (R3).
 
 ## Economy & items
 
@@ -321,9 +308,6 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 - **New axes for the catalog:** World pressure (R1) and Observability & stories (R3);
   the guildmaster (R2) inside Guild & facilities.
 - **Designed before they are built on:**
-  - party formation (R11), before skills, personality-driven questing or bonds, since
-    with the expedition ([expedition.md](../design/expedition.md)) it produces the
-    events those systems read;
   - the money and item loops (R13, R14), before cost of living, the priced market or
     the forge;
   - the story ranking (R3), alongside bonds, which multiply the chronicle's volume.
@@ -332,7 +316,6 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 
 - A storyteller-style pacing force, and how far it may steer (R1).
 - A guildmaster agent for the guild's decisions (R2).
-- Renown derived with recency instead of accumulated (R6).
 - Monsters: disposable, persistent, or two tiers (R9).
 - "No unexplained vanishing" in place of "no vanishing" for items (R14), which changes
   a [decisions.md](../decisions.md) entry.

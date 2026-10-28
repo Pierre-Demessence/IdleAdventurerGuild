@@ -4,6 +4,11 @@ How work reaches the guild and how adventurers are sent to do it. This is a
 game-design document: it describes the quest cycle as it plays out in the world. The
 fight at the heart of a quest is its own topic — see [combat.md](combat.md) — and so
 is the journey between leaving and coming home — see [expedition.md](expedition.md).
+Who sets out together, and who leads them, is [parties.md](parties.md)'s.
+
+A quest, or contract, is a job the guild posts on its board: a kind, a rank, a reward
+and a party size. An expedition is one party's trip on the road, whether for a
+contract or on its own account.
 
 ## The vision
 
@@ -30,8 +35,8 @@ guild has earned the reputation to be trusted with them.
 - **Quests stand alone for now.** Each is generated on its own, unconnected to any
   wider world; world- and faction-driven quests are the long-term goal.
 - **Parties are matched by strength.** The guild fields its strongest suitable members
-  for the danger. One day personalities and relationships will decide who volunteers —
-  and a desperate, broke adventurer might sign up for something reckless.
+  for the danger. Adventurers gathering their own parties, by personality, friendship
+  and rank, is designed in [parties.md](parties.md).
 
 ## Where it's headed
 
@@ -42,7 +47,12 @@ guild has earned the reputation to be trusted with them.
 - Contracts that stay on the board until fulfilled: several parties can hold the same
   dungeon, bounty or gathering contract at once, the first to fulfil it is paid, and
   the others keep what they found. An escort stays one party's, since its client is
-  one.
+  one. Everyone can see how many parties hold a contract, and a crowded one draws fewer
+  newcomers unless its reward is large (see [parties.md](parties.md)).
+- Contracts that change on the board. One that nobody takes pays more the longer it
+  waits, until someone bites. One that party after party fails is raised in rank, so
+  the rank gate keeps weaker parties away, and it pays as its new rank does.
 - A world map that quests are pinned to (see the [axis catalog](index.md)).
 - Reputation and factions shaping which quests appear.
-- Friendships and rivalries shaping who teams up.
+- Adventurers gathering their own parties, and parties that stay together as companies
+  (see [parties.md](parties.md)).

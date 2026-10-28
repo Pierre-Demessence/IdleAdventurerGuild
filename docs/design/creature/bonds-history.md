@@ -108,8 +108,9 @@ chain-walking when bonds come online — declare-then-allocate, same as everywhe
 ### What bonds feed
 
 Party formation (prefer friends, avoid rivals — joining Sociability at that
-decision), **Morale** (a bonded ally falling is an event that *depletes* the Morale
-pool, which may then proc a Despair status via its floor — see
+decision; a leader also weighs each member's wish by its bond, see
+[parties.md](../parties.md)), **Morale** (a bonded ally falling is an event that
+*depletes* the Morale pool, which may then proc a Despair status via its floor — see
 [condition.md](condition.md)), in-fight priority (protect or heal a friend first —
 Altruism × bond strength), and the chronicle.
 
@@ -124,18 +125,21 @@ wired:
 - **Fame / renown** — accumulated from deeds; **gates reputation quests**
   (quests.md). Two scopes: **individual** fame and a **guild-level** renown
   aggregate — the guild "earning the reputation to be trusted" with tougher
-  contracts.
+  contracts. An adventurer's own rank decides how far above it the guild lets its
+  party reach ([parties.md](../parties.md)).
 - **Deeds / record** — a log of notable events: bosses slain, quests completed,
   unique items found (ties to items.md's *unique-item afterlife-on-death*), kill
-  counts. Mostly story/observer-facing, and it *feeds* fame.
+  counts. Mostly story/observer-facing, and it *feeds* fame. Each deed remembers
+  who witnessed it, which is how adventurers judge each other
+  ([parties.md](../parties.md)).
 
 ### Guild rank, and why rank ≠ power
 
-Guild renown reads out as **ranks — F, E, D, C, B, A, S, SS, SSS** — observer bands
-over the underlying number, cutoffs = tuning. The important structural fact:
-**rank measures renown, not strength.** A creature's *innate power* is attributes ×
-skills (gear and statuses add on top in the derive seam); its *rank* is fame and
-deeds; nothing forces them to correlate. An adventurer who
+Guild renown, and each adventurer's own fame, read out as **ranks — F, E, D, C, B,
+A, S, SS, SSS** — bands over the underlying number, cutoffs = tuning. The important
+structural fact: **rank measures renown, not strength.** A creature's *innate power*
+is attributes × skills (gear and statuses add on top in the derive seam); its *rank*
+is fame and deeds; nothing forces them to correlate. An adventurer who
 trains monstrously hard but only ever runs starter contracts stays F-rank and
 terrifying — *"the strongest adventurer is F-rank"* falls out for free. Keeping the
 two axes independent is what makes that story possible.
@@ -171,7 +175,8 @@ all of it — the full bond graph and every creature's ledger.
   consequences via the chain; there are no important/optional buckets, only a stakes
   magnitude per event.
 - **Bonds live in a pair-keyed graph**, not on the creature.
-- **History is XP/level + Fame + Deeds**, with guild renown banded into F→SSS ranks
+- **History is XP/level + Fame + Deeds**, with guild renown and each adventurer's
+  fame banded into F→SSS ranks
   and **rank decoupled from power**, and a legacy seam that outlives death.
 
 ## Open questions
@@ -183,7 +188,5 @@ all of it — the full bond graph and every creature's ledger.
   baseline — tuning that waits on the bond system being read.
 - How far blame **attenuates per hop** along the causal chain, beyond the
   personality-driven stopping point.
-- Whether individual **fame** also bands into ranks, or only the guild aggregate
-  does.
 - The concrete **event model** (`{ cause, actor, affected, stakes }`) and whether
   the chain is a strict list or a DAG (one effect, several causes).

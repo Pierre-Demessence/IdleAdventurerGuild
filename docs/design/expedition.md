@@ -116,8 +116,8 @@ skill registry: a new kind is a new row, not new rules.
   terrain (road, forest, swamp, cave, ruin…) that biases what its stages roll: ambushes
   on roads, traps in ruins, herbs in forests.
 - **Tier sets difficulty, distance sets length.** A quest's tier sets how hard its
-  checks and foes are; its distance sets how many travel legs and nights the route
-  holds.
+  checks and foes are, and reads out as its rank ([parties.md](parties.md)); its
+  distance sets how many travel legs and nights the route holds.
 
 ## The party on the road
 
@@ -185,9 +185,10 @@ state:
   stages past the objective, with the unknown (Curiosity) and the loot still ahead
   (Greed). Each axis answers its own question, as on the quest board: risk, work,
   novelty, gold.
-- **The leader's choice is the party's, for now.** Party formation is designed
-  separately; until it names a leader, the highest-level member leads, and it decides
-  alone.
+- **The leader's choice is the party's.** The leader scores the options from its own
+  wish and the members', counting each member's wish by how warmly it regards that
+  member. Who leads is [parties.md](parties.md)'s, which also names a stand-in when
+  the leader goes down on the road.
 - **A member can break ranks.** A member who wants to turn back strongly enough while
   the party presses on leaves and walks home alone: a solo route with its own ambushes,
   and an event every remaining member appraises. A member who flees a fight rejoins the
@@ -349,8 +350,8 @@ a fight by reading its log, never by rolling it again.
   what a missed trap and a frontal ambush bring, and fights keep the same ranks.
 - **The best-skilled member attempts a deliberate check,** and personality may make it
   balk or let another push in. Traps are only ever found by searching.
-- **The leader decides whether to press on; a member can break ranks** and go home
-  alone.
+- **The leader decides whether to press on,** listening to the members it likes; **a
+  member can break ranks** and go home alone.
 - **0 HP downs a creature,** which dies to further harm or after a few hours;
   stabilising stops that clock and carrying pauses it. A creature left behind dies,
   unless it was stabilised inside a dungeon.
@@ -369,8 +370,6 @@ a fight by reading its log, never by rolling it again.
   convert to it.
 - **The numbers:** time to bleed out, carry slowdown, Stamina drain, camp recovery,
   route lengths per tier. They wait on the combat and condition numbers.
-- **The leader:** who leads waits on party formation, and whether the leader decides
-  alone or weighs the others' wishes.
 - **Breaking ranks the other way:** whether a member may press on alone when the party
   turns back.
 - **Night marches:** whether a party may push through the night (Diligence against

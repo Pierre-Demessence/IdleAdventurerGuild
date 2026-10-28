@@ -33,7 +33,9 @@ one clash, and comes home. Nothing remains of the dungeon afterwards.
   each, and what kind each room is. What a room holds changes; its kind does not.
 - **Deeper is harder.** A dungeon has a base tier, and each floor down raises the
   danger of its rooms and the worth of what they hold. A room's own depth sets its
-  difficulty, whatever the contract that brought the party there.
+  difficulty, whatever the contract that brought the party there. A floor's danger
+  reads out as a rank, F to SSS, on the scale adventurers and contracts use
+  ([parties.md](parties.md)).
 
 ## What a dungeon remembers
 
@@ -197,7 +199,8 @@ seed.
 
 - The world map places each dungeon somewhere, with real travel to reach it.
 - Adventurers start their own trips to a known dungeon, to train on its refilling
-  floors or hunt its treasure, once they choose their own work.
+  floors or hunt its treasure, once they choose their own work
+  ([parties.md](parties.md)).
 - Each adventurer holds what it saw, and reporting to the guild is a choice: a greedy
   party keeps a vault to itself and comes back for it first.
 - Parties that meet inside a dungeon help, race or rob each other.

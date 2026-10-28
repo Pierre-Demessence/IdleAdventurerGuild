@@ -47,7 +47,7 @@ same one, so none is redundant.
 | **Bravery** | cowardly ↔ brave | flee-or-fight, and taking a quest above your weight | — |
 | **Aggression** | calm ↔ aggressive | who to attack / how hard to press a fight | damage / tank archetype; bond appraisal (blame) |
 | **Altruism** | selfish ↔ selfless | who to heal or protect, vs saving yourself | healer / support archetype; bond appraisal (charity) |
-| **Greed** | generous ↔ greedy | buy or save, hoard, how loot is shared | haggling drive |
+| **Greed** | generous ↔ greedy | buy or save, hoard, how loot is shared, how much pay draws you | haggling drive |
 | **Sociability** | solitary ↔ sociable | solo or group, who to party with | recruiting, future bonds |
 | **Diligence** | easygoing ↔ driven | train vs rest, how hard to chase work and fame | gear upkeep, saving discipline |
 | **Curiosity** | set-in-ways ↔ curious | quest variety; specialise vs branch out | multiclass breadth |
@@ -79,10 +79,10 @@ kept two close attributes apart. The dangerous overlaps here, pulled apart:
 - **Diligence is amount; Curiosity is flavour.** Diligence is *how much* you work —
   train hard or laze. Curiosity is *what kind* of work — the same safe dungeon
   again, or something new. One dial is effort, the other is variety.
-- **Three axes read the quest board, cleanly split.** Taking a contract is scored on
+- **Four axes read the quest board, cleanly split.** Taking a contract is scored on
   *risk* (Bravery — is it above my weight?), *variety* (Curiosity — have I done this
-  kind before?), and *effort* (Diligence — am I chasing work at all?). Three
-  questions, three axes, no shared reader.
+  kind before?), *effort* (Diligence — am I chasing work at all?) and *gold* (Greed —
+  what does it pay?). Four questions, four axes, no shared reader.
 
 ## The decision brain
 

@@ -58,7 +58,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B27 Inter-adventurer conflict: duels, rival guilds, factions.
 - B28 Several guilds competing on one world map.
 - B29 World events (invasions, festivals, plagues) shifting quest availability.
-- B37 Trips adventurers start on their own, without a contract: training on a known dungeon's refilling floors, hunting its treasure, exploring (Diligence, Greed, Curiosity) — see [design/dungeons.md](design/dungeons.md). Comes with personality-driven questing.
+- B37 Trips adventurers start on their own, without a contract: training on a known dungeon's refilling floors, hunting its treasure, exploring (Diligence, Greed, Curiosity) — see [design/dungeons.md](design/dungeons.md) and [design/parties.md](design/parties.md). Comes with personality-driven questing.
 - B38 Knowledge per adventurer: each one holds what it saw, and reporting it to the guild is a choice, so a greedy party can keep a vault to itself and come back for it first — see [design/dungeons.md](design/dungeons.md).
 - B39 Parties that meet inside a dungeon help, race or rob each other — see [design/dungeons.md](design/dungeons.md).
 

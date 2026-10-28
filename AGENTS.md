@@ -129,8 +129,9 @@ lint + build + tests, not browser runs.
   `design/index.md` is the axis catalog (every big system, built or planned, with
   its north star); one doc per built axis (adventurers, quests, combat, economy,
   items) holds its current behaviour, design decisions and direction, and
-  `design/expedition.md` and `design/dungeons.md` design a quest's journey and the
-  lasting dungeons it explores, for the Quests axis.
+  `design/expedition.md`, `design/dungeons.md` and `design/parties.md` design a
+  quest's journey, the lasting dungeons it explores and who sets out on it, for the
+  Quests axis.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
 - `docs/research/` — reviews and research awaiting decisions; deleted once decided.
