@@ -1,0 +1,1286 @@
+1 quest A party of 6 sets out to gather rare herbs (tier 5).
+1 quest A party of 2 sets out to gather rare herbs (tier 2).
+23 adventurer Rook the Wanderer joins the guild.
+24 quest A party of 1 sets out to retrieve an artifact (tier 1).
+54 combat The party is beaten back and retreats.
+64 combat The party is beaten back and retreats.
+70 combat The party is beaten back and retreats.
+105 quest The party returns empty-handed from the quest to retrieve an artifact.
+108 quest The party returns empty-handed from the quest to gather rare herbs.
+112 adventurer Pell the Bold has fully recovered.
+112 adventurer Rook the Wanderer has fully recovered.
+113 quest A party of 2 sets out to escort a caravan (tier 5).
+116 adventurer Gull the Cautious has fully recovered.
+117 quest A party of 1 sets out to gather rare herbs (tier 2).
+140 adventurer Vesh the Wanderer reaches level 2.
+140 adventurer Dara the Ember reaches level 2.
+140 adventurer Kara the Quick reaches level 2.
+140 adventurer Kara the Bold reaches level 2.
+140 adventurer Bram the Silent reaches level 2.
+140 adventurer Finn the Ember reaches level 2.
+140 quest The party returns empty-handed from the quest to gather rare herbs.
+144 adventurer Bram the Silent has fully recovered.
+144 adventurer Finn the Ember has fully recovered.
+145 quest A party of 2 sets out to retrieve an artifact (tier 4).
+147 adventurer Vesh the Wanderer has fully recovered.
+148 quest A party of 1 sets out to hunt a bounty (tier 1).
+149 adventurer Dara the Ember has fully recovered.
+149 adventurer Kara the Quick has fully recovered.
+149 adventurer Kara the Bold has fully recovered.
+150 quest A party of 2 sets out to escort a caravan (tier 2).
+150 quest A party of 1 sets out to escort a caravan (tier 2).
+164 combat The party is beaten back and retreats.
+178 combat The party is beaten back and retreats.
+198 combat Rook the Wanderer falls in battle.
+198 combat The party is beaten back and retreats.
+199 combat The party is beaten back and retreats.
+208 combat The encounter is won; the party heads home.
+209 combat Bram the Silent falls in battle.
+209 combat The party is beaten back and retreats.
+209 quest The party returns empty-handed from the quest to hunt a bounty.
+212 quest The party returns empty-handed from the quest to gather rare herbs.
+212 adventurer Vesh the Wanderer has fully recovered.
+213 quest A party of 1 sets out to retrieve an artifact (tier 1).
+225 adventurer Gull the Cautious has fully recovered.
+225 adventurer Gull the Cautious reaches level 2.
+226 quest A party of 1 sets out to gather rare herbs (tier 2).
+249 quest The party returns empty-handed from the quest to escort a caravan.
+254 adventurer Dara the Ember has fully recovered.
+255 quest A party of 1 sets out to retrieve an artifact (tier 2).
+258 combat The party is beaten back and retreats.
+262 adventurer Mira the Lucky joins the guild.
+263 quest A party of 1 sets out to clear a dungeon (tier 1).
+267 quest The party returns victorious from the quest to escort a caravan (+41g).
+268 adventurer Kara the Ironclad joins the guild.
+269 adventurer Kara the Bold has fully recovered.
+270 quest A party of 2 sets out to gather rare herbs (tier 4).
+270 adventurer Kara the Quick has fully recovered.
+271 quest A party of 1 sets out to clear a dungeon (tier 1).
+274 quest The party returns empty-handed from the quest to retrieve an artifact.
+276 combat The party is beaten back and retreats.
+284 adventurer Pell the Bold reaches level 2.
+284 quest The party returns empty-handed from the quest to escort a caravan.
+286 adventurer Finn the Ember has fully recovered.
+296 adventurer Finn the Fox joins the guild.
+297 quest A party of 2 sets out to retrieve an artifact (tier 3).
+297 adventurer Gull the Lucky joins the guild.
+300 combat The party is beaten back and retreats.
+304 quest The party returns empty-handed from the quest to retrieve an artifact.
+305 adventurer Pell the Bold has fully recovered.
+306 quest A party of 2 sets out to escort a caravan (tier 4).
+307 combat The party is beaten back and retreats.
+311 adventurer Vesh the Wanderer has fully recovered.
+312 quest A party of 1 sets out to retrieve an artifact (tier 2).
+317 combat The party is beaten back and retreats.
+320 adventurer Orin the Lucky joins the guild.
+327 quest The party returns empty-handed from the quest to gather rare herbs.
+338 adventurer Gull the Cautious has fully recovered.
+339 quest A party of 2 sets out to hunt a bounty (tier 5).
+344 combat The party is beaten back and retreats.
+346 quest The party returns empty-handed from the quest to retrieve an artifact.
+349 combat The party is beaten back and retreats.
+352 quest The party returns empty-handed from the quest to clear a dungeon.
+356 adventurer Dara the Ember has fully recovered.
+357 adventurer Mira the Lucky has fully recovered.
+358 quest A party of 2 sets out to gather rare herbs (tier 3).
+361 combat The party is beaten back and retreats.
+364 quest The party returns empty-handed from the quest to clear a dungeon.
+374 adventurer Kara the Quick has fully recovered.
+377 combat Gull the Lucky falls in battle.
+377 combat The party is beaten back and retreats.
+402 quest The party returns empty-handed from the quest to retrieve an artifact.
+409 combat The party is beaten back and retreats.
+410 adventurer Finn the Fox has fully recovered.
+411 quest A party of 2 sets out to escort a caravan (tier 4).
+411 quest The party returns empty-handed from the quest to retrieve an artifact.
+416 adventurer Finn the Ember has fully recovered.
+417 quest A party of 1 sets out to hunt a bounty (tier 2).
+417 adventurer Vesh the Wanderer has fully recovered.
+418 quest A party of 1 sets out to clear a dungeon (tier 1).
+419 adventurer Kara the Ironclad reaches level 2.
+419 quest The party returns empty-handed from the quest to gather rare herbs.
+419 combat The party is beaten back and retreats.
+429 adventurer Kara the Ironclad has fully recovered.
+432 adventurer Kara the Bold has fully recovered.
+433 quest A party of 2 sets out to gather rare herbs (tier 5).
+449 quest The party returns empty-handed from the quest to escort a caravan.
+450 combat The party is beaten back and retreats.
+457 adventurer Pell the Bold has fully recovered.
+458 quest A party of 1 sets out to gather rare herbs (tier 2).
+461 adventurer Mira the Lucky reaches level 2.
+461 quest The party returns empty-handed from the quest to gather rare herbs.
+471 combat The party is beaten back and retreats.
+472 adventurer Dara the Ember has fully recovered.
+473 adventurer Mira the Lucky has fully recovered.
+474 quest A party of 2 sets out to retrieve an artifact (tier 3).
+483 combat Kara the Quick falls in battle.
+483 combat Finn the Fox falls in battle.
+483 combat A whole party is lost trying to escort a caravan — none return.
+483 quest The party returns empty-handed from the quest to clear a dungeon.
+494 adventurer Vesh the Wanderer has fully recovered.
+500 adventurer Orin the Lucky reaches level 2.
+500 quest The party returns empty-handed from the quest to hunt a bounty.
+507 combat The party is beaten back and retreats.
+513 combat The party is beaten back and retreats.
+515 adventurer Orin the Lucky has fully recovered.
+516 quest A party of 2 sets out to retrieve an artifact (tier 3).
+517 adventurer Gull the Cautious has fully recovered.
+526 quest The party returns empty-handed from the quest to hunt a bounty.
+534 combat The party is beaten back and retreats.
+537 adventurer Finn the Ember has fully recovered.
+538 quest A party of 2 sets out to gather rare herbs (tier 5).
+557 quest The party returns empty-handed from the quest to gather rare herbs.
+568 combat The party is beaten back and retreats.
+575 adventurer Pell the Bold has fully recovered.
+594 adventurer Kara the Bold reaches level 3.
+594 quest The party returns empty-handed from the quest to gather rare herbs.
+595 adventurer Dara the Ember reaches level 3.
+595 quest The party returns empty-handed from the quest to retrieve an artifact.
+604 adventurer Dara the Ember has fully recovered.
+604 adventurer Kara the Bold has fully recovered.
+605 quest A party of 3 sets out to gather rare herbs (tier 5).
+608 combat Gull the Cautious falls in battle.
+608 combat Finn the Ember falls in battle.
+608 combat A whole party is lost trying to gather rare herbs — none return.
+608 adventurer Kara the Ironclad has fully recovered.
+609 quest A party of 1 sets out to gather rare herbs (tier 1).
+610 adventurer Mira the Lucky has fully recovered.
+621 quest The party returns empty-handed from the quest to retrieve an artifact.
+628 adventurer Orin the Lucky has fully recovered.
+629 quest A party of 2 sets out to hunt a bounty (tier 3).
+634 adventurer Vesh the Wanderer has fully recovered.
+635 quest A party of 1 sets out to hunt a bounty (tier 1).
+649 combat The encounter is won; the party heads home.
+649 adventurer Finn the Fox joins the guild.
+650 quest A party of 1 sets out to hunt a bounty (tier 2).
+665 combat The party is beaten back and retreats.
+679 combat The party is beaten back and retreats.
+690 combat The party is beaten back and retreats.
+690 economy Kara the Ironclad keeps Plain Leathers from the haul.
+690 quest The party returns victorious from the quest to gather rare herbs (+31g).
+691 adventurer Kara the Ironclad has fully recovered.
+693 adventurer Kara the Ironclad reaches level 3.
+696 adventurer Vesh the Wanderer reaches level 3.
+696 quest The party returns empty-handed from the quest to hunt a bounty.
+701 combat The party is beaten back and retreats.
+706 adventurer Vesh the Wanderer has fully recovered.
+707 quest A party of 2 sets out to clear a dungeon (tier 3).
+752 quest The party returns empty-handed from the quest to hunt a bounty.
+753 quest The party returns empty-handed from the quest to hunt a bounty.
+754 adventurer Pell the Bold reaches level 3.
+754 quest The party returns empty-handed from the quest to gather rare herbs.
+758 adventurer Mira the Lucky has fully recovered.
+758 adventurer Orin the Lucky has fully recovered.
+759 quest A party of 2 sets out to escort a caravan (tier 3).
+761 adventurer Pell the Bold has fully recovered.
+761 adventurer Kara the Bold has fully recovered.
+762 quest A party of 2 sets out to escort a caravan (tier 4).
+765 combat The encounter is won; the party heads home.
+766 adventurer Dara the Ember has fully recovered.
+767 quest A party of 1 sets out to clear a dungeon (tier 2).
+771 adventurer Finn the Fox has fully recovered.
+772 quest A party of 1 sets out to hunt a bounty (tier 1).
+803 combat The party is beaten back and retreats.
+808 combat The party is beaten back and retreats.
+817 combat The party is beaten back and retreats.
+824 economy Vesh the Wanderer keeps Fine Charm from the haul.
+824 quest The party returns victorious from the quest to clear a dungeon (+69g).
+825 adventurer Kara the Ironclad has fully recovered.
+826 quest A party of 1 sets out to retrieve an artifact (tier 1).
+829 adventurer Vesh the Wanderer has fully recovered.
+835 quest The party returns empty-handed from the quest to hunt a bounty.
+839 combat The party is beaten back and retreats.
+845 adventurer Finn the Fox has fully recovered.
+846 quest A party of 2 sets out to retrieve an artifact (tier 5).
+850 quest The party returns empty-handed from the quest to clear a dungeon.
+854 adventurer Vesh the Cautious joins the guild.
+859 combat The party is beaten back and retreats.
+860 adventurer Dara the Ember has fully recovered.
+861 quest A party of 2 sets out to clear a dungeon (tier 3).
+873 adventurer Finn the Fox joins the guild.
+876 adventurer Orin the Lucky reaches level 3.
+876 adventurer Mira the Lucky reaches level 3.
+876 quest The party returns empty-handed from the quest to escort a caravan.
+878 adventurer Wren the Quick joins the guild.
+879 quest A party of 2 sets out to hunt a bounty (tier 3).
+881 adventurer Mira the Lucky has fully recovered.
+882 quest A party of 1 sets out to escort a caravan (tier 1).
+885 adventurer Orin the Lucky has fully recovered.
+893 quest The party returns empty-handed from the quest to retrieve an artifact.
+895 adventurer Kara the Ironclad has fully recovered.
+896 quest A party of 2 sets out to retrieve an artifact (tier 5).
+913 combat The party is beaten back and retreats.
+917 quest The party returns empty-handed from the quest to escort a caravan.
+924 combat Finn the Fox falls in battle.
+924 combat The party is beaten back and retreats.
+927 adventurer Pell the Bold has fully recovered.
+928 quest A party of 1 sets out to hunt a bounty (tier 1).
+928 combat The party is beaten back and retreats.
+929 adventurer Kara the Bold has fully recovered.
+930 quest A party of 1 sets out to escort a caravan (tier 1).
+937 combat Finn the Fox falls in battle.
+937 combat Wren the Quick falls in battle.
+937 combat A whole party is lost trying to hunt a bounty — none return.
+937 adventurer Gull the Ironclad joins the guild.
+959 combat The party is beaten back and retreats.
+961 adventurer Gull the Ironclad reaches level 2.
+965 combat The encounter is won; the party heads home.
+966 quest The party returns empty-handed from the quest to clear a dungeon.
+973 adventurer Vesh the Cautious has fully recovered.
+974 quest A party of 2 sets out to hunt a bounty (tier 3).
+975 quest The party returns empty-handed from the quest to escort a caravan.
+975 adventurer Dara the Ember has fully recovered.
+978 combat Orin the Lucky falls in battle.
+978 combat The party is beaten back and retreats.
+978 adventurer Mira the Lucky has fully recovered.
+979 quest A party of 2 sets out to clear a dungeon (tier 3).
+991 quest The party returns empty-handed from the quest to hunt a bounty.
+997 adventurer Pell the Bold has fully recovered.
+998 quest A party of 1 sets out to clear a dungeon (tier 2).
+1001 economy Kara the Bold keeps Plain Band from the haul.
+1001 quest The party returns victorious from the quest to escort a caravan (+28g).
+1003 quest The party returns empty-handed from the quest to retrieve an artifact.
+1003 adventurer Kara the Bold has fully recovered.
+1017 adventurer Kara the Bold reaches level 4.
+1022 adventurer Vesh the Wanderer has fully recovered.
+1023 quest A party of 2 sets out to clear a dungeon (tier 4).
+1028 combat The party is beaten back and retreats.
+1041 adventurer Yara the Lucky joins the guild.
+1045 combat The party is beaten back and retreats.
+1047 combat The party is beaten back and retreats.
+1061 quest The party returns empty-handed from the quest to retrieve an artifact.
+1066 adventurer Dara the Grim joins the guild.
+1067 quest A party of 2 sets out to hunt a bounty (tier 5).
+1068 adventurer Rook the Wanderer joins the guild.
+1069 quest A party of 1 sets out to hunt a bounty (tier 1).
+1072 adventurer Kara the Ironclad has fully recovered.
+1072 adventurer Kara the Ironclad reaches level 4.
+1083 adventurer Vesh the Cautious reaches level 2.
+1083 quest The party returns empty-handed from the quest to hunt a bounty.
+1090 adventurer Gull the Ironclad has fully recovered.
+1091 quest A party of 2 sets out to hunt a bounty (tier 4).
+1091 combat The party is beaten back and retreats.
+1093 quest The party returns empty-handed from the quest to clear a dungeon.
+1096 adventurer Vesh the Cautious has fully recovered.
+1105 adventurer Pell the Bold has fully recovered.
+1106 quest A party of 2 sets out to escort a caravan (tier 3).
+1114 combat The party is beaten back and retreats.
+1116 quest The party returns empty-handed from the quest to clear a dungeon.
+1120 adventurer Mira the Lucky has fully recovered.
+1122 adventurer Dara the Ember has fully recovered.
+1123 quest A party of 2 sets out to escort a caravan (tier 3).
+1130 adventurer Pell the Cautious joins the guild.
+1131 quest A party of 1 sets out to hunt a bounty (tier 2).
+1137 combat The party is beaten back and retreats.
+1153 combat The party is beaten back and retreats.
+1160 adventurer Vesh the Wanderer reaches level 4.
+1160 quest The party returns empty-handed from the quest to clear a dungeon.
+1160 quest The party returns empty-handed from the quest to hunt a bounty.
+1165 adventurer Rook the Wanderer has fully recovered.
+1166 adventurer Kara the Bold has fully recovered.
+1167 quest A party of 2 sets out to retrieve an artifact (tier 5).
+1168 combat The party is beaten back and retreats.
+1168 adventurer Vesh the Wanderer has fully recovered.
+1178 combat The party is beaten back and retreats.
+1188 combat The party is beaten back and retreats.
+1208 adventurer Yara the Lucky reaches level 2.
+1208 adventurer Dara the Grim reaches level 2.
+1208 quest The party returns empty-handed from the quest to hunt a bounty.
+1216 quest The party returns empty-handed from the quest to hunt a bounty.
+1218 adventurer Yara the Lucky has fully recovered.
+1219 quest A party of 2 sets out to escort a caravan (tier 3).
+1222 adventurer Dara the Grim has fully recovered.
+1223 quest A party of 1 sets out to clear a dungeon (tier 2).
+1226 quest The party returns empty-handed from the quest to hunt a bounty.
+1227 adventurer Gull the Ironclad has fully recovered.
+1230 adventurer Kara the Ironclad has fully recovered.
+1231 quest A party of 2 sets out to retrieve an artifact (tier 4).
+1231 quest The party returns empty-handed from the quest to escort a caravan.
+1238 adventurer Pell the Cautious has fully recovered.
+1243 adventurer Vesh the Cautious has fully recovered.
+1244 quest A party of 2 sets out to gather rare herbs (tier 5).
+1244 adventurer Pell the Bold has fully recovered.
+1245 quest A party of 1 sets out to clear a dungeon (tier 1).
+1246 combat The party is beaten back and retreats.
+1254 quest The party returns empty-handed from the quest to escort a caravan.
+1261 adventurer Dara the Ember has fully recovered.
+1262 adventurer Mira the Lucky has fully recovered.
+1263 quest A party of 2 sets out to clear a dungeon (tier 5).
+1266 combat The party is beaten back and retreats.
+1270 combat The party is beaten back and retreats.
+1288 combat The encounter is won; the party heads home.
+1294 combat The party is beaten back and retreats.
+1310 quest The party returns empty-handed from the quest to clear a dungeon.
+1319 combat Vesh the Cautious falls in battle.
+1319 combat The party is beaten back and retreats.
+1320 adventurer Dara the Grim has fully recovered.
+1321 quest A party of 1 sets out to hunt a bounty (tier 2).
+1322 quest The party returns empty-handed from the quest to escort a caravan.
+1326 adventurer Rook the Wanderer reaches level 2.
+1326 quest The party returns empty-handed from the quest to retrieve an artifact.
+1328 adventurer Yara the Lucky has fully recovered.
+1331 adventurer Vesh the Wanderer has fully recovered.
+1332 quest A party of 2 sets out to gather rare herbs (tier 4).
+1332 quest The party returns victorious from the quest to clear a dungeon (+21g).
+1333 adventurer Pell the Bold has fully recovered.
+1338 adventurer Kara the Bold has fully recovered.
+1339 quest A party of 2 sets out to clear a dungeon (tier 3).
+1340 combat Mira the Lucky falls in battle.
+1340 combat The party is beaten back and retreats.
+1344 adventurer Rook the Wanderer has fully recovered.
+1345 quest A party of 1 sets out to hunt a bounty (tier 2).
+1358 adventurer Gull the Ironclad reaches level 3.
+1358 quest The party returns empty-handed from the quest to retrieve an artifact.
+1371 adventurer Kara the Ironclad has fully recovered.
+1372 quest A party of 1 sets out to escort a caravan (tier 1).
+1372 combat The party is beaten back and retreats.
+1376 adventurer Gull the Ironclad has fully recovered.
+1388 combat The party is beaten back and retreats.
+1390 combat The party is beaten back and retreats.
+1395 adventurer Pell the Cautious reaches level 2.
+1395 quest The party returns empty-handed from the quest to gather rare herbs.
+1400 combat The party is beaten back and retreats.
+1410 combat The encounter is won; the party heads home.
+1412 adventurer Pell the Cautious has fully recovered.
+1413 quest A party of 2 sets out to retrieve an artifact (tier 3).
+1418 adventurer Dara the Ember reaches level 4.
+1418 quest The party returns empty-handed from the quest to clear a dungeon.
+1424 quest The party returns empty-handed from the quest to hunt a bounty.
+1429 adventurer Dara the Ember has fully recovered.
+1436 quest The party returns empty-handed from the quest to hunt a bounty.
+1438 adventurer Pell the Bold reaches level 4.
+1438 quest The party returns empty-handed from the quest to clear a dungeon.
+1439 adventurer Dara the Grim has fully recovered.
+1440 quest A party of 2 sets out to gather rare herbs (tier 4).
+1447 adventurer Pell the Bold has fully recovered.
+1447 adventurer Rook the Wanderer has fully recovered.
+1448 quest A party of 2 sets out to hunt a bounty (tier 5).
+1449 economy Kara the Ironclad keeps Cracked Amulet from the haul.
+1449 quest The party returns victorious from the quest to escort a caravan (+25g).
+1449 adventurer Kara the Ironclad has fully recovered.
+1450 adventurer Kara the Bold has fully recovered.
+1451 quest A party of 2 sets out to escort a caravan (tier 4).
+1463 combat The party is beaten back and retreats.
+1469 quest The party returns empty-handed from the quest to gather rare herbs.
+1476 adventurer Vesh the Wanderer has fully recovered.
+1477 quest A party of 1 sets out to retrieve an artifact (tier 1).
+1479 adventurer Yara the Lucky has fully recovered.
+1485 adventurer Yara the Lucky reaches level 3.
+1509 combat The party is beaten back and retreats.
+1514 quest The party returns empty-handed from the quest to retrieve an artifact.
+1518 combat The encounter is won; the party heads home.
+1518 adventurer Pell the Cautious has fully recovered.
+1519 quest A party of 2 sets out to retrieve an artifact (tier 4).
+1521 adventurer Gull the Ironclad has fully recovered.
+1523 combat The party is beaten back and retreats.
+1526 combat The party is beaten back and retreats.
+1560 economy Vesh the Wanderer keeps Cracked Dagger from the haul.
+1560 quest The party returns victorious from the quest to retrieve an artifact (+29g).
+1561 adventurer Vesh the Wanderer has fully recovered.
+1562 quest A party of 2 sets out to hunt a bounty (tier 3).
+1579 quest The party returns empty-handed from the quest to gather rare herbs.
+1589 combat The party is beaten back and retreats.
+1593 adventurer Dara the Grim has fully recovered.
+1596 quest The party returns empty-handed from the quest to escort a caravan.
+1597 adventurer Dara the Ember has fully recovered.
+1598 quest A party of 2 sets out to gather rare herbs (tier 3).
+1602 adventurer Kara the Ironclad has fully recovered.
+1603 quest A party of 1 sets out to clear a dungeon (tier 2).
+1605 quest The party returns empty-handed from the quest to hunt a bounty.
+1612 adventurer Kara the Bold has fully recovered.
+1616 adventurer Rook the Wanderer has fully recovered.
+1617 quest A party of 2 sets out to hunt a bounty (tier 5).
+1622 combat The party is beaten back and retreats.
+1623 adventurer Pell the Bold has fully recovered.
+1642 combat The encounter is won; the party heads home.
+1649 combat The party is beaten back and retreats.
+1660 adventurer Pell the Cautious reaches level 3.
+1660 quest The party returns empty-handed from the quest to retrieve an artifact.
+1674 adventurer Pell the Cautious has fully recovered.
+1675 quest A party of 2 sets out to escort a caravan (tier 3).
+1681 adventurer Yara the Lucky has fully recovered.
+1682 quest A party of 1 sets out to gather rare herbs (tier 1).
+1682 quest The party returns victorious from the quest to clear a dungeon (+63g).
+1683 quest The party returns empty-handed from the quest to hunt a bounty.
+1685 adventurer Kara the Ironclad has fully recovered.
+1688 combat The party is beaten back and retreats.
+1689 adventurer Gull the Ironclad has fully recovered.
+1690 quest A party of 2 sets out to hunt a bounty (tier 3).
+1692 adventurer Vesh the Wanderer has fully recovered.
+1701 adventurer Dara the Grim reaches level 3.
+1701 quest The party returns empty-handed from the quest to gather rare herbs.
+1707 adventurer Dara the Ember has fully recovered.
+1708 quest A party of 2 sets out to gather rare herbs (tier 5).
+1712 adventurer Dara the Grim has fully recovered.
+1729 combat The party is beaten back and retreats.
+1730 combat The party is beaten back and retreats.
+1740 combat The party is beaten back and retreats.
+1760 adventurer Rook the Wanderer reaches level 3.
+1760 quest The party returns empty-handed from the quest to hunt a bounty.
+1772 adventurer Kara the Bold has fully recovered.
+1773 quest A party of 2 sets out to retrieve an artifact (tier 4).
+1777 quest The party returns empty-handed from the quest to gather rare herbs.
+1778 adventurer Rook the Wanderer has fully recovered.
+1781 combat The party is beaten back and retreats.
+1785 adventurer Yara the Lucky has fully recovered.
+1786 quest A party of 2 sets out to hunt a bounty (tier 5).
+1786 quest The party returns empty-handed from the quest to escort a caravan.
+1791 quest The party returns empty-handed from the quest to hunt a bounty.
+1791 adventurer Pell the Bold has fully recovered.
+1792 quest A party of 1 sets out to clear a dungeon (tier 2).
+1792 adventurer Pell the Cautious has fully recovered.
+1798 adventurer Kara the Ironclad has fully recovered.
+1798 adventurer Bram the Cautious joins the guild.
+1799 quest A party of 3 sets out to escort a caravan (tier 3).
+1800 adventurer Gull the Ironclad has fully recovered.
+1801 quest A party of 1 sets out to hunt a bounty (tier 1).
+1833 combat The encounter is won; the party heads home.
+1847 combat The party is beaten back and retreats.
+1850 combat The party is beaten back and retreats.
+1855 quest The party returns empty-handed from the quest to gather rare herbs.
+1856 combat The party is beaten back and retreats.
+1859 combat The party is beaten back and retreats.
+1866 economy Gull the Ironclad keeps Plain Mail from the haul.
+1866 quest The party returns victorious from the quest to hunt a bounty (+22g).
+1869 adventurer Gull the Ironclad has fully recovered.
+1869 adventurer Gull the Ironclad reaches level 4.
+1873 adventurer Vesh the Wanderer has fully recovered.
+1873 adventurer Dara the Ember has fully recovered.
+1874 quest A party of 3 sets out to hunt a bounty (tier 5).
+1909 quest The party returns empty-handed from the quest to clear a dungeon.
+1914 quest The party returns empty-handed from the quest to escort a caravan.
+1916 adventurer Kara the Ironclad has fully recovered.
+1919 adventurer Pell the Cautious has fully recovered.
+1920 quest A party of 2 sets out to hunt a bounty (tier 5).
+1921 adventurer Bram the Cautious has fully recovered.
+1922 quest The party returns empty-handed from the quest to retrieve an artifact.
+1922 adventurer Pell the Bold has fully recovered.
+1923 quest A party of 2 sets out to clear a dungeon (tier 3).
+1933 quest The party returns empty-handed from the quest to hunt a bounty.
+1936 adventurer Kara the Bold has fully recovered.
+1937 adventurer Dara the Grim has fully recovered.
+1938 quest A party of 2 sets out to hunt a bounty (tier 4).
+1943 adventurer Yara the Lucky has fully recovered.
+1949 combat The party is beaten back and retreats.
+1953 adventurer Rook the Wanderer has fully recovered.
+1954 quest A party of 2 sets out to retrieve an artifact (tier 3).
+1984 combat The party is beaten back and retreats.
+1992 combat The party is beaten back and retreats.
+2001 combat Dara the Grim falls in battle.
+2001 combat The party is beaten back and retreats.
+2007 combat The party is beaten back and retreats.
+2025 adventurer Vesh the Wanderer reaches level 5.
+2025 quest The party returns empty-handed from the quest to hunt a bounty.
+2028 adventurer Pell the Lucky joins the guild.
+2031 adventurer Vesh the Wanderer has fully recovered.
+2032 quest A party of 2 sets out to clear a dungeon (tier 3).
+2032 adventurer Dara the Ember has fully recovered.
+2033 quest A party of 1 sets out to clear a dungeon (tier 1).
+2034 adventurer Gull the Ironclad has fully recovered.
+2035 quest A party of 1 sets out to retrieve an artifact (tier 1).
+2046 adventurer Bram the Cautious reaches level 2.
+2046 quest The party returns empty-handed from the quest to clear a dungeon.
+2050 adventurer Pell the Bold has fully recovered.
+2053 adventurer Bram the Cautious has fully recovered.
+2054 quest A party of 2 sets out to gather rare herbs (tier 5).
+2061 quest The party returns empty-handed from the quest to retrieve an artifact.
+2065 adventurer Kara the Ironclad reaches level 5.
+2065 quest The party returns empty-handed from the quest to hunt a bounty.
+2065 adventurer Kara the Bold reaches level 5.
+2065 quest The party returns empty-handed from the quest to hunt a bounty.
+2069 adventurer Yara the Lucky has fully recovered.
+2073 adventurer Rook the Wanderer has fully recovered.
+2074 quest A party of 2 sets out to retrieve an artifact (tier 5).
+2074 combat The party is beaten back and retreats.
+2075 combat The party is beaten back and retreats.
+2076 adventurer Wren the Grim joins the guild.
+2078 adventurer Kara the Ironclad has fully recovered.
+2079 quest A party of 2 sets out to clear a dungeon (tier 4).
+2082 adventurer Pell the Cautious has fully recovered.
+2083 adventurer Kara the Bold has fully recovered.
+2084 quest A party of 2 sets out to retrieve an artifact (tier 3).
+2097 combat The party is beaten back and retreats.
+2103 adventurer Rook the Fox joins the guild.
+2116 quest The party returns empty-handed from the quest to clear a dungeon.
+2116 quest The party returns empty-handed from the quest to retrieve an artifact.
+2123 adventurer Dara the Ember has fully recovered.
+2123 adventurer Gull the Ironclad has fully recovered.
+2124 quest A party of 3 sets out to retrieve an artifact (tier 5).
+2142 combat Bram the Cautious falls in battle.
+2142 combat The party is beaten back and retreats.
+2145 combat The party is beaten back and retreats.
+2147 combat The party is beaten back and retreats.
+2150 combat The party is beaten back and retreats.
+2163 quest The party returns empty-handed from the quest to clear a dungeon.
+2169 adventurer Vesh the Wanderer has fully recovered.
+2169 adventurer Pell the Lucky has fully recovered.
+2170 quest A party of 2 sets out to clear a dungeon (tier 4).
+2173 adventurer Mira the Quick joins the guild.
+2194 combat The party is beaten back and retreats.
+2211 quest The party returns empty-handed from the quest to retrieve an artifact.
+2212 quest The party returns empty-handed from the quest to clear a dungeon.
+2216 adventurer Mira the Quick reaches level 2.
+2218 adventurer Kara the Bold has fully recovered.
+2219 quest A party of 2 sets out to clear a dungeon (tier 4).
+2221 adventurer Wren the Grim has fully recovered.
+2222 adventurer Pell the Cautious has fully recovered.
+2223 quest A party of 2 sets out to gather rare herbs (tier 5).
+2227 adventurer Yara the Lucky reaches level 4.
+2227 quest The party returns empty-handed from the quest to retrieve an artifact.
+2227 adventurer Kara the Ironclad has fully recovered.
+2228 quest A party of 1 sets out to hunt a bounty (tier 2).
+2231 quest The party returns empty-handed from the quest to gather rare herbs.
+2239 adventurer Rook the Wanderer has fully recovered.
+2245 adventurer Yara the Lucky has fully recovered.
+2246 quest A party of 2 sets out to gather rare herbs (tier 3).
+2247 adventurer Pell the Bold has fully recovered.
+2248 quest A party of 1 sets out to escort a caravan (tier 1).
+2248 combat Pell the Lucky falls in battle.
+2248 combat The party is beaten back and retreats.
+2265 adventurer Rook the Fox reaches level 2.
+2265 quest The party returns empty-handed from the quest to retrieve an artifact.
+2271 adventurer Rook the Fox has fully recovered.
+2272 adventurer Dara the Ember has fully recovered.
+2273 quest A party of 2 sets out to retrieve an artifact (tier 4).
+2273 combat The party is beaten back and retreats.
+2273 adventurer Gull the Ironclad has fully recovered.
+2289 combat The party is beaten back and retreats.
+2290 combat The party is beaten back and retreats.
+2292 combat The party is beaten back and retreats.
+2297 combat The party is beaten back and retreats.
+2319 quest The party returns empty-handed from the quest to hunt a bounty.
+2324 adventurer Kara the Ironclad has fully recovered.
+2325 quest A party of 2 sets out to retrieve an artifact (tier 4).
+2327 quest The party returns empty-handed from the quest to clear a dungeon.
+2331 quest The party returns empty-handed from the quest to escort a caravan.
+2333 combat Rook the Fox falls in battle.
+2333 combat The party is beaten back and retreats.
+2334 adventurer Vesh the Wanderer has fully recovered.
+2337 adventurer Pell the Bold has fully recovered.
+2338 quest A party of 2 sets out to hunt a bounty (tier 3).
+2349 adventurer Rook the Wanderer reaches level 4.
+2349 quest The party returns empty-handed from the quest to gather rare herbs.
+2355 adventurer Rook the Wanderer has fully recovered.
+2359 adventurer Yara the Lucky has fully recovered.
+2360 quest A party of 2 sets out to retrieve an artifact (tier 5).
+2362 quest The party returns empty-handed from the quest to clear a dungeon.
+2362 adventurer Pell the Cautious reaches level 4.
+2362 adventurer Wren the Grim reaches level 2.
+2362 quest The party returns empty-handed from the quest to gather rare herbs.
+2368 adventurer Kara the Bold has fully recovered.
+2370 adventurer Wren the Grim has fully recovered.
+2371 quest A party of 2 sets out to retrieve an artifact (tier 4).
+2371 adventurer Mira the Quick has fully recovered.
+2372 quest A party of 1 sets out to escort a caravan (tier 1).
+2373 adventurer Pell the Cautious has fully recovered.
+2374 quest A party of 1 sets out to hunt a bounty (tier 1).
+2378 adventurer Cael the Bold joins the guild.
+2394 quest The party returns empty-handed from the quest to retrieve an artifact.
+2397 combat The party is beaten back and retreats.
+2400 adventurer Dara the Ember has fully recovered.
+2401 quest A party of 2 sets out to clear a dungeon (tier 5).
+2403 combat The party is beaten back and retreats.
+2411 combat The encounter is won; the party heads home.
+2421 combat The encounter is won; the party heads home.
+2437 adventurer Yara the Ironclad joins the guild.
+2445 combat Yara the Lucky falls in battle.
+2445 combat The party is beaten back and retreats.
+2446 combat The party is beaten back and retreats.
+2451 economy Mira the Quick keeps Cracked Sword from the haul.
+2451 quest The party returns victorious from the quest to escort a caravan (+23g).
+2452 adventurer Mira the Quick has fully recovered.
+2453 quest A party of 2 sets out to clear a dungeon (tier 4).
+2469 quest The party returns empty-handed from the quest to hunt a bounty.
+2469 economy Pell the Cautious keeps Plain Mail from the haul.
+2469 quest The party returns victorious from the quest to hunt a bounty (+27g).
+2470 quest The party returns empty-handed from the quest to retrieve an artifact.
+2470 adventurer Pell the Cautious has fully recovered.
+2473 adventurer Vesh the Wanderer has fully recovered.
+2474 quest A party of 2 sets out to clear a dungeon (tier 4).
+2476 adventurer Gull the Ironclad has fully recovered.
+2477 adventurer Pell the Bold has fully recovered.
+2478 quest A party of 2 sets out to escort a caravan (tier 5).
+2481 adventurer Kara the Ironclad has fully recovered.
+2483 combat The party is beaten back and retreats.
+2515 combat The party is beaten back and retreats.
+2522 quest The party returns empty-handed from the quest to retrieve an artifact.
+2531 quest The party returns empty-handed from the quest to retrieve an artifact.
+2536 adventurer Wren the Grim has fully recovered.
+2537 quest A party of 2 sets out to hunt a bounty (tier 5).
+2541 adventurer Kara the Bold has fully recovered.
+2541 adventurer Rook the Wanderer has fully recovered.
+2542 quest A party of 2 sets out to escort a caravan (tier 3).
+2546 combat The party is beaten back and retreats.
+2560 combat The party is beaten back and retreats.
+2566 adventurer Dara the Ember reaches level 5.
+2566 adventurer Cael the Bold reaches level 2.
+2566 quest The party returns empty-handed from the quest to clear a dungeon.
+2577 adventurer Dara the Ember has fully recovered.
+2578 quest A party of 1 sets out to gather rare herbs (tier 1).
+2578 adventurer Yara the Ironclad reaches level 2.
+2578 adventurer Mira the Quick reaches level 3.
+2578 quest The party returns empty-handed from the quest to clear a dungeon.
+2579 adventurer Cael the Bold has fully recovered.
+2580 quest A party of 1 sets out to gather rare herbs (tier 1).
+2591 adventurer Yara the Ironclad has fully recovered.
+2594 adventurer Mira the Quick has fully recovered.
+2595 quest A party of 2 sets out to clear a dungeon (tier 5).
+2601 combat The encounter is won; the party heads home.
+2608 combat Wren the Grim falls in battle.
+2608 combat The party is beaten back and retreats.
+2608 combat The encounter is won; the party heads home.
+2619 quest The party returns empty-handed from the quest to clear a dungeon.
+2619 combat The party is beaten back and retreats.
+2627 adventurer Pell the Cautious has fully recovered.
+2630 adventurer Vesh the Wanderer has fully recovered.
+2631 quest A party of 2 sets out to clear a dungeon (tier 4).
+2639 quest The party returns victorious from the quest to gather rare herbs (+31g).
+2641 adventurer Dara the Ember has fully recovered.
+2643 quest The party returns empty-handed from the quest to escort a caravan.
+2651 adventurer Gull the Ironclad has fully recovered.
+2652 quest A party of 2 sets out to clear a dungeon (tier 3).
+2657 adventurer Pell the Bold has fully recovered.
+2659 quest The party returns empty-handed from the quest to gather rare herbs.
+2661 economy Kara the Bold keeps Sturdy Staff from the haul.
+2661 quest The party returns victorious from the quest to escort a caravan (+74g).
+2664 adventurer Kara the Bold has fully recovered.
+2664 adventurer Rook the Wanderer has fully recovered.
+2665 quest A party of 2 sets out to retrieve an artifact (tier 3).
+2665 adventurer Cael the Bold has fully recovered.
+2666 quest A party of 2 sets out to hunt a bounty (tier 4).
+2672 combat The party is beaten back and retreats.
+2680 quest The party returns empty-handed from the quest to hunt a bounty.
+2696 adventurer Kara the Ironclad has fully recovered.
+2697 quest A party of 1 sets out to clear a dungeon (tier 2).
+2706 combat The party is beaten back and retreats.
+2711 combat The party is beaten back and retreats.
+2726 combat The party is beaten back and retreats.
+2726 combat The party is beaten back and retreats.
+2745 combat The party is beaten back and retreats.
+2750 quest The party returns empty-handed from the quest to clear a dungeon.
+2765 adventurer Yara the Ironclad has fully recovered.
+2771 quest The party returns empty-handed from the quest to clear a dungeon.
+2771 adventurer Mira the Quick has fully recovered.
+2772 quest A party of 2 sets out to hunt a bounty (tier 4).
+2777 adventurer Gull the Ironclad has fully recovered.
+2782 quest The party returns empty-handed from the quest to clear a dungeon.
+2784 adventurer Dara the Ember has fully recovered.
+2785 quest A party of 2 sets out to escort a caravan (tier 3).
+2787 adventurer Pell the Bold reaches level 5.
+2787 quest The party returns empty-handed from the quest to hunt a bounty.
+2788 quest The party returns empty-handed from the quest to retrieve an artifact.
+2789 adventurer Pell the Cautious has fully recovered.
+2790 quest A party of 1 sets out to retrieve an artifact (tier 1).
+2791 adventurer Kara the Bold has fully recovered.
+2792 adventurer Vesh the Wanderer has fully recovered.
+2793 quest A party of 2 sets out to retrieve an artifact (tier 5).
+2794 quest The party returns empty-handed from the quest to clear a dungeon.
+2795 adventurer Rook the Wanderer has fully recovered.
+2795 adventurer Cael the Bold has fully recovered.
+2796 quest A party of 2 sets out to hunt a bounty (tier 4).
+2805 adventurer Pell the Bold has fully recovered.
+2806 quest A party of 1 sets out to clear a dungeon (tier 1).
+2807 adventurer Kara the Ironclad has fully recovered.
+2825 combat The encounter is won; the party heads home.
+2843 combat Yara the Ironclad falls in battle.
+2843 combat The party is beaten back and retreats.
+2845 adventurer Finn the Ironclad joins the guild.
+2846 quest A party of 2 sets out to clear a dungeon (tier 5).
+2847 combat The encounter is won; the party heads home.
+2850 combat The party is beaten back and retreats.
+2861 combat Cael the Bold falls in battle.
+2861 combat The party is beaten back and retreats.
+2861 economy Pell the Cautious keeps Plain Axe from the haul.
+2861 quest The party returns victorious from the quest to retrieve an artifact (+32g).
+2861 adventurer Pell the Cautious has fully recovered.
+2881 combat The party is beaten back and retreats.
+2889 quest The party returns victorious from the quest to clear a dungeon (+28g).
+2890 adventurer Pell the Bold has fully recovered.
+2891 quest A party of 2 sets out to retrieve an artifact (tier 5).
+2892 adventurer Cael the Silent joins the guild.
+2915 quest The party returns empty-handed from the quest to hunt a bounty.
+2916 adventurer Gull the Ironclad reaches level 5.
+2916 quest The party returns empty-handed from the quest to escort a caravan.
+2916 combat The party is beaten back and retreats.
+2920 adventurer Gull the Ironclad has fully recovered.
+2921 quest A party of 2 sets out to clear a dungeon (tier 4).
+2923 adventurer Dara the Ember has fully recovered.
+2924 quest A party of 1 sets out to gather rare herbs (tier 2).
+2927 quest The party returns empty-handed from the quest to hunt a bounty.
+2934 adventurer Rook the Wanderer has fully recovered.
+2935 adventurer Mira the Quick has fully recovered.
+2936 quest A party of 2 sets out to gather rare herbs (tier 4).
+2961 combat The party is beaten back and retreats.
+2963 combat The party is beaten back and retreats.
+2970 quest The party returns empty-handed from the quest to retrieve an artifact.
+2977 adventurer Kara the Bold has fully recovered.
+2987 adventurer Finn the Ironclad reaches level 2.
+2987 quest The party returns empty-handed from the quest to clear a dungeon.
+2988 adventurer Vesh the Wanderer has fully recovered.
+2989 quest A party of 2 sets out to clear a dungeon (tier 3).
+2995 combat The party is beaten back and retreats.
+2995 adventurer Finn the Ironclad has fully recovered.
+2996 quest A party of 1 sets out to retrieve an artifact (tier 1).
+2998 adventurer Kara the Ironclad has fully recovered.
+3003 quest The party returns empty-handed from the quest to gather rare herbs.
+3013 combat The party is beaten back and retreats.
+3018 adventurer Dara the Ember has fully recovered.
+3019 quest A party of 2 sets out to escort a caravan (tier 3).
+3027 combat The party is beaten back and retreats.
+3032 quest The party returns empty-handed from the quest to retrieve an artifact.
+3038 adventurer Pell the Cautious has fully recovered.
+3039 combat The encounter is won; the party heads home.
+3047 adventurer Pell the Bold has fully recovered.
+3048 quest A party of 2 sets out to escort a caravan (tier 3).
+3059 quest The party returns empty-handed from the quest to retrieve an artifact.
+3069 adventurer Finn the Ironclad has fully recovered.
+3070 quest A party of 1 sets out to gather rare herbs (tier 1).
+3070 adventurer Cael the Silent reaches level 2.
+3070 quest The party returns empty-handed from the quest to clear a dungeon.
+3074 combat The encounter is won; the party heads home.
+3078 adventurer Cael the Silent has fully recovered.
+3079 adventurer Gull the Ironclad has fully recovered.
+3080 quest A party of 2 sets out to hunt a bounty (tier 3).
+3090 economy Kara the Bold sells Sturdy Bow to the guild (30g).
+3090 quest The party returns victorious from the quest to clear a dungeon (+88g).
+3091 quest The party returns empty-handed from the quest to gather rare herbs.
+3091 adventurer Kara the Bold has fully recovered.
+3092 quest A party of 1 sets out to hunt a bounty (tier 2).
+3093 adventurer Vesh the Wanderer has fully recovered.
+3094 economy Vesh the Wanderer buys Sturdy Bow (60g).
+3096 adventurer Rook the Wanderer has fully recovered.
+3096 adventurer Mira the Quick has fully recovered.
+3096 economy Rook the Wanderer buys Cracked Dagger (12g).
+3097 quest A party of 3 sets out to clear a dungeon (tier 4).
+3104 combat The party is beaten back and retreats.
+3115 combat The party is beaten back and retreats.
+3130 quest The party returns victorious from the quest to escort a caravan (+60g).
+3131 adventurer Dara the Ember has fully recovered.
+3132 quest A party of 1 sets out to retrieve an artifact (tier 1).
+3132 adventurer Kara the Ironclad has fully recovered.
+3133 quest A party of 1 sets out to retrieve an artifact (tier 1).
+3133 combat The party is beaten back and retreats.
+3139 quest The party returns empty-handed from the quest to gather rare herbs.
+3143 adventurer Finn the Ironclad has fully recovered.
+3144 quest A party of 1 sets out to escort a caravan (tier 1).
+3148 combat The party is beaten back and retreats.
+3162 combat The party is beaten back and retreats.
+3165 combat The encounter is won; the party heads home.
+3175 quest The party returns empty-handed from the quest to hunt a bounty.
+3176 combat The encounter is won; the party heads home.
+3183 adventurer Pell the Cautious reaches level 5.
+3183 quest The party returns empty-handed from the quest to escort a caravan.
+3185 combat The party is beaten back and retreats.
+3186 adventurer Kara the Bold has fully recovered.
+3189 adventurer Pell the Bold has fully recovered.
+3190 quest A party of 2 sets out to clear a dungeon (tier 3).
+3191 adventurer Pell the Cautious has fully recovered.
+3192 quest A party of 1 sets out to escort a caravan (tier 2).
+3193 quest The party returns empty-handed from the quest to retrieve an artifact.
+3200 adventurer Dara the Ember has fully recovered.
+3217 quest The party returns empty-handed from the quest to hunt a bounty.
+3220 adventurer Kara the Ironclad reaches level 6.
+3220 economy Kara the Ironclad sells Plain Cloak to the guild (6g).
+3220 quest The party returns victorious from the quest to retrieve an artifact (+27g).
+3220 adventurer Gull the Ironclad has fully recovered.
+3220 economy Gull the Ironclad buys Plain Cloak (13g).
+3221 quest A party of 2 sets out to hunt a bounty (tier 4).
+3221 adventurer Kara the Ironclad has fully recovered.
+3222 adventurer Cael the Silent has fully recovered.
+3223 quest A party of 2 sets out to retrieve an artifact (tier 5).
+3227 quest The party returns empty-handed from the quest to escort a caravan.
+3231 adventurer Finn the Ironclad has fully recovered.
+3232 quest A party of 1 sets out to clear a dungeon (tier 2).
+3234 adventurer Vesh the Wanderer reaches level 6.
+3234 adventurer Rook the Wanderer reaches level 5.
+3234 adventurer Mira the Quick reaches level 4.
+3234 quest The party returns victorious from the quest to clear a dungeon (+113g).
+3235 adventurer Vesh the Wanderer has fully recovered.
+3235 adventurer Rook the Wanderer has fully recovered.
+3236 quest A party of 2 sets out to escort a caravan (tier 4).
+3237 adventurer Mira the Quick has fully recovered.
+3240 combat The party is beaten back and retreats.
+3241 combat The encounter is won; the party heads home.
+3264 adventurer Orin the Ember joins the guild.
+3265 quest A party of 2 sets out to hunt a bounty (tier 3).
+3272 combat The party is beaten back and retreats.
+3289 quest The party returns empty-handed from the quest to escort a caravan.
+3293 adventurer Kara the Bold reaches level 6.
+3293 quest The party returns victorious from the quest to clear a dungeon (+86g).
+3294 adventurer Pell the Bold has fully recovered.
+3295 adventurer Kara the Bold has fully recovered.
+3296 quest A party of 2 sets out to retrieve an artifact (tier 4).
+3299 combat The party is beaten back and retreats.
+3299 adventurer Pell the Cautious has fully recovered.
+3300 quest A party of 1 sets out to clear a dungeon (tier 1).
+3300 combat The party is beaten back and retreats.
+3310 combat The party is beaten back and retreats.
+3313 quest The party returns empty-handed from the quest to clear a dungeon.
+3315 combat The party is beaten back and retreats.
+3317 adventurer Finn the Ironclad has fully recovered.
+3337 combat The encounter is won; the party heads home.
+3354 adventurer Vesh the Quick joins the guild.
+3355 quest A party of 2 sets out to gather rare herbs (tier 3).
+3366 quest The party returns empty-handed from the quest to hunt a bounty.
+3371 combat The party is beaten back and retreats.
+3375 quest The party returns victorious from the quest to clear a dungeon (+32g).
+3377 adventurer Pell the Cautious has fully recovered.
+3378 quest A party of 1 sets out to clear a dungeon (tier 2).
+3378 quest The party returns empty-handed from the quest to hunt a bounty.
+3378 quest The party returns empty-handed from the quest to retrieve an artifact.
+3380 adventurer Orin the Ember has fully recovered.
+3382 adventurer Mira the Quick has fully recovered.
+3383 quest A party of 2 sets out to retrieve an artifact (tier 4).
+3383 adventurer Gull the Ironclad has fully recovered.
+3384 quest A party of 1 sets out to hunt a bounty (tier 2).
+3385 quest The party returns empty-handed from the quest to escort a caravan.
+3389 adventurer Dara the Ember has fully recovered.
+3389 adventurer Kara the Ironclad has fully recovered.
+3390 quest A party of 2 sets out to clear a dungeon (tier 3).
+3392 adventurer Vesh the Wanderer has fully recovered.
+3396 adventurer Rook the Wanderer has fully recovered.
+3397 quest A party of 2 sets out to hunt a bounty (tier 4).
+3397 adventurer Cael the Silent has fully recovered.
+3410 combat The party is beaten back and retreats.
+3424 combat The encounter is won; the party heads home.
+3432 combat The party is beaten back and retreats.
+3437 adventurer Cael the Silent reaches level 3.
+3447 quest The party returns empty-handed from the quest to retrieve an artifact.
+3453 adventurer Kara the Bold has fully recovered.
+3454 quest A party of 2 sets out to gather rare herbs (tier 5).
+3454 adventurer Pell the Bold has fully recovered.
+3458 combat The party is beaten back and retreats.
+3459 combat The party is beaten back and retreats.
+3465 economy Gull the Ironclad keeps Fine Plate from the haul.
+3465 economy Gull the Ironclad sells Plain Mail to the guild (5g).
+3465 quest The party returns victorious from the quest to hunt a bounty (+56g).
+3466 quest The party returns empty-handed from the quest to gather rare herbs.
+3467 adventurer Gull the Ironclad has fully recovered.
+3468 quest A party of 2 sets out to retrieve an artifact (tier 4).
+3471 combat The encounter is won; the party heads home.
+3478 adventurer Finn the Ironclad has fully recovered.
+3479 adventurer Vesh the Quick has fully recovered.
+3480 quest A party of 2 sets out to hunt a bounty (tier 5).
+3487 quest The party returns empty-handed from the quest to clear a dungeon.
+3492 adventurer Pell the Cautious has fully recovered.
+3493 quest A party of 1 sets out to escort a caravan (tier 2).
+3527 quest The party returns empty-handed from the quest to clear a dungeon.
+3535 combat The party is beaten back and retreats.
+3535 adventurer Kara the Ironclad has fully recovered.
+3536 adventurer Orin the Ember reaches level 2.
+3536 quest The party returns empty-handed from the quest to retrieve an artifact.
+3538 combat The party is beaten back and retreats.
+3539 adventurer Dara the Ember has fully recovered.
+3540 quest A party of 2 sets out to escort a caravan (tier 4).
+3546 economy Vesh the Wanderer keeps Sturdy Ring from the haul.
+3546 economy Vesh the Wanderer sells Fine Charm to the guild (24g).
+3546 quest The party returns victorious from the quest to hunt a bounty (+85g).
+3550 adventurer Vesh the Wanderer has fully recovered.
+3550 adventurer Rook the Wanderer has fully recovered.
+3550 adventurer Mira the Quick has fully recovered.
+3550 economy Vesh the Wanderer buys Plain Mail (11g).
+3551 quest A party of 3 sets out to clear a dungeon (tier 5).
+3551 combat The party is beaten back and retreats.
+3554 adventurer Orin the Ember has fully recovered.
+3555 quest A party of 1 sets out to hunt a bounty (tier 2).
+3562 combat Vesh the Quick falls in battle.
+3562 combat The party is beaten back and retreats.
+3600 combat The party is beaten back and retreats.
+3603 quest The party returns empty-handed from the quest to retrieve an artifact.
+3603 combat The party is beaten back and retreats.
+3610 quest The party returns empty-handed from the quest to escort a caravan.
+3610 adventurer Gull the Ironclad has fully recovered.
+3615 adventurer Pell the Bold has fully recovered.
+3616 quest A party of 2 sets out to gather rare herbs (tier 5).
+3623 quest The party returns empty-handed from the quest to gather rare herbs.
+3624 adventurer Pell the Cautious has fully recovered.
+3625 quest A party of 1 sets out to retrieve an artifact (tier 2).
+3625 combat The party is beaten back and retreats.
+3631 adventurer Finn the Fox joins the guild.
+3636 adventurer Cael the Silent has fully recovered.
+3637 quest A party of 2 sets out to gather rare herbs (tier 5).
+3641 adventurer Kara the Bold has fully recovered.
+3642 economy Kara the Bold buys Fine Charm (48g).
+3645 adventurer Finn the Ironclad reaches level 3.
+3645 quest The party returns empty-handed from the quest to hunt a bounty.
+3652 quest The party returns empty-handed from the quest to hunt a bounty.
+3656 adventurer Finn the Ironclad has fully recovered.
+3657 quest A party of 2 sets out to escort a caravan (tier 4).
+3661 quest The party returns empty-handed from the quest to escort a caravan.
+3664 adventurer Orin the Ember has fully recovered.
+3665 quest A party of 1 sets out to clear a dungeon (tier 1).
+3665 combat The party is beaten back and retreats.
+3667 adventurer Kara the Ironclad has fully recovered.
+3681 adventurer Dara the Ember has fully recovered.
+3682 quest A party of 2 sets out to retrieve an artifact (tier 5).
+3687 combat The party is beaten back and retreats.
+3700 quest The party returns empty-handed from the quest to clear a dungeon.
+3705 adventurer Rook the Wanderer has fully recovered.
+3705 economy Rook the Wanderer buys Plain Band (13g).
+3706 quest The party returns empty-handed from the quest to retrieve an artifact.
+3707 adventurer Vesh the Wanderer has fully recovered.
+3708 quest A party of 2 sets out to escort a caravan (tier 3).
+3708 combat The party is beaten back and retreats.
+3715 adventurer Mira the Quick has fully recovered.
+3721 combat The party is beaten back and retreats.
+3723 adventurer Pell the Cautious has fully recovered.
+3724 quest A party of 2 sets out to clear a dungeon (tier 4).
+3724 combat Finn the Fox falls in battle.
+3724 combat The party is beaten back and retreats.
+3752 quest The party returns empty-handed from the quest to clear a dungeon.
+3759 quest The party returns empty-handed from the quest to gather rare herbs.
+3760 adventurer Orin the Ember has fully recovered.
+3762 combat The party is beaten back and retreats.
+3763 combat The party is beaten back and retreats.
+3772 adventurer Pell the Bold has fully recovered.
+3773 quest A party of 2 sets out to gather rare herbs (tier 3).
+3773 adventurer Gull the Ironclad has fully recovered.
+3785 combat The party is beaten back and retreats.
+3786 quest The party returns empty-handed from the quest to escort a caravan.
+3801 adventurer Kara the Bold has fully recovered.
+3802 quest A party of 2 sets out to escort a caravan (tier 5).
+3802 adventurer Finn the Ironclad has fully recovered.
+3812 quest The party returns empty-handed from the quest to gather rare herbs.
+3817 quest The party returns empty-handed from the quest to escort a caravan.
+3820 adventurer Cael the Silent has fully recovered.
+3821 quest A party of 2 sets out to hunt a bounty (tier 3).
+3824 adventurer Vesh the Wanderer has fully recovered.
+3825 quest A party of 1 sets out to escort a caravan (tier 2).
+3828 adventurer Rook the Wanderer has fully recovered.
+3829 quest A party of 1 sets out to clear a dungeon (tier 2).
+3837 combat The party is beaten back and retreats.
+3845 quest The party returns empty-handed from the quest to retrieve an artifact.
+3847 quest The party returns empty-handed from the quest to clear a dungeon.
+3855 adventurer Kara the Ironclad has fully recovered.
+3856 quest A party of 1 sets out to retrieve an artifact (tier 2).
+3859 adventurer Mira the Quick has fully recovered.
+3863 adventurer Pell the Cautious has fully recovered.
+3864 quest A party of 2 sets out to hunt a bounty (tier 5).
+3868 adventurer Dara the Ember has fully recovered.
+3869 quest A party of 1 sets out to hunt a bounty (tier 1).
+3871 combat The party is beaten back and retreats.
+3873 combat The party is beaten back and retreats.
+3880 combat The party is beaten back and retreats.
+3886 combat The party is beaten back and retreats.
+3900 combat The party is beaten back and retreats.
+3902 quest The party returns empty-handed from the quest to gather rare herbs.
+3904 combat The party is beaten back and retreats.
+3910 adventurer Pell the Bold has fully recovered.
+3911 adventurer Pell the Bold reaches level 6.
+3912 adventurer Orin the Ember has fully recovered.
+3913 quest A party of 2 sets out to hunt a bounty (tier 4).
+3918 quest The party returns empty-handed from the quest to escort a caravan.
+3932 quest The party returns empty-handed from the quest to clear a dungeon.
+3933 adventurer Vesh the Wanderer has fully recovered.
+3934 quest A party of 1 sets out to hunt a bounty (tier 2).
+3935 combat The party is beaten back and retreats.
+3940 quest The party returns empty-handed from the quest to hunt a bounty.
+3945 quest The party returns empty-handed from the quest to escort a caravan.
+3945 quest The party returns empty-handed from the quest to retrieve an artifact.
+3947 adventurer Dara the Ember has fully recovered.
+3947 adventurer Rook the Wanderer has fully recovered.
+3948 quest A party of 2 sets out to hunt a bounty (tier 4).
+3952 quest The party returns empty-handed from the quest to hunt a bounty.
+3953 adventurer Kara the Ironclad has fully recovered.
+3954 quest A party of 1 sets out to retrieve an artifact (tier 1).
+3954 adventurer Gull the Ironclad has fully recovered.
+3961 adventurer Cael the Silent has fully recovered.
+3962 quest A party of 2 sets out to retrieve an artifact (tier 4).
+3962 adventurer Kara the Bold has fully recovered.
+3963 adventurer Finn the Ironclad has fully recovered.
+3964 quest A party of 2 sets out to gather rare herbs (tier 5).
+3987 combat The party is beaten back and retreats.
+3988 combat The party is beaten back and retreats.
+3991 combat The encounter is won; the party heads home.
+4007 quest The party returns empty-handed from the quest to hunt a bounty.
+4013 adventurer Pell the Cautious has fully recovered.
+4014 quest A party of 1 sets out to gather rare herbs (tier 1).
+4016 combat The party is beaten back and retreats.
+4020 adventurer Mira the Quick has fully recovered.
+4021 quest A party of 1 sets out to hunt a bounty (tier 1).
+4029 quest The party returns victorious from the quest to retrieve an artifact (+26g).
+4029 adventurer Kara the Ironclad has fully recovered.
+4030 quest A party of 1 sets out to gather rare herbs (tier 1).
+4037 combat The party is beaten back and retreats.
+4043 quest The party returns empty-handed from the quest to hunt a bounty.
+4048 adventurer Vesh the Wanderer has fully recovered.
+4050 combat The party is beaten back and retreats.
+4056 combat The encounter is won; the party heads home.
+4061 combat The encounter is won; the party heads home.
+4062 adventurer Orin the Ember reaches level 3.
+4062 quest The party returns empty-handed from the quest to hunt a bounty.
+4068 combat The party is beaten back and retreats.
+4074 adventurer Pell the Bold has fully recovered.
+4075 quest A party of 2 sets out to escort a caravan (tier 5).
+4076 adventurer Dara the Quick joins the guild.
+4077 quest A party of 1 sets out to clear a dungeon (tier 1).
+4078 adventurer Orin the Ember has fully recovered.
+4085 adventurer Dara the Ember reaches level 6.
+4085 quest The party returns empty-handed from the quest to hunt a bounty.
+4093 economy Kara the Ironclad keeps Plain Staff from the haul.
+4093 quest The party returns victorious from the quest to gather rare herbs (+20g).
+4095 adventurer Dara the Ember has fully recovered.
+4095 adventurer Kara the Ironclad has fully recovered.
+4096 quest A party of 3 sets out to gather rare herbs (tier 4).
+4098 adventurer Rook the Wanderer has fully recovered.
+4099 economy Pell the Cautious sells Cracked Bow to the guild (4g).
+4099 quest The party returns victorious from the quest to gather rare herbs (+32g).
+4101 adventurer Pell the Cautious has fully recovered.
+4102 quest A party of 2 sets out to escort a caravan (tier 3).
+4113 quest The party returns empty-handed from the quest to retrieve an artifact.
+4114 combat The party is beaten back and retreats.
+4116 quest The party returns empty-handed from the quest to hunt a bounty.
+4118 adventurer Gull the Ironclad has fully recovered.
+4118 adventurer Mira the Quick has fully recovered.
+4118 adventurer Cael the Silent has fully recovered.
+4119 quest A party of 3 sets out to retrieve an artifact (tier 4).
+4137 quest The party returns empty-handed from the quest to gather rare herbs.
+4146 adventurer Kara the Bold has fully recovered.
+4147 quest A party of 1 sets out to retrieve an artifact (tier 1).
+4147 combat The party is beaten back and retreats.
+4152 combat The party is beaten back and retreats.
+4152 quest The party returns empty-handed from the quest to clear a dungeon.
+4153 adventurer Finn the Ironclad has fully recovered.
+4154 quest A party of 1 sets out to hunt a bounty (tier 2).
+4165 adventurer Dara the Quick has fully recovered.
+4168 combat The party is beaten back and retreats.
+4181 combat The party is beaten back and retreats.
+4192 adventurer Dara the Quick reaches level 2.
+4195 combat The encounter is won; the party heads home.
+4203 quest The party returns empty-handed from the quest to escort a caravan.
+4207 adventurer Pell the Cautious has fully recovered.
+4208 quest A party of 2 sets out to gather rare herbs (tier 4).
+4209 combat The party is beaten back and retreats.
+4216 adventurer Rook the Wanderer has fully recovered.
+4220 quest The party returns empty-handed from the quest to escort a caravan.
+4228 adventurer Vesh the Wanderer has fully recovered.
+4229 quest A party of 2 sets out to retrieve an artifact (tier 4).
+4235 adventurer Pell the Bold has fully recovered.
+4236 economy Pell the Bold buys Cracked Bow (8g).
+4241 quest The party returns empty-handed from the quest to gather rare herbs.
+4244 adventurer Mira the Quick reaches level 5.
+4244 adventurer Cael the Silent reaches level 4.
+4244 quest The party returns empty-handed from the quest to retrieve an artifact.
+4244 quest The party returns victorious from the quest to retrieve an artifact (+23g).
+4245 adventurer Kara the Bold has fully recovered.
+4245 adventurer Kara the Ironclad has fully recovered.
+4246 quest A party of 3 sets out to retrieve an artifact (tier 5).
+4247 adventurer Orin the Ember has fully recovered.
+4248 quest A party of 1 sets out to escort a caravan (tier 1).
+4248 adventurer Gull the Ironclad has fully recovered.
+4248 adventurer Mira the Quick has fully recovered.
+4249 quest A party of 2 sets out to escort a caravan (tier 3).
+4249 adventurer Dara the Ember has fully recovered.
+4250 quest A party of 1 sets out to retrieve an artifact (tier 1).
+4253 adventurer Cael the Silent has fully recovered.
+4265 quest The party returns empty-handed from the quest to hunt a bounty.
+4269 combat Dara the Quick falls in battle.
+4269 combat The party is beaten back and retreats.
+4277 combat The encounter is won; the party heads home.
+4278 adventurer Finn the Ironclad has fully recovered.
+4279 quest A party of 2 sets out to escort a caravan (tier 5).
+4289 combat The encounter is won; the party heads home.
+4290 adventurer Kara the Ember joins the guild.
+4300 combat The party is beaten back and retreats.
+4304 combat The party is beaten back and retreats.
+4307 economy Orin the Ember keeps Plain Dagger from the haul.
+4307 quest The party returns victorious from the quest to escort a caravan (+31g).
+4307 adventurer Orin the Ember has fully recovered.
+4308 quest A party of 2 sets out to escort a caravan (tier 5).
+4326 combat The party is beaten back and retreats.
+4329 quest The party returns victorious from the quest to retrieve an artifact (+23g).
+4330 adventurer Dara the Ember has fully recovered.
+4331 quest A party of 1 sets out to retrieve an artifact (tier 2).
+4331 quest The party returns empty-handed from the quest to gather rare herbs.
+4341 adventurer Pell the Cautious has fully recovered.
+4358 combat The party is beaten back and retreats.
+4360 adventurer Gull the Ironclad reaches level 6.
+4360 quest The party returns empty-handed from the quest to escort a caravan.
+4368 adventurer Gull the Ironclad has fully recovered.
+4369 quest A party of 2 sets out to gather rare herbs (tier 5).
+4371 adventurer Mira the Quick has fully recovered.
+4372 adventurer Rook the Wanderer reaches level 6.
+4372 quest The party returns empty-handed from the quest to retrieve an artifact.
+4380 adventurer Vesh the Wanderer has fully recovered.
+4381 quest A party of 2 sets out to retrieve an artifact (tier 3).
+4381 adventurer Rook the Wanderer has fully recovered.
+4382 quest A party of 1 sets out to clear a dungeon (tier 1).
+4383 combat The party is beaten back and retreats.
+4383 combat The party is beaten back and retreats.
+4407 quest The party returns empty-handed from the quest to retrieve an artifact.
+4412 adventurer Kara the Ironclad has fully recovered.
+4417 adventurer Kara the Bold has fully recovered.
+4418 quest A party of 2 sets out to escort a caravan (tier 3).
+4419 combat The encounter is won; the party heads home.
+4420 adventurer Orin the Fox joins the guild.
+4421 adventurer Pell the Bold has fully recovered.
+4422 quest A party of 2 sets out to hunt a bounty (tier 4).
+4436 quest The party returns empty-handed from the quest to retrieve an artifact.
+4438 adventurer Finn the Ironclad reaches level 4.
+4438 quest The party returns empty-handed from the quest to escort a caravan.
+4444 combat The encounter is won; the party heads home.
+4444 adventurer Dara the Ember has fully recovered.
+4454 combat The party is beaten back and retreats.
+4457 quest The party returns victorious from the quest to clear a dungeon (+21g).
+4457 adventurer Finn the Ironclad has fully recovered.
+4458 quest A party of 2 sets out to escort a caravan (tier 4).
+4458 adventurer Cael the Silent has fully recovered.
+4459 adventurer Kara the Ember reaches level 2.
+4459 quest The party returns empty-handed from the quest to escort a caravan.
+4459 adventurer Rook the Wanderer has fully recovered.
+4460 quest A party of 2 sets out to escort a caravan (tier 4).
+4470 adventurer Kara the Ember has fully recovered.
+4474 adventurer Orin the Ember has fully recovered.
+4475 quest A party of 2 sets out to gather rare herbs (tier 4).
+4480 combat The party is beaten back and retreats.
+4500 combat Orin the Fox falls in battle.
+4500 combat The party is beaten back and retreats.
+4508 quest The party returns victorious from the quest to retrieve an artifact (+62g).
+4509 adventurer Mira the Quick has fully recovered.
+4510 adventurer Vesh the Wanderer has fully recovered.
+4511 quest A party of 2 sets out to hunt a bounty (tier 5).
+4527 combat The party is beaten back and retreats.
+4536 combat The party is beaten back and retreats.
+4540 quest The party returns empty-handed from the quest to gather rare herbs.
+4543 quest The party returns empty-handed from the quest to escort a caravan.
+4546 adventurer Gull the Ironclad has fully recovered.
+4547 quest A party of 1 sets out to gather rare herbs (tier 2).
+4550 combat The party is beaten back and retreats.
+4550 adventurer Pell the Cautious has fully recovered.
+4552 adventurer Kara the Ironclad has fully recovered.
+4553 quest A party of 2 sets out to gather rare herbs (tier 5).
+4558 adventurer Kara the Bold has fully recovered.
+4559 quest A party of 1 sets out to gather rare herbs (tier 2).
+4579 quest The party returns empty-handed from the quest to hunt a bounty.
+4585 combat The party is beaten back and retreats.
+4591 adventurer Pell the Bold has fully recovered.
+4595 quest The party returns empty-handed from the quest to escort a caravan.
+4601 combat The party is beaten back and retreats.
+4601 adventurer Cael the Silent has fully recovered.
+4602 quest A party of 2 sets out to escort a caravan (tier 5).
+4605 adventurer Rook the Wanderer has fully recovered.
+4606 combat The party is beaten back and retreats.
+4609 adventurer Yara the Wanderer joins the guild.
+4610 quest A party of 2 sets out to clear a dungeon (tier 5).
+4615 quest The party returns empty-handed from the quest to escort a caravan.
+4624 adventurer Finn the Ironclad has fully recovered.
+4625 quest A party of 1 sets out to clear a dungeon (tier 1).
+4626 adventurer Orin the Ember reaches level 4.
+4626 quest The party returns empty-handed from the quest to gather rare herbs.
+4628 adventurer Dara the Ember has fully recovered.
+4629 quest A party of 1 sets out to clear a dungeon (tier 2).
+4630 combat The party is beaten back and retreats.
+4636 adventurer Orin the Ember has fully recovered.
+4636 adventurer Kara the Ember has fully recovered.
+4637 quest A party of 2 sets out to hunt a bounty (tier 5).
+4654 quest The party returns empty-handed from the quest to gather rare herbs.
+4656 quest The party returns empty-handed from the quest to gather rare herbs.
+4660 quest The party returns empty-handed from the quest to hunt a bounty.
+4660 combat The encounter is won; the party heads home.
+4662 adventurer Gull the Ironclad has fully recovered.
+4663 quest A party of 1 sets out to gather rare herbs (tier 2).
+4667 adventurer Kara the Bold has fully recovered.
+4672 adventurer Mira the Quick has fully recovered.
+4673 quest A party of 2 sets out to gather rare herbs (tier 5).
+4674 adventurer Vesh the Wanderer has fully recovered.
+4682 combat Yara the Wanderer falls in battle.
+4682 combat The party is beaten back and retreats.
+4683 combat The party is beaten back and retreats.
+4683 combat The party is beaten back and retreats.
+4686 adventurer Vesh the Wanderer reaches level 7.
+4696 economy Finn the Ironclad keeps Plain Cuirass from the haul.
+4696 quest The party returns victorious from the quest to clear a dungeon (+26g).
+4697 adventurer Finn the Ironclad has fully recovered.
+4698 quest A party of 2 sets out to hunt a bounty (tier 3).
+4705 combat The encounter is won; the party heads home.
+4708 quest The party returns empty-handed from the quest to gather rare herbs.
+4708 combat The party is beaten back and retreats.
+4716 adventurer Kara the Ironclad has fully recovered.
+4721 adventurer Pell the Cautious has fully recovered.
+4722 quest A party of 2 sets out to escort a caravan (tier 4).
+4738 quest The party returns empty-handed from the quest to clear a dungeon.
+4748 quest The party returns victorious from the quest to gather rare herbs (+44g).
+4749 combat The party is beaten back and retreats.
+4749 adventurer Gull the Ironclad has fully recovered.
+4750 quest A party of 1 sets out to hunt a bounty (tier 2).
+4753 combat The encounter is won; the party heads home.
+4755 quest The party returns empty-handed from the quest to clear a dungeon.
+4758 adventurer Dara the Ember has fully recovered.
+4759 quest A party of 1 sets out to retrieve an artifact (tier 1).
+4765 quest The party returns empty-handed from the quest to escort a caravan.
+4766 adventurer Rook the Wanderer has fully recovered.
+4775 adventurer Pell the Bold has fully recovered.
+4776 quest A party of 2 sets out to gather rare herbs (tier 3).
+4777 adventurer Cael the Silent has fully recovered.
+4778 quest A party of 1 sets out to retrieve an artifact (tier 1).
+4780 adventurer Kara the Ember reaches level 3.
+4780 quest The party returns empty-handed from the quest to hunt a bounty.
+4791 adventurer Orin the Ember has fully recovered.
+4794 adventurer Kara the Ember has fully recovered.
+4795 quest A party of 2 sets out to clear a dungeon (tier 3).
+4795 combat The encounter is won; the party heads home.
+4800 combat The party is beaten back and retreats.
+4805 combat The party is beaten back and retreats.
+4809 economy Vesh the Wanderer keeps Sturdy Robe from the haul.
+4809 economy Vesh the Wanderer sells Plain Mail to the guild (5g).
+4809 quest The party returns victorious from the quest to hunt a bounty (+71g).
+4812 adventurer Finn the Ironclad has fully recovered.
+4813 quest A party of 1 sets out to retrieve an artifact (tier 2).
+4813 adventurer Vesh the Wanderer has fully recovered.
+4821 combat The party is beaten back and retreats.
+4826 quest The party returns empty-handed from the quest to gather rare herbs.
+4828 combat The party is beaten back and retreats.
+4832 economy Dara the Ember keeps Plain Dagger from the haul.
+4832 quest The party returns victorious from the quest to retrieve an artifact (+20g).
+4834 adventurer Dara the Ember has fully recovered.
+4835 quest A party of 2 sets out to retrieve an artifact (tier 5).
+4835 adventurer Mira the Quick has fully recovered.
+4836 adventurer Kara the Bold has fully recovered.
+4836 economy Mira the Quick buys Plain Mail (11g).
+4837 quest A party of 2 sets out to escort a caravan (tier 3).
+4858 combat The party is beaten back and retreats.
+4861 quest The party returns empty-handed from the quest to hunt a bounty.
+4864 adventurer Gull the Ironclad has fully recovered.
+4865 quest A party of 1 sets out to gather rare herbs (tier 1).
+4865 quest The party returns empty-handed from the quest to retrieve an artifact.
+4867 adventurer Cael the Silent has fully recovered.
+4869 combat The party is beaten back and retreats.
+4879 adventurer Pell the Cautious reaches level 6.
+4879 quest The party returns empty-handed from the quest to escort a caravan.
+4881 quest The party returns empty-handed from the quest to gather rare herbs.
+4884 adventurer Pell the Cautious has fully recovered.
+4885 quest A party of 2 sets out to clear a dungeon (tier 3).
+4887 adventurer Kara the Ironclad has fully recovered.
+4888 adventurer Rook the Wanderer has fully recovered.
+4889 quest A party of 2 sets out to retrieve an artifact (tier 3).
+4893 adventurer Pell the Bold has fully recovered.
+4894 combat The encounter is won; the party heads home.
+4905 combat The encounter is won; the party heads home.
+4913 combat The party is beaten back and retreats.
+4922 quest The party returns empty-handed from the quest to clear a dungeon.
+4924 economy Gull the Ironclad keeps Cracked Axe from the haul.
+4924 quest The party returns victorious from the quest to gather rare herbs (+25g).
+4925 adventurer Gull the Ironclad has fully recovered.
+4926 quest A party of 2 sets out to clear a dungeon (tier 4).
+4926 quest The party returns empty-handed from the quest to retrieve an artifact.
+4927 adventurer Orin the Ember has fully recovered.
+4934 adventurer Kara the Ember has fully recovered.
+4935 quest A party of 2 sets out to retrieve an artifact (tier 4).
+4936 combat The party is beaten back and retreats.
+4939 adventurer Finn the Ironclad has fully recovered.
+4940 quest A party of 1 sets out to escort a caravan (tier 1).
+4948 combat The party is beaten back and retreats.
+4971 combat The party is beaten back and retreats.
+4974 adventurer Kara the Bold reaches level 7.
+4974 quest The party returns victorious from the quest to escort a caravan (+92g).
+4976 adventurer Kara the Bold has fully recovered.
+4976 adventurer Mira the Quick has fully recovered.
+4977 quest A party of 2 sets out to retrieve an artifact (tier 3).
+4988 quest The party returns empty-handed from the quest to clear a dungeon.
+4992 quest The party returns empty-handed from the quest to retrieve an artifact.
+4998 adventurer Pell the Cautious has fully recovered.
+4998 adventurer Cael the Silent has fully recovered.
+4999 quest A party of 2 sets out to hunt a bounty (tier 3).
+4999 adventurer Vesh the Wanderer has fully recovered.
+5000 quest A party of 1 sets out to hunt a bounty (tier 1).
+5000 adventurer Dara the Ember has fully recovered.

@@ -1,0 +1,1621 @@
+{
+  "1000": {
+    "adventurers": [
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 28,
+          "defense": 11,
+          "maxHp": 63,
+          "speed": 18
+        },
+        "equipment": {
+          "accessory": {
+            "id": 2,
+            "mods": {
+              "attack": 2,
+              "defense": 2,
+              "maxHp": 4,
+              "speed": 3
+            },
+            "name": "Fine Charm",
+            "price": 48,
+            "slot": "accessory",
+            "tier": 3
+          }
+        },
+        "gold": 20,
+        "hp": 3,
+        "id": 0,
+        "level": 3,
+        "maxHp": 63,
+        "name": "Vesh the Wanderer",
+        "role": "support",
+        "stats": {
+          "dex": 15,
+          "int": 5,
+          "str": 10,
+          "vit": 6
+        },
+        "xp": 186,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 21,
+          "defense": 13,
+          "maxHp": 87,
+          "speed": 7
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 87,
+        "id": 2,
+        "level": 3,
+        "maxHp": 87,
+        "name": "Dara the Ember",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 12,
+          "str": 6,
+          "vit": 13
+        },
+        "xp": 153,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 21,
+          "defense": 12,
+          "maxHp": 87,
+          "speed": 6
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 87,
+        "id": 3,
+        "level": 3,
+        "maxHp": 87,
+        "name": "Pell the Bold",
+        "role": "healer",
+        "stats": {
+          "dex": 6,
+          "int": 12,
+          "str": 5,
+          "vit": 13
+        },
+        "xp": 137,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "ranger",
+        "combat": {
+          "attack": 27,
+          "defense": 10,
+          "maxHp": 67,
+          "speed": 16
+        },
+        "equipment": {},
+        "gold": 12,
+        "hp": 60,
+        "id": 5,
+        "level": 3,
+        "maxHp": 67,
+        "name": "Kara the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 16,
+          "int": 7,
+          "str": 8,
+          "vit": 8
+        },
+        "xp": 192,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 26,
+          "defense": 9,
+          "maxHp": 63,
+          "speed": 15
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 63,
+        "id": 4194310,
+        "level": 3,
+        "maxHp": 63,
+        "name": "Mira the Lucky",
+        "role": "support",
+        "stats": {
+          "dex": 15,
+          "int": 8,
+          "str": 9,
+          "vit": 7
+        },
+        "xp": 24,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 27,
+          "defense": 19,
+          "maxHp": 93,
+          "speed": 7
+        },
+        "equipment": {
+          "armor": {
+            "id": 1,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 6,
+              "speed": 0
+            },
+            "name": "Plain Leathers",
+            "price": 14,
+            "slot": "armor",
+            "tier": 1
+          }
+        },
+        "gold": 39,
+        "hp": 57,
+        "id": 4194320,
+        "level": 3,
+        "maxHp": 93,
+        "name": "Kara the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 7,
+          "int": 5,
+          "str": 16,
+          "vit": 13
+        },
+        "xp": 179,
+        "xpForNext": 260
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 19,
+          "defense": 9,
+          "maxHp": 53,
+          "speed": 12
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 53,
+        "id": 20971528,
+        "level": 1,
+        "maxHp": 53,
+        "name": "Vesh the Cautious",
+        "role": "support",
+        "stats": {
+          "dex": 12,
+          "int": 8,
+          "str": 9,
+          "vit": 7
+        },
+        "xp": 35,
+        "xpForNext": 50
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 23,
+          "defense": 15,
+          "maxHp": 78,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 78,
+        "id": 16777229,
+        "level": 2,
+        "maxHp": 78,
+        "name": "Gull the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 9,
+          "int": 4,
+          "str": 14,
+          "vit": 12
+        },
+        "xp": 9,
+        "xpForNext": 141
+      }
+    ],
+    "guild": {
+      "gold": 58,
+      "questsCompleted": 3,
+      "rosterSize": 8,
+      "shopStock": 0,
+      "stock": []
+    },
+    "quests": [
+      {
+        "id": 12582924,
+        "partySize": 1,
+        "phase": "returning",
+        "progress": 0.96,
+        "rewardGold": 119,
+        "tier": 5,
+        "type": "retrieve"
+      },
+      {
+        "id": 8388631,
+        "partySize": 1,
+        "phase": "returning",
+        "progress": 0.27,
+        "rewardGold": 154,
+        "tier": 5,
+        "type": "retrieve"
+      },
+      {
+        "id": 12582927,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.49,
+        "rewardGold": 68,
+        "tier": 3,
+        "type": "huntBounty"
+      },
+      {
+        "id": 12582919,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.32,
+        "rewardGold": 75,
+        "tier": 3,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 8388625,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 95,
+        "tier": 4,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 8388618,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 130,
+        "tier": 5,
+        "type": "huntBounty"
+      },
+      {
+        "id": 8388609,
+        "partySize": 1,
+        "phase": "returning",
+        "progress": 0.97,
+        "rewardGold": 28,
+        "tier": 1,
+        "type": "escort"
+      },
+      {
+        "id": 20971531,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 103,
+        "tier": 4,
+        "type": "huntBounty"
+      },
+      {
+        "id": 8388630,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 79,
+        "tier": 3,
+        "type": "escort"
+      },
+      {
+        "id": 4194328,
+        "partySize": 1,
+        "phase": "outbound",
+        "progress": 0.06,
+        "rewardGold": 61,
+        "tier": 2,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 20971534,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 82,
+        "tier": 3,
+        "type": "escort"
+      }
+    ],
+    "tick": 1000
+  },
+  "2500": {
+    "adventurers": [
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 39,
+          "defense": 12,
+          "maxHp": 73,
+          "speed": 22
+        },
+        "equipment": {
+          "accessory": {
+            "id": 2,
+            "mods": {
+              "attack": 2,
+              "defense": 2,
+              "maxHp": 4,
+              "speed": 3
+            },
+            "name": "Fine Charm",
+            "price": 48,
+            "slot": "accessory",
+            "tier": 3
+          },
+          "weapon": {
+            "id": 5,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Dagger",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 37,
+        "hp": 73,
+        "id": 0,
+        "level": 5,
+        "maxHp": 73,
+        "name": "Vesh the Wanderer",
+        "role": "support",
+        "stats": {
+          "dex": 19,
+          "int": 5,
+          "str": 12,
+          "vit": 6
+        },
+        "xp": 135,
+        "xpForNext": 559
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 25,
+          "defense": 14,
+          "maxHp": 96,
+          "speed": 7
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 62,
+        "id": 2,
+        "level": 4,
+        "maxHp": 96,
+        "name": "Dara the Ember",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 14,
+          "str": 6,
+          "vit": 14
+        },
+        "xp": 380,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 25,
+          "defense": 13,
+          "maxHp": 96,
+          "speed": 6
+        },
+        "equipment": {},
+        "gold": 13,
+        "hp": 96,
+        "id": 3,
+        "level": 4,
+        "maxHp": 96,
+        "name": "Pell the Bold",
+        "role": "healer",
+        "stats": {
+          "dex": 6,
+          "int": 14,
+          "str": 5,
+          "vit": 14
+        },
+        "xp": 340,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "ranger",
+        "combat": {
+          "attack": 36,
+          "defense": 11,
+          "maxHp": 78,
+          "speed": 21
+        },
+        "equipment": {
+          "accessory": {
+            "id": 3,
+            "mods": {
+              "attack": 1,
+              "defense": 1,
+              "maxHp": 1,
+              "speed": 1
+            },
+            "name": "Plain Band",
+            "price": 13,
+            "slot": "accessory",
+            "tier": 1
+          }
+        },
+        "gold": 29,
+        "hp": 18,
+        "id": 5,
+        "level": 5,
+        "maxHp": 78,
+        "name": "Kara the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 20,
+          "int": 7,
+          "str": 10,
+          "vit": 8
+        },
+        "xp": 108,
+        "xpForNext": 559
+      },
+      {
+        "activity": "idle",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 36,
+          "defense": 22,
+          "maxHp": 112,
+          "speed": 9
+        },
+        "equipment": {
+          "armor": {
+            "id": 1,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 6,
+              "speed": 0
+            },
+            "name": "Plain Leathers",
+            "price": 14,
+            "slot": "armor",
+            "tier": 1
+          },
+          "accessory": {
+            "id": 4,
+            "mods": {
+              "attack": 1,
+              "defense": 0,
+              "maxHp": 1,
+              "speed": 2
+            },
+            "name": "Cracked Amulet",
+            "price": 13,
+            "slot": "accessory",
+            "tier": 1
+          }
+        },
+        "gold": 92,
+        "hp": 112,
+        "id": 4194320,
+        "level": 5,
+        "maxHp": 112,
+        "name": "Kara the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 7,
+          "int": 5,
+          "str": 20,
+          "vit": 15
+        },
+        "xp": 189,
+        "xpForNext": 559
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 31,
+          "defense": 20,
+          "maxHp": 99,
+          "speed": 9
+        },
+        "equipment": {
+          "armor": {
+            "id": 6,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 3,
+              "speed": 0
+            },
+            "name": "Plain Mail",
+            "price": 11,
+            "slot": "armor",
+            "tier": 1
+          }
+        },
+        "gold": 13,
+        "hp": 99,
+        "id": 16777229,
+        "level": 4,
+        "maxHp": 99,
+        "name": "Gull the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 9,
+          "int": 4,
+          "str": 18,
+          "vit": 14
+        },
+        "xp": 278,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 25,
+          "defense": 14,
+          "maxHp": 96,
+          "speed": 8
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 65,
+        "id": 20971529,
+        "level": 4,
+        "maxHp": 96,
+        "name": "Rook the Wanderer",
+        "role": "healer",
+        "stats": {
+          "dex": 8,
+          "int": 14,
+          "str": 6,
+          "vit": 14
+        },
+        "xp": 13,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 27,
+          "defense": 16,
+          "maxHp": 99,
+          "speed": 7
+        },
+        "equipment": {
+          "armor": {
+            "id": 8,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 3,
+              "speed": 0
+            },
+            "name": "Plain Mail",
+            "price": 11,
+            "slot": "armor",
+            "tier": 1
+          }
+        },
+        "gold": 16,
+        "hp": 99,
+        "id": 4194308,
+        "level": 4,
+        "maxHp": 99,
+        "name": "Pell the Cautious",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 15,
+          "str": 6,
+          "vit": 14
+        },
+        "xp": 85,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 23,
+          "defense": 8,
+          "maxHp": 50,
+          "speed": 14
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 6,
+        "id": 25165834,
+        "level": 2,
+        "maxHp": 50,
+        "name": "Wren the Grim",
+        "role": "support",
+        "stats": {
+          "dex": 14,
+          "int": 8,
+          "str": 10,
+          "vit": 5
+        },
+        "xp": 75,
+        "xpForNext": 141
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "ranger",
+        "combat": {
+          "attack": 22,
+          "defense": 11,
+          "maxHp": 66,
+          "speed": 12
+        },
+        "equipment": {
+          "weapon": {
+            "id": 7,
+            "mods": {
+              "attack": 2,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Sword",
+            "price": 8,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 14,
+        "hp": 66,
+        "id": 33554447,
+        "level": 2,
+        "maxHp": 66,
+        "name": "Mira the Quick",
+        "role": "dps",
+        "stats": {
+          "dex": 12,
+          "int": 5,
+          "str": 10,
+          "vit": 9
+        },
+        "xp": 102,
+        "xpForNext": 141
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 16,
+          "defense": 10,
+          "maxHp": 57,
+          "speed": 10
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 17,
+        "id": 37748748,
+        "level": 1,
+        "maxHp": 57,
+        "name": "Cael the Bold",
+        "role": "support",
+        "stats": {
+          "dex": 10,
+          "int": 8,
+          "str": 9,
+          "vit": 8
+        },
+        "xp": 21,
+        "xpForNext": 50
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "mage",
+        "combat": {
+          "attack": 19,
+          "defense": 6,
+          "maxHp": 45,
+          "speed": 6
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 45,
+        "id": 20971543,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Yara the Ironclad",
+        "role": "dps",
+        "stats": {
+          "dex": 6,
+          "int": 12,
+          "str": 5,
+          "vit": 5
+        },
+        "xp": 15,
+        "xpForNext": 50
+      }
+    ],
+    "guild": {
+      "gold": 153,
+      "questsCompleted": 11,
+      "rosterSize": 12,
+      "shopStock": 0,
+      "stock": []
+    },
+    "quests": [
+      {
+        "id": 25165841,
+        "partySize": 1,
+        "phase": "returning",
+        "progress": 0.64,
+        "rewardGold": 148,
+        "tier": 5,
+        "type": "retrieve"
+      },
+      {
+        "id": 25165848,
+        "partySize": 2,
+        "phase": "returning",
+        "progress": 0.71,
+        "rewardGold": 115,
+        "tier": 4,
+        "type": "retrieve"
+      },
+      {
+        "id": 20971539,
+        "partySize": 2,
+        "phase": "returning",
+        "progress": 0.2,
+        "rewardGold": 155,
+        "tier": 5,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 33554453,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.76,
+        "rewardGold": 85,
+        "tier": 4,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 8388626,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.37,
+        "rewardGold": 118,
+        "tier": 4,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 33554443,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.28,
+        "rewardGold": 143,
+        "tier": 5,
+        "type": "escort"
+      },
+      {
+        "id": 46137351,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 152,
+        "tier": 5,
+        "type": "huntBounty"
+      },
+      {
+        "id": 29360134,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 74,
+        "tier": 3,
+        "type": "escort"
+      },
+      {
+        "id": 20971540,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 143,
+        "tier": 5,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 41943054,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 112,
+        "tier": 4,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 33554454,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 71,
+        "tier": 3,
+        "type": "clearDungeon"
+      }
+    ],
+    "tick": 2500
+  },
+  "5000": {
+    "adventurers": [
+      {
+        "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 53,
+          "defense": 18,
+          "maxHp": 93,
+          "speed": 27
+        },
+        "equipment": {
+          "accessory": {
+            "id": 14,
+            "mods": {
+              "attack": 2,
+              "defense": 3,
+              "maxHp": 5,
+              "speed": 3
+            },
+            "name": "Sturdy Ring",
+            "price": 65,
+            "slot": "accessory",
+            "tier": 4
+          },
+          "weapon": {
+            "id": 11,
+            "mods": {
+              "attack": 9,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 1
+            },
+            "name": "Sturdy Bow",
+            "price": 60,
+            "slot": "weapon",
+            "tier": 3
+          },
+          "armor": {
+            "id": 19,
+            "mods": {
+              "attack": 0,
+              "defense": 5,
+              "maxHp": 9,
+              "speed": 0
+            },
+            "name": "Sturdy Robe",
+            "price": 44,
+            "slot": "armor",
+            "tier": 3
+          }
+        },
+        "gold": 107,
+        "hp": 93,
+        "id": 0,
+        "level": 7,
+        "maxHp": 93,
+        "name": "Vesh the Wanderer",
+        "role": "support",
+        "stats": {
+          "dex": 23,
+          "int": 5,
+          "str": 14,
+          "vit": 6
+        },
+        "xp": 223,
+        "xpForNext": 926
+      },
+      {
+        "activity": "idle",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 36,
+          "defense": 15,
+          "maxHp": 114,
+          "speed": 7
+        },
+        "equipment": {
+          "weapon": {
+            "id": 20,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Plain Dagger",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 63,
+        "hp": 114,
+        "id": 2,
+        "level": 6,
+        "maxHp": 114,
+        "name": "Dara the Ember",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 18,
+          "str": 6,
+          "vit": 16
+        },
+        "xp": 363,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 35,
+          "defense": 15,
+          "maxHp": 114,
+          "speed": 6
+        },
+        "equipment": {
+          "weapon": {
+            "id": 16,
+            "mods": {
+              "attack": 2,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Bow",
+            "price": 8,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 48,
+        "hp": 114,
+        "id": 3,
+        "level": 6,
+        "maxHp": 114,
+        "name": "Pell the Bold",
+        "role": "healer",
+        "stats": {
+          "dex": 6,
+          "int": 18,
+          "str": 5,
+          "vit": 16
+        },
+        "xp": 352,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "ranger",
+        "combat": {
+          "attack": 54,
+          "defense": 13,
+          "maxHp": 91,
+          "speed": 28
+        },
+        "equipment": {
+          "accessory": {
+            "id": 2,
+            "mods": {
+              "attack": 2,
+              "defense": 2,
+              "maxHp": 4,
+              "speed": 3
+            },
+            "name": "Fine Charm",
+            "price": 48,
+            "slot": "accessory",
+            "tier": 3
+          },
+          "weapon": {
+            "id": 9,
+            "mods": {
+              "attack": 9,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 1
+            },
+            "name": "Sturdy Staff",
+            "price": 60,
+            "slot": "weapon",
+            "tier": 3
+          }
+        },
+        "gold": 126,
+        "hp": 91,
+        "id": 5,
+        "level": 7,
+        "maxHp": 91,
+        "name": "Kara the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 24,
+          "int": 7,
+          "str": 12,
+          "vit": 8
+        },
+        "xp": 39,
+        "xpForNext": 926
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 43,
+          "defense": 24,
+          "maxHp": 121,
+          "speed": 9
+        },
+        "equipment": {
+          "armor": {
+            "id": 1,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 6,
+              "speed": 0
+            },
+            "name": "Plain Leathers",
+            "price": 14,
+            "slot": "armor",
+            "tier": 1
+          },
+          "accessory": {
+            "id": 4,
+            "mods": {
+              "attack": 1,
+              "defense": 0,
+              "maxHp": 1,
+              "speed": 2
+            },
+            "name": "Cracked Amulet",
+            "price": 13,
+            "slot": "accessory",
+            "tier": 1
+          },
+          "weapon": {
+            "id": 15,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Plain Staff",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 160,
+        "hp": 103,
+        "id": 4194320,
+        "level": 6,
+        "maxHp": 121,
+        "name": "Kara the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 7,
+          "int": 5,
+          "str": 22,
+          "vit": 16
+        },
+        "xp": 609,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 42,
+          "defense": 27,
+          "maxHp": 121,
+          "speed": 11
+        },
+        "equipment": {
+          "armor": {
+            "id": 13,
+            "mods": {
+              "attack": 0,
+              "defense": 4,
+              "maxHp": 6,
+              "speed": 0
+            },
+            "name": "Fine Plate",
+            "price": 28,
+            "slot": "armor",
+            "tier": 2
+          },
+          "accessory": {
+            "id": 12,
+            "mods": {
+              "attack": 0,
+              "defense": 1,
+              "maxHp": 1,
+              "speed": 2
+            },
+            "name": "Plain Cloak",
+            "price": 13,
+            "slot": "accessory",
+            "tier": 1
+          },
+          "weapon": {
+            "id": 21,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Axe",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 80,
+        "hp": 121,
+        "id": 16777229,
+        "level": 6,
+        "maxHp": 121,
+        "name": "Gull the Ironclad",
+        "role": "tank",
+        "stats": {
+          "dex": 9,
+          "int": 4,
+          "str": 22,
+          "vit": 16
+        },
+        "xp": 245,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 37,
+          "defense": 16,
+          "maxHp": 115,
+          "speed": 9
+        },
+        "equipment": {
+          "weapon": {
+            "id": 5,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Dagger",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          },
+          "accessory": {
+            "id": 3,
+            "mods": {
+              "attack": 1,
+              "defense": 1,
+              "maxHp": 1,
+              "speed": 1
+            },
+            "name": "Plain Band",
+            "price": 13,
+            "slot": "accessory",
+            "tier": 1
+          }
+        },
+        "gold": 57,
+        "hp": 74,
+        "id": 20971529,
+        "level": 6,
+        "maxHp": 115,
+        "name": "Rook the Wanderer",
+        "role": "healer",
+        "stats": {
+          "dex": 8,
+          "int": 18,
+          "str": 6,
+          "vit": 16
+        },
+        "xp": 262,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 38,
+          "defense": 17,
+          "maxHp": 117,
+          "speed": 7
+        },
+        "equipment": {
+          "armor": {
+            "id": 8,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 3,
+              "speed": 0
+            },
+            "name": "Plain Mail",
+            "price": 11,
+            "slot": "armor",
+            "tier": 1
+          },
+          "weapon": {
+            "id": 10,
+            "mods": {
+              "attack": 3,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Plain Axe",
+            "price": 12,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 77,
+        "hp": 117,
+        "id": 4194308,
+        "level": 6,
+        "maxHp": 117,
+        "name": "Pell the Cautious",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 19,
+          "str": 6,
+          "vit": 16
+        },
+        "xp": 60,
+        "xpForNext": 735
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "ranger",
+        "combat": {
+          "attack": 34,
+          "defense": 14,
+          "maxHp": 84,
+          "speed": 18
+        },
+        "equipment": {
+          "weapon": {
+            "id": 7,
+            "mods": {
+              "attack": 2,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Cracked Sword",
+            "price": 8,
+            "slot": "weapon",
+            "tier": 1
+          },
+          "armor": {
+            "id": 6,
+            "mods": {
+              "attack": 0,
+              "defense": 2,
+              "maxHp": 3,
+              "speed": 0
+            },
+            "name": "Plain Mail",
+            "price": 11,
+            "slot": "armor",
+            "tier": 1
+          }
+        },
+        "gold": 70,
+        "hp": 84,
+        "id": 33554447,
+        "level": 5,
+        "maxHp": 84,
+        "name": "Mira the Quick",
+        "role": "dps",
+        "stats": {
+          "dex": 18,
+          "int": 5,
+          "str": 13,
+          "vit": 9
+        },
+        "xp": 407,
+        "xpForNext": 559
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 30,
+          "defense": 17,
+          "maxHp": 95,
+          "speed": 6
+        },
+        "equipment": {
+          "armor": {
+            "id": 18,
+            "mods": {
+              "attack": 0,
+              "defense": 3,
+              "maxHp": 3,
+              "speed": 0
+            },
+            "name": "Plain Cuirass",
+            "price": 15,
+            "slot": "armor",
+            "tier": 1
+          }
+        },
+        "gold": 37,
+        "hp": 69,
+        "id": 25165847,
+        "level": 4,
+        "maxHp": 95,
+        "name": "Finn the Ironclad",
+        "role": "healer",
+        "stats": {
+          "dex": 6,
+          "int": 17,
+          "str": 8,
+          "vit": 13
+        },
+        "xp": 321,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 33,
+          "defense": 20,
+          "maxHp": 100,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 100,
+        "id": 50331662,
+        "level": 4,
+        "maxHp": 100,
+        "name": "Cael the Silent",
+        "role": "tank",
+        "stats": {
+          "dex": 9,
+          "int": 5,
+          "str": 19,
+          "vit": 15
+        },
+        "xp": 302,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 37,
+          "defense": 18,
+          "maxHp": 92,
+          "speed": 6
+        },
+        "equipment": {
+          "weapon": {
+            "id": 17,
+            "mods": {
+              "attack": 4,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 0
+            },
+            "name": "Plain Dagger",
+            "price": 16,
+            "slot": "weapon",
+            "tier": 1
+          }
+        },
+        "gold": 19,
+        "hp": 92,
+        "id": 33554452,
+        "level": 4,
+        "maxHp": 92,
+        "name": "Orin the Ember",
+        "role": "tank",
+        "stats": {
+          "dex": 6,
+          "int": 4,
+          "str": 19,
+          "vit": 13
+        },
+        "xp": 134,
+        "xpForNext": 400
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "warrior",
+        "combat": {
+          "attack": 29,
+          "defense": 17,
+          "maxHp": 87,
+          "speed": 7
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 87,
+        "id": 67108888,
+        "level": 3,
+        "maxHp": 87,
+        "name": "Kara the Ember",
+        "role": "tank",
+        "stats": {
+          "dex": 7,
+          "int": 5,
+          "str": 17,
+          "vit": 13
+        },
+        "xp": 62,
+        "xpForNext": 260
+      }
+    ],
+    "guild": {
+      "gold": 751,
+      "questsCompleted": 37,
+      "rosterSize": 13,
+      "shopStock": 0,
+      "stock": []
+    },
+    "quests": [
+      {
+        "id": 71303185,
+        "partySize": 2,
+        "phase": "returning",
+        "progress": 0.87,
+        "rewardGold": 70,
+        "tier": 3,
+        "type": "retrieve"
+      },
+      {
+        "id": 83886087,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.99,
+        "rewardGold": 111,
+        "tier": 4,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 8388635,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.84,
+        "rewardGold": 89,
+        "tier": 4,
+        "type": "retrieve"
+      },
+      {
+        "id": 16777241,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.45,
+        "rewardGold": 72,
+        "tier": 3,
+        "type": "retrieve"
+      },
+      {
+        "id": 62914570,
+        "partySize": 2,
+        "phase": "outbound",
+        "progress": 0.03,
+        "rewardGold": 62,
+        "tier": 3,
+        "type": "huntBounty"
+      },
+      {
+        "id": 75497484,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 74,
+        "tier": 3,
+        "type": "escort"
+      },
+      {
+        "id": 79691797,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 124,
+        "tier": 5,
+        "type": "gather"
+      },
+      {
+        "id": 41943041,
+        "partySize": 1,
+        "phase": "returning",
+        "progress": 0.91,
+        "rewardGold": 24,
+        "tier": 1,
+        "type": "escort"
+      },
+      {
+        "id": 71303174,
+        "partySize": 1,
+        "phase": "outbound",
+        "progress": 0.03,
+        "rewardGold": 26,
+        "tier": 1,
+        "type": "huntBounty"
+      },
+      {
+        "id": 67108882,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 98,
+        "tier": 4,
+        "type": "gather"
+      },
+      {
+        "id": 62914579,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 27,
+        "tier": 1,
+        "type": "huntBounty"
+      }
+    ],
+    "tick": 5000
+  }
+}
