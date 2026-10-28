@@ -4,7 +4,7 @@ Everything not done. One line each; a slice tag (`[S5]`) when scheduled. Work th
 becomes real moves into a plan in `docs/plans/`; the build order lives in
 [roadmap.md](roadmap.md).
 
-Next ID: B35
+Next ID: B37
 
 ## Bugs & balance
 
@@ -49,6 +49,8 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B23 Loot tables with equipment, gold, materials and rare artifacts — see [design/items.md](design/items.md).
 - B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
 - B25 Cost of living: adventurers pay upkeep, so money becomes a need — see [design/economy.md](design/economy.md).
+- B35 Replaced gear is kept or sold, never given away: an adventurer who replaces an item, bought or looted, either carries the old one or sells it. Today a purchase puts the old item on the shelf for nothing, a looted upgrade sells it, and nobody carries spares; needs a carried inventory and a keep-or-sell choice (greed, see [design/creature/personality.md](design/creature/personality.md)) — `Simulation.buyAndEquip`, `Simulation.keepLoot`, `shouldKeepLoot`.
+- B36 A fallen adventurer's gold and gear stay where they fell, as loot a later party can find; today the gold vanishes with the entity and the gear goes back on the guild shelf. Needs a place that holds loot between quests (see B10) — `Simulation.removeAdventurer`.
 
 ### Emergent life
 

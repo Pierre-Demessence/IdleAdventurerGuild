@@ -111,6 +111,7 @@ lint + build + tests, not browser runs.
   items) holds its current behaviour, design decisions and direction.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
+- `docs/research/` — reviews and research awaiting decisions; deleted once decided.
 - `docs/plans/` — plans in progress; deleted when finished.
 
 ## Engine discovery
