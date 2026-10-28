@@ -378,8 +378,6 @@ a fight by reading its log, never by rolling it again.
   wait on the world map to give roads and wilds a memory.
 - **How long a finished expedition's log is kept,** once its deeds and bond changes are
   recorded.
-- **Downed monsters:** finished, spared or left to flee; part of the monsters'
-  persistence policy.
 
 ## Where it's headed
 

@@ -33,7 +33,7 @@ around player input.
 | Combat | Built | Moment-to-moment tactical fights with abilities, targeting, and status effects | [combat.md](combat.md) |
 | Economy | Built | A supply-and-demand market fed entirely by sourced loot, with crafting and cost-of-living pressure | [economy.md](economy.md) |
 | Items &amp; equipment | Placeholder built (flat mods, baked price) · deep design drafted, not implemented | Every item has an origin — loot, crafting, rarity, and worth set by scarcity | [items.md](items.md) |
-| Monsters | Planned | Encounters as real stat-bearing foes and bosses with their own tricks — and the origin of themed loot | — |
+| Monsters | Planned · persistence policy drafted, not implemented | Encounters as real stat-bearing foes and bosses with their own tricks, a few of them named and remembered — and the origin of themed loot | [monsters.md](monsters.md) |
 | Guild &amp; facilities | Planned | Training yard, infirmary, tavern, forge, and library that passively buff the roster and gate progression | — |
 | World map | Planned | A spatial world with travel time, biomes, and territory that quests pin to | — |
 | World pressure | Planned · drafted, not implemented | A world that never settles — crises, windfalls and shifts in a rhythm of build-up, crisis and aftermath, sized to the guild, so a long run rises, falls and recovers | [world-pressure.md](world-pressure.md) |

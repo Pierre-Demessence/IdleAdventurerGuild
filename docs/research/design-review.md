@@ -73,7 +73,7 @@ zero-player game the observer surface *is* the game.
   old entry rise later: the minor fumble that, an hour on, cost a life.
 - Give the watcher units bigger than one adventurer: companies
   ([parties.md](../design/parties.md)), the guildmaster's
-  eras (R2), notable monsters (R9). Thirty companies are watchable; 150 individuals are
+  eras (R2), notable monsters ([monsters.md](../design/monsters.md)). Thirty companies are watchable; 150 individuals are
   not.
 - Add "follow" (pin an adventurer or company) and a "while you were away" digest built
   from the same ranking, so leaving the tab running for hours stays worth it.
@@ -127,27 +127,6 @@ choice was out of character.
   drift follows outcomes only (bravery grows with victories), successful veterans all
   converge on the same profile. Drive it with events of both signs (betrayal, trauma,
   a rescue) so it diversifies.
-
-### R9 — Monsters: persistent or disposable?
-
-Monsters share the creature model so that, for instance, a cowardly monster can flee
-([creature-model.md](../design/creature-model.md)). The vision implies that some
-monsters live in the world ([quests.md](../design/quests.md): "a bounty is posted
-because a monster is prowling a region"; the "named foes" of
-[items.md](../design/items.md)). No doc states the persistence policy: which monsters
-outlive their encounter, and how one becomes a named foe. Empty layers cost nothing, so
-the issue is not storage. Without a policy, the layers that grow over a life (skills,
-bonds, history) never matter on a monster; and if every monster persisted, they would
-need a whole ecology.
-
-**Recommendation.** Two tiers. Rank-and-file monsters are spawned per encounter from
-species and archetype tables and discarded. A monster that kills an adventurer, or
-survives a fight, is promoted to a *notable*: named, persistent, with its own history
-and renown. It becomes the origin of a bounty that grows out of the world
-([quests.md](../design/quests.md)); its victims' friends are the likeliest volunteers;
-its death is where items.md's named foes drop their uniques (R16). This is where the one-model rule
-pays off, and it gives the storyteller
-([world-pressure.md](../design/world-pressure.md)) its most personal instrument.
 
 ## Quests & combat
 
@@ -222,7 +201,7 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 **Recommendation.**
 
 - Let uniques also be born from history: an ordinary item that takes part in a notable
-  deed (slays a notable monster, R9, or is carried through a famous career) earns a
+  deed (slays a notable monster, see [monsters.md](../design/monsters.md), or is carried through a famous career) earns a
   name and its story. Uniques then never run out, and each one is a story. It needs
   per-item history, the point [decisions.md](../decisions.md) names for items to become
   entities.
@@ -266,7 +245,6 @@ it returns to the guild stores ([economy.md](../design/economy.md)), which would
 ## Open decisions
 
 - A guildmaster agent for the guild's decisions (R2).
-- Monsters: disposable, persistent, or two tiers (R9).
 - "No unexplained vanishing" in place of "no vanishing" for items (R14), which changes
   a [decisions.md](../decisions.md) entry.
 - Demand-side valuation in place of scarcity for item worth (R15).

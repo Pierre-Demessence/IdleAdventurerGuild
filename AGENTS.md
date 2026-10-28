@@ -135,6 +135,8 @@ lint + build + tests, not browser runs.
   and the guild, shared by the Adventurers and Quests axes.
   `design/world-pressure.md` designs the storyteller that paces world events, for the
   planned World pressure axis.
+  `design/monsters.md` designs which monsters outlive a fight and become named foes, for
+  the planned Monsters axis.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
 - `docs/research/` — reviews and research awaiting decisions; deleted once decided.

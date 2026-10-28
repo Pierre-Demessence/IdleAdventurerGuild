@@ -53,8 +53,9 @@ Everything in a dungeon is one of two kinds:
   - a stranded survivor, until rescued or found by the dungeon (see "Stories a
     dungeon starts").
 
-Which other monsters outlive a fight, and how one becomes a named foe with a lair, is
-the [Monsters](index.md) axis's call; a dungeon only gives it somewhere to live.
+The boss is a notable monster from the day the dungeon appears. Which other monsters
+outlive a fight, and how one becomes a named foe with a lair, is
+[monsters.md](monsters.md)'s call; a dungeon only gives it somewhere to live.
 
 Parties share the dungeon: a room the first party cleared is quiet for the second, and
 a vault the first party opened is empty for everyone after. Parties inside at the same

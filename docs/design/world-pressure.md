@@ -244,7 +244,7 @@ uses whichever exist:
 | **Newcomers** | — | a wave of recruits | now |
 | **Dungeons** | one overflows | a new one is found | [dungeons.md](dungeons.md) is built |
 | **Seasons** | a hard winter, a fever | a festival | [condition.md](creature/condition.md) and [expedition.md](expedition.md) are built |
-| **Monsters** | a beast, a warband; a named foe returns | a lair to search | the [Monsters](index.md) axis |
+| **Monsters** | a beast, a warband; a named foe returns | a lair to search | the [Monsters](monsters.md) axis |
 | **Rival guilds** | a rival takes the work the guild let go | — | B28 |
 | **Regions and factions** | a war, a lord's demands | a lord's commissions | the [World map](index.md) axis, B12 |
 
@@ -256,7 +256,7 @@ the event that picks it up. Open threads are read off history and bonds
 ([bonds-history.md](creature/bonds-history.md)):
 
 - **a foe that beat someone and lives,** once monsters outlive their fights (the
-  [Monsters](index.md) axis): the wyvern that wounded Bran comes back;
+  [Monsters](monsters.md) axis): the wyvern that wounded Bran comes back;
 - **a place with unfinished business:** the dungeon where a friend fell, the vault
   nobody could open;
 - **a rising adventurer never tested above its rank:** a challenge at the next rank
@@ -388,7 +388,7 @@ has planned, and what it sent and whom it aimed at lately.
 ## Where it's headed
 
 - Named monsters as its most personal instrument: the foe that killed a friend comes
-  back (the [Monsters](index.md) axis).
+  back (the [Monsters](monsters.md) axis).
 - Rival guilds that race the guild for a crisis's heart, take the work it let go, or
   tempt a hero away (B28).
 - Regions and factions with crises of their own, placed on the world map with real

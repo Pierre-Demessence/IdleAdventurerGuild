@@ -36,7 +36,7 @@ Fame comes from news the guild hears. Two kinds of deed count:
 - **A fulfilled contract,** at the contract's rank.
 - **A notable deed,** at the rank of what was overcome: a boss killed, a new floor
   found, a vault or seal opened, a stranded survivor carried home (at the rank of the
-  floor it lay on), and, once the [Monsters](index.md) axis makes them, a named
+  floor it lay on), and, once the [Monsters](monsters.md) axis makes them, a named
   monster slain. Each happens once in the world, so when two parties could both claim
   one, such as a new floor both walked down to, the first home with it earns it.
 
@@ -356,7 +356,7 @@ peak; fame is recomputed from the record.
 - Fame that draws recruits to the guild and newcomers to famous companies, and titles
   earned by deeds (B19).
 - Notable monsters with fame of their own, whose death is a deed worth their rank (the
-  [Monsters](index.md) axis).
+  [Monsters](monsters.md) axis).
 - Rival guilds competing for the world's trust, and a hero who outgrows its guild
   leaving for one that can offer it more (B28).
 - Regions and factions that each trust the guild on their own, so a failure in one

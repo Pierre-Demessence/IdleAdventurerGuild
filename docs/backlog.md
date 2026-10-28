@@ -44,7 +44,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 
 ### Combat & economy
 
-- B21 Monsters with stats and abilities, and boss encounters; the origin of themed loot.
+- B21 Monsters with stats and abilities, and boss encounters; the origin of themed loot. Which of them persist is designed in [design/monsters.md](design/monsters.md).
 - B22 Push deeper or retreat mid-run, driven by traits and current HP — designed in [design/expedition.md](design/expedition.md).
 - B23 Loot tables with equipment, gold, materials and rare artifacts — see [design/items.md](design/items.md).
 - B24 Forge: craft and upgrade gear — see [design/items.md](design/items.md).
