@@ -1,3 +1,4 @@
+import type { CreatureView } from '../creature.ts';
 import type { EquipmentSet, Item } from './items.ts';
 
 import { itemScore } from './items.ts';
@@ -13,8 +14,8 @@ export function slotGain(item: Item, equipped: EquipmentSet): number {
  * is a real upgrade for its slot. North star: need- and personality-driven
  * hoarding (a greedy adventurer keeps spares it cannot use).
  */
-export function shouldKeepLoot(item: Item, equipped: EquipmentSet): boolean {
-  return slotGain(item, equipped) > 0;
+export function shouldKeepLoot(item: Item, holder: CreatureView): boolean {
+  return slotGain(item, holder.equipment) > 0;
 }
 
 /**
@@ -25,16 +26,15 @@ export function shouldKeepLoot(item: Item, equipped: EquipmentSet): boolean {
  * hoarder, or a broke adventurer under cost-of-living pressure taking risks).
  */
 export function choosePurchase(
-  gold: number,
-  equipped: EquipmentSet,
+  buyer: CreatureView,
   stock: readonly Item[],
 ): Item | undefined {
   let best: Item | undefined;
   let bestGain = 0;
   for (const item of stock) {
-    if (item.price > gold)
+    if (item.price > buyer.gold)
       continue;
-    const gain = slotGain(item, equipped);
+    const gain = slotGain(item, buyer.equipment);
     if (gain <= 0)
       continue;
     if (

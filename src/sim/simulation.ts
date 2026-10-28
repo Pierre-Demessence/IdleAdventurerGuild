@@ -4,9 +4,9 @@ import type { SeededRng } from '@pierre/ecs/modules/rng';
 import type { EcsWorld } from '@pierre/ecs/world';
 
 import type { Quest } from './components/quest.ts';
+import type { CreatureView } from './creature.ts';
 import type { Item, ItemSpec } from './economy/items.ts';
 import type { EncounterMember } from './quest/encounter.ts';
-import type { PartyCandidate } from './quest/party.ts';
 import type { RosterSnapshot } from './snapshot.ts';
 import type { SimContext, SimState } from './state.ts';
 import { makeSeededRng, pick, randomInt } from '@pierre/ecs/modules/rng';
@@ -219,14 +219,14 @@ export class Simulation {
     }
   }
 
-  private idleCandidates(): PartyCandidate[] {
-    const out: PartyCandidate[] = [];
+  private idleCandidates(): CreatureView[] {
+    const out: CreatureView[] = [];
     for (const id of this.state.roster) {
       if (this.state.stores.activity.get(id)?.state !== 'idle')
         continue;
       const view = creature(this.state, id);
       if (view)
-        out.push({ id, power: view.combat.attack + view.combat.defense });
+        out.push(view);
     }
     return out;
   }
@@ -287,7 +287,8 @@ export class Simulation {
       if (id === undefined)
         return;
       const item = this.createItem(spec);
-      if (shouldKeepLoot(item, this.state.equipment.get(id) ?? {}))
+      const holder = creature(this.state, id);
+      if (holder && shouldKeepLoot(item, holder))
         this.keepLoot(id, item);
       else
         this.sellToGuild(id, item);
@@ -324,9 +325,10 @@ export class Simulation {
         continue;
       if (this.rng() >= SimConfig.shopBrowseChance)
         continue;
-      const gold = this.state.stores.wallet.get(id)?.gold ?? 0;
-      const equipped = this.state.equipment.get(id) ?? {};
-      const item = choosePurchase(gold, equipped, this.state.guild.shopStock);
+      const buyer = creature(this.state, id);
+      if (!buyer)
+        continue;
+      const item = choosePurchase(buyer, this.state.guild.shopStock);
       if (item)
         this.buyAndEquip(id, item);
     }

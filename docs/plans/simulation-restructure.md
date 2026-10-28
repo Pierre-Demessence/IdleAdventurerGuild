@@ -1,6 +1,6 @@
 # F1 F2 F4 Simulation restructure
 
-Status: R4 done; next open item R5 (seams take CreatureView).
+Status: R5 done; next open item R6 (remaining methods move to src/sim/systems/).
 
 ## Goal
 
@@ -101,7 +101,7 @@ Source: findings F1, F2 and F4 (state grouping) in
   `snapshot`, `power`, `resolveEncounterFor` use `creature()`. Verify: lint, build, tests, golden
   unchanged, criteria 6–7 greps.
   Visible after: nothing: refactor. Needs you: nothing.
-- [ ] **R5 Seams take `CreatureView`.** `quest/party.ts`, `economy/shop.ts`, their callers;
+- [x] **R5 Seams take `CreatureView`.** `quest/party.ts`, `economy/shop.ts`, their callers;
   `shop.test.ts` builds views with a small local helper, expectations unchanged. Verify: lint,
   build, tests, golden unchanged.
   Visible after: nothing: refactor. Needs you: nothing.

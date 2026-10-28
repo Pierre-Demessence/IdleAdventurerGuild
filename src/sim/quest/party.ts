@@ -1,9 +1,6 @@
 import type { EntityId } from '@pierre/ecs/entity-id';
 
-export interface PartyCandidate {
-  readonly id: EntityId;
-  readonly power: number;
-}
+import type { CreatureView } from '../creature.ts';
 
 export interface PartyRequest {
   readonly difficulty: number;
@@ -18,20 +15,21 @@ export interface PartyRequest {
  * trait/relationship-aware volunteering and desperate, broke risk-takers.
  */
 export function chooseParty(
-  idle: readonly PartyCandidate[],
+  idle: readonly CreatureView[],
   quest: PartyRequest,
 ): EntityId[] | undefined {
   if (idle.length < quest.minParty)
     return undefined;
 
-  const ranked = [...idle].sort((a, b) => b.power - a.power || a.id - b.id);
+  const powerOf = (c: CreatureView): number => c.combat.attack + c.combat.defense;
+  const ranked = [...idle].sort((a, b) => powerOf(b) - powerOf(a) || a.id - b.id);
   const members: EntityId[] = [];
   let power = 0;
   for (const candidate of ranked) {
     if (members.length >= quest.maxParty)
       break;
     members.push(candidate.id);
-    power += candidate.power;
+    power += powerOf(candidate);
     if (members.length >= quest.minParty && power >= quest.difficulty)
       break;
   }
