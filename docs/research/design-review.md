@@ -35,10 +35,11 @@ watching: stories that emerge on their own and can be found.
 Per-creature ceilings are fine. Skills level off at 100, attributes stop at species
 caps and class levels cap around 10–20 ([identity.md](../design/creature/identity.md)),
 and death, aging and recruitment reset all of them with each generation. The problem is
-what never dies. The guild only accumulates: renown banded up to SSS
-([bonds-history.md](../design/creature/bonds-history.md)), item stock (R14), gold (R13).
-And the pool of authored uniques only empties (R16). Once the guild reaches the top
-rank, the board offers the top contracts forever and the world has no reason to change.
+what never dies. The guild only accumulates item stock (R14) and gold (R13), and the
+pool of authored uniques only empties (R16). Its renown fades and falls with failed
+contracts ([renown.md](../design/renown.md)), but only through the guild's own
+results: a guild that keeps succeeding holds the top rank, the board offers the top
+contracts forever, and the world has no reason to change.
 World events (B29) and rival guilds (B28) are listed as ideas, but nothing designs them
 to answer the guild's situation.
 
@@ -48,8 +49,7 @@ moments and none for the *shape of a long run*: rise, crisis, decline, recovery.
 
 **Recommendation.**
 
-- Let the guild fall as well as rise: derive renown from recent deeds (R6) and give
-  the guild a leadership that changes (R2).
+- Give the guild a leadership that changes (R2).
 - Add a pacing force, a *storyteller* in the RimWorld sense: a seeded, deterministic
   rule that reads the guild's recent state (prosperity, losses, quiet stretches) and
   schedules world events in a rhythm of build-up, crisis and aftermath, scaled to that
@@ -141,24 +141,6 @@ choice was out of character.
 - Have the brain report how likely its pick was, and flag unlikely picks as out of
   character. "Uncharacteristically, the fearless Bran turned and ran" is a story beat
   rather than a confusing line.
-
-### R6 — Renown should be derived, not accumulated
-
-Fame and guild renown accumulate forever (history "only accumulates",
-[bonds-history.md](../design/creature/bonds-history.md)), and fame draws better
-contracts (B19, [quests.md](../design/quests.md)). That is a rich-get-richer loop: the
-famous get the best contracts, which make them more famous, while everyone else stays
-low-rank. "The strongest adventurer is F-rank" is a good story once, not as the normal
-state of most of the roster. At guild level, monotonic renown is half of R1.
-
-**Recommendation.** Keep the deeds ledger monotonic, but derive renown from it with
-recency weighting ("what have you done lately"). It follows the model's own rule,
-never store what can be derived, and lets a hero or a guild fade, come back, and pass
-fame around.
-
-**Direction chosen.** Fame and renown fade with time and drop with failed contracts,
-for adventurers, companies and the guild alike; how they are derived from deeds is
-still to design.
 
 ### R7 — Feedback loops the design does not yet watch
 

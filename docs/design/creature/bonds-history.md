@@ -12,7 +12,7 @@ It is really **two things** the hub bundles under one trait — they only ever g
   *inside* one creature; a bond lives *between two*, an edge in a graph.
 - **History** — the *only monotonically accumulating* data. This is the sharp line
   against [Condition](condition.md): condition **churns** (a wound heals, morale
-  rebounds), history **accumulates** (a slain dragon stays slain, fame won stays on
+  rebounds), history **accumulates** (a slain dragon stays slain, every deed stays on
   the record). Same "changes over time," opposite shape.
 
 Together they are the layer that turns a roster into **stories** — adventurers.md's
@@ -122,14 +122,16 @@ wired:
 - **XP / level** — already built (the `progress` component). The record that
   *drives* capability growth (attribute, skill, and archetype leveling). The one
   mechanical reader live today.
-- **Fame / renown** — accumulated from deeds; **gates reputation quests**
-  (quests.md). Two scopes: **individual** fame and a **guild-level** renown
-  aggregate — the guild "earning the reputation to be trusted" with tougher
-  contracts. An adventurer's own rank decides how far above it the guild lets its
-  party reach ([parties.md](../parties.md)).
-- **Deeds / record** — a log of notable events: bosses slain, quests completed,
-  unique items found (ties to items.md's *unique-item afterlife-on-death*), kill
-  counts. Mostly story/observer-facing, and it *feeds* fame. Each deed remembers
+- **Fame / renown** — **read off the deeds, never stored**: recent deeds count, old
+  ones fade and failed contracts subtract, so fame is what a creature has done lately
+  ([renown.md](../renown.md)). Three readers of one record: an adventurer's own
+  fame, its company's, and the **guild-level** renown — the guild "earning the
+  reputation to be trusted" with tougher contracts, since its rank caps the board.
+  An adventurer's own rank decides how far above it the guild lets its party reach
+  ([parties.md](../parties.md)).
+- **Deeds / record** — a log of notable events: bosses slain, quests completed and
+  failed, unique items found (ties to items.md's *unique-item afterlife-on-death*),
+  kill counts. Mostly story/observer-facing, and it *feeds* fame. Each deed remembers
   who witnessed it, which is how adventurers judge each other
   ([parties.md](../parties.md)).
 
@@ -176,8 +178,9 @@ all of it — the full bond graph and every creature's ledger.
   magnitude per event.
 - **Bonds live in a pair-keyed graph**, not on the creature.
 - **History is XP/level + Fame + Deeds**, with guild renown and each adventurer's
-  fame banded into F→SSS ranks
-  and **rank decoupled from power**, and a legacy seam that outlives death.
+  fame read off recent deeds, fading with time and falling with failed contracts,
+  banded into F→SSS ranks and **rank decoupled from power**, and a legacy seam that
+  outlives death.
 
 ## Open questions
 

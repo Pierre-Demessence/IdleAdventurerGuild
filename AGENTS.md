@@ -131,7 +131,8 @@ lint + build + tests, not browser runs.
   items) holds its current behaviour, design decisions and direction, and
   `design/expedition.md`, `design/dungeons.md` and `design/parties.md` design a
   quest's journey, the lasting dungeons it explores and who sets out on it, for the
-  Quests axis.
+  Quests axis. `design/renown.md` designs fame and rank for adventurers, companies
+  and the guild, shared by the Adventurers and Quests axes.
   `design/creature-model.md` is the data spine shared by every creature, with one
   doc per layer in `design/creature/`.
 - `docs/research/` — reviews and research awaiting decisions; deleted once decided.

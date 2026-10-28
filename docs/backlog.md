@@ -39,7 +39,7 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 - B16 Injuries that need infirmary recovery, beyond lost HP — see [design/creature/condition.md](design/creature/condition.md).
 - B17 Needs-lite drives (morale, stamina, greed, ambition) behind autonomous choices — not survival needs.
 - B18 Aging and retirement: veterans retire, become trainers, or die of old age. Decide the in-game year's length first: at one tick per hour and 10 ticks per second, a 365-day year lasts about 15 minutes at 1× and a 30-year career about 7 hours.
-- B19 Fame per adventurer: famous ones attract better quests and recruits; earned titles.
+- B19 Fame that draws recruits to the guild and newcomers to famous companies; earned titles. Fame itself, its fading and its falls are designed in [design/renown.md](design/renown.md).
 - B20 The player hires newcomers who appear at the tavern.
 
 ### Combat & economy

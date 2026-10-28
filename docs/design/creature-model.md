@@ -43,7 +43,7 @@ a stored source of truth or *computed* from other layers, and who *reads* it.
 | **[Skills](creature/skills.md)** | learned proficiencies at activities | grow with use | stored | derived stats in context + decisions |
 | **[Condition](creature/condition.md)** | transient state — health, fatigue, morale, injuries | high-churn | stored | both combat and decisions |
 | **Derived stats** | the combat-facing numbers | recomputed | computed, not stored | combat |
-| **[Bonds & history](creature/bonds-history.md)** | relationships + accumulated record (fame, XP) | accumulating | stored | partying, fame, leveling — *later* |
+| **[Bonds & history](creature/bonds-history.md)** | relationships + accumulated record (deeds, XP), with fame read off the deeds | accumulating | stored | partying, fame, leveling — *later* |
 
 Read top to bottom, the stored layers form a **volatility gradient**: fixed
 identity, slowly-growing attributes, learned skills, constantly-churning condition.

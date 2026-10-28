@@ -53,6 +53,8 @@ guild has earned the reputation to be trusted with them.
   waits, until someone bites. One that party after party fails is raised in rank, so
   the rank gate keeps weaker parties away, and it pays as its new rank does.
 - A world map that quests are pinned to (see the [axis catalog](index.md)).
-- Reputation and factions shaping which quests appear.
+- Reputation shaping which quests appear: the guild's rank caps the board at one rank
+  above it, and when the guild falls, the contracts above its new limit that nobody
+  holds are taken back (see [renown.md](renown.md)). Factions shape it later too.
 - Adventurers gathering their own parties, and parties that stay together as companies
   (see [parties.md](parties.md)).

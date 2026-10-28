@@ -28,7 +28,7 @@ around player input.
 
 | Axis | Status | North star | Doc |
 |---|---|---|---|
-| Adventurers | Built | Characters with real depth — skills & spells, personalities, relationships, injuries, aging & retirement, hard-earned fame | [adventurers.md](adventurers.md) |
+| Adventurers | Built · fame drafted, not implemented | Characters with real depth — skills & spells, personalities, relationships, injuries, aging & retirement, hard-earned fame | [adventurers.md](adventurers.md) · [renown.md](renown.md) |
 | Quests | Built (one clash per trip) · expedition, dungeons and parties drafted, not implemented | Contracts that grow out of the world — bounties, escorts, and reputation-gated jobs pinned to a map | [quests.md](quests.md) · [expedition.md](expedition.md) · [dungeons.md](dungeons.md) · [parties.md](parties.md) |
 | Combat | Built | Moment-to-moment tactical fights with abilities, targeting, and status effects | [combat.md](combat.md) |
 | Economy | Built | A supply-and-demand market fed entirely by sourced loot, with crafting and cost-of-living pressure | [economy.md](economy.md) |

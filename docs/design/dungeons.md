@@ -89,7 +89,9 @@ Either form pays when the party comes home, for what it brings back:
   floor.
 
 Once a party comes home with news, the contract is posted again for the new deepest
-floor, or turns into Clear. Killing the boss **clears** the dungeon: its progression
+floor, or turns into Clear. It is posted only while its rank is within the guild's
+limit ([renown.md](renown.md)): a dungeon whose next floor outranks the guild waits
+until the guild rises. Killing the boss **clears** the dungeon: its progression
 contracts end. A cleared dungeon keeps its refilling floors and becomes a training
 ground and a treasure-hunting spot once adventurers choose their own trips.
 

@@ -30,8 +30,8 @@ leads it: the expedition treats the highest-level member as its leader.
 Most choices below weigh danger against someone's worth, so that comes first.
 
 - **Every adventurer has a rank,** F to SSS, read off its own fame the way the guild's
-  rank is read off the guild's renown ([bonds-history.md](creature/bonds-history.md)).
-  Rank measures fame, not strength.
+  rank is read off the guild's renown ([renown.md](renown.md)). Rank measures fame,
+  not strength, and fame is what it has done lately, so a rank can fall.
 - **Danger reads out on the same scale.** A foe's, an obstacle's and a dungeon floor's
   tier ([dungeons.md](dungeons.md)) each read out as a rank, one tier per rank, and a
   contract is posted at the rank of its tier, so "a C-rank contract" and "a C-rank
@@ -77,7 +77,10 @@ F-rank can walk into a deep dungeon on its own, unpaid, and only its own Bravery
 it.
 
 When an adventurer's fame crosses into the next band, the guild promotes it, and the
-chronicle tells it: the day the strongest F-rank finally becomes E-rank.
+chronicle tells it: the day the strongest F-rank finally becomes E-rank. When fame
+fades or a failed contract drops it below its band, the guild demotes it, and the gate
+closes behind it from the next contract taken; a contract already held is never taken
+away ([renown.md](renown.md)).
 
 ## Who sets out
 
@@ -221,8 +224,9 @@ and their bonds carry what the trip meant.
   makes its members lean toward healing as they level. A free adventurer has no party
   need.
 - **A shared record.** Every deed done on a company's trip is also the company's, and
-  the company's fame and rank are read off its deeds the way an adventurer's are. A
-  company's rank gates nothing; it is how the watcher compares companies.
+  the company's fame and rank are read off its deeds the way an adventurer's are
+  ([renown.md](renown.md)). A company's rank gates nothing; it is how the watcher
+  compares companies.
 
 ### Leaving, expulsion and the end
 
@@ -350,10 +354,6 @@ formation replays identically from a seed.
 
 - **How a witnessed deed becomes standing:** which deeds count, and whether what one
   saw fades.
-- **How fame falls.** Fame fades with time and drops with failed contracts, for
-  adventurers, companies and the guild alike, so a rank can fall and the gate close
-  again behind it. How fame is worked out from deeds is the History layer's
-  ([bonds-history.md](creature/bonds-history.md)).
 - **Whether the odds of being paid weigh more than a count,** such as how strong the
   rival parties look and how long ago they set out.
 - **How sharply choices favour their best option** on a full board or a long list of
