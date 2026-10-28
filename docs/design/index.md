@@ -15,6 +15,15 @@ Cutting across the axes is the [creature model](creature-model.md) — the share
 spine every creature (adventurer or monster) is built from. It is a substrate the
 axes read, not an axis of its own.
 
+## The game
+
+A fully autonomous, zero-player simulation of an adventurer guild, in the spirit of
+*Progress Quest*: the watcher's only input is what to look at. Its value is being worth
+watching — stories that emerge from creatures making their own choices, and a view that
+lets the watcher find them. Every axis serves that. Player levers may come later,
+carved out of decisions the simulation already makes; until then, no system is designed
+around player input.
+
 ## The axes
 
 | Axis | Status | North star | Doc |
