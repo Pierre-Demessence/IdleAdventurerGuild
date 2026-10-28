@@ -1,7 +1,9 @@
 import type { ComponentStoreLike } from '@pierre/ecs/component-store';
 import type { EntityId } from '@pierre/ecs/entity-id';
+import type { RandomFn } from '@pierre/ecs/modules/rng';
 
 import type { Stats } from './character/derive.ts';
+import type { Chronicle } from './chronicle.ts';
 import type { Activity } from './components/activity.ts';
 import type { Assignment } from './components/assignment.ts';
 import type { Identity } from './components/identity.ts';
@@ -58,6 +60,12 @@ export interface SimState {
   /** Total number of ticks advanced so far. */
   tick: number;
   readonly world: EcsWorld;
+}
+
+/** What a system needs besides the state: the single owned RNG and the Chronicle. */
+export interface SimContext {
+  readonly chronicle: Chronicle;
+  readonly rng: RandomFn;
 }
 
 /** Builds an empty world with the sim's components registered in a fixed order. */

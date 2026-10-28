@@ -1,6 +1,6 @@
 # F1 F2 F4 Simulation restructure
 
-Status: R3 done; next open item R4 (creature module).
+Status: R4 done; next open item R5 (seams take CreatureView).
 
 ## Goal
 
@@ -97,7 +97,7 @@ Source: findings F1, F2 and F4 (state grouping) in
   fields with one `state` and type the RNG `SeededRng`; methods stay on the class, reading
   `this.state`. Verify: lint, build, tests, golden unchanged.
   Visible after: nothing: refactor. Needs you: nothing.
-- [ ] **R4 Creature module.** Add `src/sim/creature.ts` as designed; the class's methods call it;
+- [x] **R4 Creature module.** Add `src/sim/creature.ts` as designed; the class's methods call it;
   `snapshot`, `power`, `resolveEncounterFor` use `creature()`. Verify: lint, build, tests, golden
   unchanged, criteria 6–7 greps.
   Visible after: nothing: refactor. Needs you: nothing.

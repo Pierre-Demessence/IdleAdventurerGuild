@@ -2,23 +2,21 @@ import type { EntityId } from '@pierre/ecs/entity-id';
 import type { SeededRng } from '@pierre/ecs/modules/rng';
 
 import type { EcsWorld } from '@pierre/ecs/world';
-import type { CombatMods } from './character/derive.ts';
 
-import type { ActivityState } from './components/activity.ts';
 import type { Quest } from './components/quest.ts';
 import type { Item, ItemSpec } from './economy/items.ts';
 import type { EncounterMember } from './quest/encounter.ts';
 import type { PartyCandidate } from './quest/party.ts';
 import type { RosterSnapshot } from './snapshot.ts';
-import type { SimState } from './state.ts';
+import type { SimContext, SimState } from './state.ts';
 import { makeSeededRng, pick, randomInt } from '@pierre/ecs/modules/rng';
 
 import { ARCHETYPES } from './character/archetypes.ts';
 import { deriveCombat, xpForLevel } from './character/derive.ts';
 import { rollAdventurer } from './character/roll.ts';
 import { Chronicle } from './chronicle.ts';
-import { AssignmentDef } from './components/assignment.ts';
 import { SimConfig } from './config.ts';
+import { addGold, creature, equip, grantXp, partyOf, setActivity } from './creature.ts';
 import { rollLoot, sellValue } from './economy/items.ts';
 import { choosePurchase, shouldKeepLoot } from './economy/shop.ts';
 import { resolveEncounter } from './quest/encounter.ts';
@@ -42,11 +40,13 @@ export interface SimulationOptions {
 export class Simulation {
   readonly chronicle = new Chronicle();
 
+  private readonly ctx: SimContext;
   private readonly rng: SeededRng;
   private readonly state: SimState = createSimState();
 
   constructor(options: SimulationOptions) {
     this.rng = makeSeededRng(options.seed);
+    this.ctx = { chronicle: this.chronicle, rng: this.rng };
     this.seedRoster(options.rosterSize ?? SimConfig.startingRoster);
   }
 
@@ -62,27 +62,24 @@ export class Simulation {
   /** Engine-free view of the whole world for observers/UI. */
   snapshot(): RosterSnapshot {
     const adventurers = this.state.roster.flatMap((id) => {
-      const identity = this.state.stores.identity.get(id);
-      const stats = this.state.stores.stats.get(id);
-      const progress = this.state.stores.progress.get(id);
-      const vitals = this.state.stores.vitals.get(id);
-      if (!identity || !stats || !progress || !vitals)
+      const view = creature(this.state, id);
+      if (!view)
         return [];
       return [{
-        activity: this.state.stores.activity.get(id)?.state ?? 'idle',
-        archetype: identity.archetype,
-        combat: deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats }),
-        equipment: { ...(this.state.equipment.get(id) ?? {}) },
-        gold: this.state.stores.wallet.get(id)?.gold ?? 0,
-        hp: vitals.hp,
+        activity: view.activity,
+        archetype: view.archetype,
+        combat: view.combat,
+        equipment: view.equipment,
+        gold: view.gold,
+        hp: view.hp,
         id,
-        level: progress.level,
-        maxHp: vitals.maxHp,
-        name: identity.name,
-        role: ARCHETYPES[identity.archetype].role,
-        stats: { ...stats },
-        xp: progress.xp,
-        xpForNext: xpForLevel(progress.level),
+        level: view.level,
+        maxHp: view.maxHp,
+        name: view.name,
+        role: ARCHETYPES[view.archetype].role,
+        stats: view.stats,
+        xp: view.xp,
+        xpForNext: xpForLevel(view.level),
       }];
     });
 
@@ -96,7 +93,7 @@ export class Simulation {
         : (q.phase === 'open' ? 0 : 1);
       return [{
         id,
-        partySize: this.partyMembers(id).length,
+        partySize: partyOf(this.state, id).length,
         phase: q.phase,
         progress: Math.round(progress * 100) / 100,
         rewardGold: q.rewardGold,
@@ -163,21 +160,21 @@ export class Simulation {
   }
 
   private completeReturn(questId: EntityId, quest: Quest): void {
-    const survivors = this.partyMembers(questId);
+    const survivors = partyOf(this.state, questId);
     const xpReward = quest.succeeded ? quest.rewardXp : Math.round(quest.rewardXp * 0.3);
     for (const id of survivors) {
       this.state.stores.assignment.delete(id);
-      this.grantXp(id, xpReward);
+      grantXp(this.state, this.ctx, id, xpReward);
       const vitals = this.state.stores.vitals.get(id);
       const wounded = vitals ? vitals.hp < vitals.maxHp : false;
-      this.setActivity(id, wounded ? 'resting' : 'idle');
+      setActivity(this.state, id, wounded ? 'resting' : 'idle');
     }
     if (quest.succeeded) {
       // Guild keeps a cut; the party splits the rest into their personal wallets.
       const guildCut = Math.round(quest.rewardGold * SimConfig.guildCutFraction);
       const pool = quest.rewardGold - guildCut;
       const share = survivors.length > 0 ? Math.floor(pool / survivors.length) : 0;
-      for (const id of survivors) this.addGold(id, share);
+      for (const id of survivors) addGold(this.state, id, share);
       this.state.guild.gold += quest.rewardGold - share * survivors.length;
       this.state.guild.questsCompleted++;
       this.distributeLoot(survivors, quest.tier);
@@ -206,7 +203,7 @@ export class Simulation {
         continue;
       for (const id of members) {
         this.state.stores.assignment.set(id, { questId });
-        this.setActivity(id, 'onQuest');
+        setActivity(this.state, id, 'onQuest');
         const spent = idle.findIndex(c => c.id === id);
         if (spent >= 0)
           idle.splice(spent, 1);
@@ -222,59 +219,16 @@ export class Simulation {
     }
   }
 
-  private grantXp(id: EntityId, amount: number): void {
-    const identity = this.state.stores.identity.get(id);
-    const stats = this.state.stores.stats.get(id);
-    const progress = this.state.stores.progress.get(id);
-    const vitals = this.state.stores.vitals.get(id);
-    if (!identity || !stats || !progress || !vitals)
-      return;
-
-    progress.xp += amount;
-    let leveled = false;
-    while (progress.xp >= xpForLevel(progress.level)) {
-      progress.xp -= xpForLevel(progress.level);
-      progress.level++;
-      const growth = ARCHETYPES[identity.archetype].growth;
-      stats.str += growth.str;
-      stats.dex += growth.dex;
-      stats.int += growth.int;
-      stats.vit += growth.vit;
-      leveled = true;
-    }
-
-    this.state.stores.progress.set(id, progress);
-    if (!leveled)
-      return;
-    // A bigger HP pool from levelling heals by the increase, preserving wounds.
-    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
-    const gain = Math.max(0, combat.maxHp - vitals.maxHp);
-    vitals.maxHp = combat.maxHp;
-    vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
-    this.state.stores.stats.set(id, stats);
-    this.state.stores.vitals.set(id, vitals);
-    this.chronicle.record(this.state.tick, 'adventurer', `${identity.name} reaches level ${progress.level}.`);
-  }
-
   private idleCandidates(): PartyCandidate[] {
     const out: PartyCandidate[] = [];
     for (const id of this.state.roster) {
       if (this.state.stores.activity.get(id)?.state !== 'idle')
         continue;
-      const power = this.power(id);
-      if (power !== undefined)
-        out.push({ id, power });
+      const view = creature(this.state, id);
+      if (view)
+        out.push({ id, power: view.combat.attack + view.combat.defense });
     }
     return out;
-  }
-
-  private partyMembers(questId: EntityId): EntityId[] {
-    const out: EntityId[] = [];
-    for (const [entity, assignment] of this.state.world.query(AssignmentDef)) {
-      if (assignment.questId === questId)
-        out.push(entity);
-    }
-    return out.sort((a, b) => a - b);
   }
 
   private postQuests(): void {
@@ -287,16 +241,6 @@ export class Simulation {
       });
       this.state.quests.push(id);
     }
-  }
-
-  private power(id: EntityId): number | undefined {
-    const identity = this.state.stores.identity.get(id);
-    const stats = this.state.stores.stats.get(id);
-    const progress = this.state.stores.progress.get(id);
-    if (!identity || !stats || !progress)
-      return undefined;
-    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
-    return combat.attack + combat.defense;
   }
 
   private recruit(): void {
@@ -328,31 +272,6 @@ export class Simulation {
       this.state.roster.splice(index, 1);
   }
 
-  /** Combined combat bonus from everything an adventurer has equipped. */
-  private equipMods(id: EntityId): CombatMods {
-    const set = this.state.equipment.get(id);
-    const mods = { attack: 0, defense: 0, maxHp: 0, speed: 0 };
-    if (!set)
-      return mods;
-    for (const item of [set.weapon, set.armor, set.accessory]) {
-      if (!item)
-        continue;
-      mods.attack += item.mods.attack;
-      mods.defense += item.mods.defense;
-      mods.maxHp += item.mods.maxHp;
-      mods.speed += item.mods.speed;
-    }
-    return mods;
-  }
-
-  private addGold(id: EntityId, amount: number): void {
-    const wallet = this.state.stores.wallet.get(id);
-    if (!wallet)
-      return;
-    wallet.gold += amount;
-    this.state.stores.wallet.set(id, wallet);
-  }
-
   private createItem(spec: ItemSpec): Item {
     return { id: this.state.nextItemId++, ...spec };
   }
@@ -377,11 +296,7 @@ export class Simulation {
 
   /** Equip a looted item, trading whatever it displaces back to the guild. */
   private keepLoot(id: EntityId, item: Item): void {
-    const set = this.state.equipment.get(id) ?? {};
-    const replaced = set[item.slot];
-    set[item.slot] = item;
-    this.state.equipment.set(id, set);
-    this.refreshMaxHp(id);
+    const replaced = equip(this.state, id, item);
     const identity = this.state.stores.identity.get(id);
     if (identity)
       this.chronicle.record(this.state.tick, 'economy', `${identity.name} keeps ${item.name} from the haul.`);
@@ -393,7 +308,7 @@ export class Simulation {
   private sellToGuild(id: EntityId, item: Item): void {
     const paid = Math.min(sellValue(item, SimConfig.sellFraction), this.state.guild.gold);
     this.state.guild.gold -= paid;
-    this.addGold(id, paid);
+    addGold(this.state, id, paid);
     this.state.guild.shopStock.push(item);
     const identity = this.state.stores.identity.get(id);
     if (identity)
@@ -422,14 +337,10 @@ export class Simulation {
     if (index < 0)
       return;
     this.state.guild.shopStock.splice(index, 1);
-    this.addGold(id, -item.price);
+    addGold(this.state, id, -item.price);
     // The guild runs the shop, so the payment returns to the treasury.
     this.state.guild.gold += item.price;
-    const set = this.state.equipment.get(id) ?? {};
-    const replaced = set[item.slot];
-    set[item.slot] = item;
-    this.state.equipment.set(id, set);
-    this.refreshMaxHp(id);
+    const replaced = equip(this.state, id, item);
     // The displaced gear goes back on the shelf rather than vanishing.
     if (replaced)
       this.state.guild.shopStock.push(replaced);
@@ -438,31 +349,12 @@ export class Simulation {
       this.chronicle.record(this.state.tick, 'economy', `${identity.name} buys ${item.name} (${item.price}g).`);
   }
 
-  /** Recompute maxHp after a gear change, adjusting the pool and preserving wounds. */
-  private refreshMaxHp(id: EntityId): void {
-    const identity = this.state.stores.identity.get(id);
-    const stats = this.state.stores.stats.get(id);
-    const progress = this.state.stores.progress.get(id);
-    const vitals = this.state.stores.vitals.get(id);
-    if (!identity || !stats || !progress || !vitals)
-      return;
-    const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
-    const gain = Math.max(0, combat.maxHp - vitals.maxHp);
-    vitals.maxHp = combat.maxHp;
-    vitals.hp = Math.min(combat.maxHp, vitals.hp + gain);
-    this.state.stores.vitals.set(id, vitals);
-  }
-
   private resolveEncounterFor(questId: EntityId, quest: Quest): void {
-    const party: EncounterMember[] = this.partyMembers(questId).flatMap((id) => {
-      const identity = this.state.stores.identity.get(id);
-      const stats = this.state.stores.stats.get(id);
-      const progress = this.state.stores.progress.get(id);
-      const vitals = this.state.stores.vitals.get(id);
-      if (!identity || !stats || !progress || !vitals)
+    const party: EncounterMember[] = partyOf(this.state, questId).flatMap((id) => {
+      const view = creature(this.state, id);
+      if (!view)
         return [];
-      const combat = deriveCombat({ archetype: identity.archetype, level: progress.level, mods: this.equipMods(id), stats });
-      return [{ attack: combat.attack, defense: combat.defense, hp: vitals.hp, id }];
+      return [{ attack: view.combat.attack, defense: view.combat.defense, hp: view.hp, id }];
     });
 
     const result = resolveEncounter(party, quest, this.rng);
@@ -482,7 +374,7 @@ export class Simulation {
     }
 
     quest.succeeded = result.success ? 1 : 0;
-    const survivors = this.partyMembers(questId);
+    const survivors = partyOf(this.state, questId);
     if (survivors.length === 0) {
       quest.phase = 'done';
       this.chronicle.record(this.state.tick, 'combat', `A whole party is lost trying to ${questLabel(quest.type)} — none return.`);
@@ -510,7 +402,7 @@ export class Simulation {
       vitals.hp = Math.min(vitals.maxHp, vitals.hp + SimConfig.restHealPerTick);
       this.state.stores.vitals.set(id, vitals);
       if (vitals.hp >= vitals.maxHp) {
-        this.setActivity(id, 'idle');
+        setActivity(this.state, id, 'idle');
         const identity = this.state.stores.identity.get(id);
         if (identity)
           this.chronicle.record(this.state.tick, 'adventurer', `${identity.name} has fully recovered.`);
@@ -521,10 +413,6 @@ export class Simulation {
   private seedRoster(count: number): void {
     for (let i = 0; i < count; i++) this.spawnAdventurer();
     this.chronicle.record(0, 'guild', `The guild opens its doors with ${count} adventurers.`);
-  }
-
-  private setActivity(id: EntityId, state: ActivityState): void {
-    this.state.stores.activity.set(id, { state });
   }
 
   private spawnAdventurer(): EntityId {
@@ -551,6 +439,6 @@ export class Simulation {
     const id = pick(idle, this.rng);
     if (id === undefined || this.rng() >= SimConfig.idleTrainChance)
       return;
-    this.grantXp(id, 3 + randomInt(4, this.rng));
+    grantXp(this.state, this.ctx, id, 3 + randomInt(4, this.rng));
   }
 }
