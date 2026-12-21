@@ -51,15 +51,15 @@ also prepares player levers: each one is already a scored decision with a define
 menu, and a future player replaces the guildmaster instead of bolting controls onto
 the sim.
 
-### R3 — At 100–200 adventurers the stories drown
+### R3 — The watcher sees one place, and stories happen everywhere
 
-The chronicle is the primary surface. In the full design every decision records its
+The map is the main view, and the chronicle is what leads to the right place on it. In the full design every decision records its
 reason ([personality.md](../design/creature/personality.md): "the reason is a
 first-class output"), every notable event is appraised by each creature it touches,
-and 100–200 adventurers act continuously. No doc designs a surface that ranks or
-threads what happens, so the chronicle becomes a firehose: the stories exist, but
-nobody can find them. Observability exists only as a
-roadmap principle and four backlog ideas (B30–B33), not as a designed system, yet in a
+and about twenty adventurers act at once, in several places on the map
+([visible-world.md](../design/visible-world.md)). No doc designs a surface that ranks or
+threads what happens: the stories exist, but nobody can find them. Observability exists
+only as a roadmap principle and a few backlog ideas (B30–B33, B40, B44), not as a designed system, yet in a
 zero-player game the observer surface *is* the game.
 
 **Recommendation.**
@@ -73,9 +73,9 @@ zero-player game the observer surface *is* the game.
   old entry rise later: the minor fumble that, an hour on, cost a life.
 - Give the watcher units bigger than one adventurer: companies
   ([parties.md](../design/parties.md)), the guildmaster's
-  eras (R2), notable monsters ([monsters.md](../design/monsters.md)). Thirty companies are watchable; 150 individuals are
-  not.
-- Add "follow" (pin an adventurer or company) and a "while you were away" digest built
+  eras (R2), notable monsters ([monsters.md](../design/monsters.md)). A company
+  in the forest is easier to follow than its six members one by one.
+- Beside following with the camera (B40), add a "while you were away" digest built
   from the same ranking, so leaving the tab running for hours stays worth it.
 - Make "Observability & stories" an axis with its own north star.
 

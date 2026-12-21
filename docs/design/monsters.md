@@ -7,6 +7,11 @@ named foe leaves the world again. The fight itself is [combat.md](combat.md)'s; 
 places they live are [dungeons.md](dungeons.md)'s; the crises that send them at the
 guild are [world-pressure.md](world-pressure.md)'s.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: a monster stands somewhere on the map
+> before anyone meets it, so foes rolled on arrival, foes that vanish after a fight and
+> chance meetings with a notable give way.
+
 Most monsters are scenery with teeth: met, fought and gone. A few are characters. The
 goblin that finished a rookie, the wyvern that got away with Bran's blood on its claws,
 the boss at the bottom of the vault: the guild should be able to say their names, post a

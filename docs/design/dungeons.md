@@ -7,6 +7,10 @@ is a game-design document in the [Quests](quests.md) axis: contracts point at a
 dungeon, [expedition.md](expedition.md) designs the walk through it, and this doc
 designs the place itself.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: floors are maps to walk, not chains of
+> rooms, and parties inside at the same time can meet.
+
 Most guild stories happen in dungeons, and nearly all of them need the dungeon to
 remember something between visits: the race to the bottom, the rescue of a friend left
 behind, the locked door a party saw and could not open, the map the guild fills in one

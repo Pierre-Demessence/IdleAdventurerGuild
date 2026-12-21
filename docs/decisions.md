@@ -8,7 +8,7 @@ each [design/](design/) doc.
 - **Gear is plain value objects, not ECS entities.** Equipped sets live in a
   `Map<EntityId, EquipmentSet>` on `SimState` and the shelf is an `Item[]`. A
   component schema holds flat primitives, so it cannot nest item objects, and value
-  objects stay cheap at 100–200 agents. Items graduate to entities only when a
+  objects are simple to copy and compare. Items graduate to entities only when a
   feature needs per-item state.
 - **Party membership is derived, not stored.** An on-quest adventurer carries
   `Assignment { questId }` and the party is a query over assignments, rather than an
@@ -24,6 +24,12 @@ each [design/](design/) doc.
   determinism, and a literal `SYSTEMS` array in `simulation.ts` shows that order at a
   glance. The engine `Scheduler` (B7) is for once the order becomes a real dependency
   graph; adopting it earlier adds machinery without removing a hand-written line.
+
+- **The simulation stays DOM-free although the game is visible-first.** Positions,
+  paths, reach and sight are simulation state, and the screen only draws them. That
+  keeps movement and fights testable without a browser, makes a run replayable from its
+  seed, and lets the look change without touching a rule. Letting the drawing own
+  movement would be quicker at first, and would tie what happens to the frame rate.
 
 ## UI
 

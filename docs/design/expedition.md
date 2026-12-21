@@ -7,6 +7,11 @@ way, and the choice to press on or turn back. This is a game-design document in 
 [combat.md](combat.md) covers the fight, and this doc covers the journey that holds
 both.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: the party walks a real map in watchable
+> time, so the hourly tick, fights inside one tick, rolled stages, the two ranks and
+> rolled ambushes give way.
+
 The expedition is where most of the [creature model](creature-model.md) gets read.
 Profession skills need checks to roll against, bonds need events to appraise, Stamina
 needs exertion to drain it, and personality needs choices to make. The expedition

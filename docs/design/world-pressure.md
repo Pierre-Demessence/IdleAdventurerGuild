@@ -6,6 +6,11 @@ big, and about whom. This is the game-design document for the World pressure axi
 ([quests.md](quests.md)), many of them point at [dungeons](dungeons.md), and what the
 guild gains or loses by answering them is [renown.md](renown.md)'s.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: its pace in years and seasons waits on a
+> new calendar (B41 in the [backlog](../backlog.md)), and what a crisis sends stands
+> somewhere on the map instead of being rolled into a stage.
+
 A self-running guild finds a level and stays there: a guild that keeps succeeding holds
 its rank, the board keeps offering the same work, and nothing changes. With no player
 to disturb it, a steady state is the end of the stories. World pressure is the
@@ -86,7 +91,7 @@ is the steady state again. So:
 Arcs are the big rhythm, a few in-game years apart, so a career lives through a
 handful of them and each generation has crises of its own. Beats are the small one,
 about one a season. At one tick an hour and ten ticks a second, a 365-day year lasts
-about 15 minutes at 1× (B18): an arc every half hour to hour of watching, a beat every
+about 15 minutes at 1× (B41): an arc every half hour to hour of watching, a beat every
 few minutes.
 
 ## What the storyteller reads
@@ -375,7 +380,7 @@ has planned, and what it sent and whom it aimed at lately.
 - **The numbers:** how long each phase lasts, the rank spread, how many steps a ladder
   has and how far apart its deadlines fall, a crisis's lifetime, the share of holding
   contracts that answers a step, how often beats come and how much of what it sends is
-  aimed. They wait on the in-game year's length (B18).
+  aimed. They wait on the in-game year's length (B41).
 - **Who stands at the door:** whether adventurers recovering at the guild join the
   fight, and how a fight at the guild is set up ([combat.md](combat.md)).
 - **What raiders carry off:** whether an overrun guild loses gold and stock, which would

@@ -158,7 +158,7 @@ surfaced B36 in the backlog (a fallen adventurer's gold vanishes).
   200 ms ([state.ts:107-109](../../src/ui/state.ts#L107-L109)), paused or not, and
   `App` reads it, so the whole tree re-renders five times a second; the market view
   re-sorts the whole shelf each time, and the shelf grows without bound (B3). Fine
-  today; at 100–200 adventurers, refresh only when the tick changed and split the
+  today; once the map redraws every frame, refresh only when the tick changed and split the
   snapshot into `computed` slices. The chronicle signal updates per entry
   ([state.ts:104-106](../../src/ui/state.ts#L104-L106)), so the log can report a death
   up to 200 ms before the roster shows it.

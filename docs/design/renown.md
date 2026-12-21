@@ -7,6 +7,10 @@ it, and what a rank opens and closes. This is a game-design document shared by t
 History layer ([bonds-history.md](creature/bonds-history.md)); ranks and the rank
 gate are [parties.md](parties.md)'s.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: the guild is about twenty adventurers, and
+> the pace of fading waits on a new calendar (B41 in the [backlog](../backlog.md)).
+
 Fame is what someone has done lately, not everything it has ever done. A deed stays on
 the record forever, but its weight in fame fades, and a failed contract takes some
 away. So a hero who stops working is slowly forgotten, a rookie taken along on hard
@@ -344,7 +348,7 @@ peak; fame is recomputed from the record.
 - **The numbers:** how much more each rank's deeds are worth than the last, how fast
   fame fades, each reader's bands and the margin below them, a standout's share, and
   how heavily the guild's track record weighs. The fade waits on the in-game year's
-  length (B18).
+  length (B41).
 - **Whether fame changes what adventurers want:** Diligence owns how hard a creature
   chases fame ([personality.md](creature/personality.md)), so a driven hero whose
   rank is slipping may take harder work to win it back.

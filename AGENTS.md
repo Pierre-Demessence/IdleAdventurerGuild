@@ -1,6 +1,8 @@
 # Agent notes
 
-Headless-first idle RPG guild simulation. Vite + TypeScript + Preact, consuming the
+Visible-first idle RPG guild simulation: characters living on a map, over a
+deterministic, DOM-free sim core. The map is not built yet (S5 in `docs/roadmap.md`);
+until then the UI is panels. Vite + TypeScript + Preact, consuming the
 sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 ## Commands
@@ -12,6 +14,13 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 The user owns the dev server and playtesting/E2E on this project: verification is
 lint + build + tests, not browser runs.
+
+## Design rule
+
+**Visible first.** Before designing or building a feature, read
+`docs/design/visible-world.md`: what a character does is acted out on the map, what it is
+may stay in a panel, and the cost of showing an idea is part of its priority. It holds
+over any other design doc that still assumes a world without positions.
 
 ## Invariants (do not break)
 
@@ -34,7 +43,8 @@ lint + build + tests, not browser runs.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time, one in-game
-  hour (a fight resolves inside a single tick). Drivers
+  hour in today's code (a fight resolves inside a single tick); from S5 an hour
+  takes about 300 ticks. Drivers
   decide when to call it; the sim never reads wall-clock time.
 - **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
   the simulation), it never imports `@pierre/ecs` (types included),
@@ -126,6 +136,7 @@ lint + build + tests, not browser runs.
 - `docs/backlog.md` — everything not done: bugs, tech debt, the idea wishlist.
 - `docs/decisions.md` — technical decisions a reader of the code would question.
 - `docs/design/` — game design, written for a reader without the code.
+  `design/visible-world.md` is the rule every other design follows.
   `design/index.md` is the axis catalog (every big system, built or planned, with
   its north star); one doc per built axis (adventurers, quests, combat, economy,
   items) holds its current behaviour, design decisions and direction, and

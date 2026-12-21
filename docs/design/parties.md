@@ -7,6 +7,10 @@ companies, and who leads them. This is a game-design document in the
 [expedition.md](expedition.md) covers the journey, and this doc covers who sets out
 together and why.
 
+> Designed for a world without positions. Where the two disagree,
+> [visible-world.md](visible-world.md) holds: the guild is about twenty adventurers, and
+> forming a party takes watchable time instead of one hourly turn.
+
 Who travels with whom decides much of what the rest of the design reads: which bonds
 grow, who is there to carry a friend home, which skills get used, and whether a party
 has a healer at all. It also gives the watcher something bigger than one adventurer to
