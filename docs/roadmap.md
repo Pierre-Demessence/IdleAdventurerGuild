@@ -38,7 +38,8 @@ Next ID: S10
 In build order. Each one keeps what already works running until its visible version
 replaces it.
 
-- **S5 — Life at the guild.** The guild hall and the tavern on screen. Adventurers walk
+- **S5 — Life at the guild.** ([Plan](plans/life-at-the-guild.md)) The guild hall and the
+  tavern on screen. Adventurers walk
   around them, sit down, drink, read the quest board, browse the shop, sleep, and
   gather before a quest. A party leaves by the door and comes back through it; what
   happens outside still follows today's rules, unseen. Brings positions, the grid,

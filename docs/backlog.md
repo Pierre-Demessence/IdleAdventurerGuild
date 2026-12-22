@@ -8,7 +8,7 @@ Each idea carries its slice tag, or, while unscheduled, what it costs to show, w
 weighs in its priority: `easy`, `new piece`, `costly` or `panel`, defined in
 [design/visible-world.md](design/visible-world.md).
 
-Next ID: B45
+Next ID: B46
 
 ## Bugs & balance
 
@@ -16,6 +16,7 @@ Next ID: B45
 - B2 `[S5]` Chronicle rows are keyed by `tick` + index, so every drop-off from the sliding buffer re-creates all visible rows; give `ChronicleEntry` a monotonic `id` — `src/sim/chronicle.ts`, `Chronicle` view in `src/ui/views/chronicle.tsx`.
 - B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 5: 427 items after 20 000 ticks). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `sellToGuild` in `src/sim/systems/economy.ts`.
 - B4 Long-run loot tuning: with no conjured stock, the shop depends entirely on quest success rate and `rollLoot`'s 50% drop chance — `src/sim/economy/items.ts`, `src/sim/config.ts`.
+- B45 Most quests fail: 13 to 23% succeed over 5000 ticks (seeds 1, 2, 3, 42). Likely cause: `chooseParty` also sends a party that is too weak for the quest once it has the minimum number of members — `src/sim/quest/party.ts`, `resolveEncounter` in `src/sim/quest/encounter.ts`.
 
 ## Tests & tech debt
 
