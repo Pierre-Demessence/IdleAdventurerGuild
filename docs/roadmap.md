@@ -45,8 +45,10 @@ replaces it.
   pathfinding, the new clock (with the rates in `src/sim/config.ts` and quest durations
   rescaled to it), smooth drawing, and events as data for the screen to draw from (F3
   in [research/architecture-review.md](research/architecture-review.md)). The look
-  is pixel characters on a grid; the throwaway page in `prototype/` (`/prototype/` on the
-  dev server) shows it in motion, and is deleted when this slice replaces it.
+  is pixel characters on a grid, drawn with the LPC art
+  [design/visible-world.md](design/visible-world.md) names. The throwaway page in
+  `prototype/` (`/prototype/` on the dev server) shows the movement and the effects, with
+  stand-in drawings, and is deleted when this slice replaces it.
   *Done when* watching the guild for ten minutes shows who is doing what without
   opening a panel.
 - **S6 — The land outside.** The road, the forest and the ruins join the map. Parties

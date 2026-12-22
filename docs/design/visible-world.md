@@ -175,6 +175,15 @@ stakes stand; the parts listed here give way to this doc. Each is reworked when 
   tokens would be cheaper, one picture per monster, but a token can only slide, tilt and
   point. The price is that each new body shape (a wolf, a spider) needs its own walking
   and fighting drawings, which counts in what it costs to show.
+- **The art is third-party, free and openly licensed, never generated,** by code or by an
+  image model. An idea no pack has drawings for is `costly`. Effects made of particles
+  (sparks, smoke, a glow) are not drawings and stay in code.
+- **The art comes from the Liberated Pixel Cup collection (LPC):** 32-pixel tiles and
+  layered characters (body, hair, clothes, hat) that walk, sit, cast, strike, shoot and
+  fall, with a matching [tavern set](https://opengameart.org/content/lpc-tavern). Its
+  licences ask for every author to be credited where a player can find it, and, for much
+  of it, that changed drawings are shared under the same licence. Packs with no such
+  duties, such as Ninja Adventure, do not list a sitting pose.
 - **A grid underneath, smooth movement on top.** Free movement would need its own
   answers for crowding, chairs, doors and reach, and would look nearly the same.
 - **A tick is a tenth of a second and a day about twelve minutes** at normal speed.
@@ -183,7 +192,6 @@ stakes stand; the parts listed here give way to this doc. Each is reworked when 
 
 ## Open questions
 
-- **Where the drawings come from:** made in code, a ready-made art pack, or an artist.
 - **The calendar:** how many days make a year. At twelve minutes a day, a year of 365
   would take three days of watching, so careers, fading fame and the storyteller's
   crises need a much shorter one.
