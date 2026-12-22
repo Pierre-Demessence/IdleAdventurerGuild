@@ -9,6 +9,7 @@ import { AdventurerSheet } from './views/adventurer-sheet.tsx';
 import { Chronicle } from './views/chronicle.tsx';
 import { CreditsView } from './views/credits.tsx';
 import { GuildHeader } from './views/guild-header.tsx';
+import { GuildMap } from './views/guild-map.tsx';
 import { MarketView } from './views/market.tsx';
 import { NavRail } from './views/nav-rail.tsx';
 import { QuestBoard } from './views/quest-board.tsx';
@@ -33,6 +34,8 @@ function cascade(index: number): { x: number; y: number } {
 
 /** The one docked view. Everything else is a panel beside it. */
 function ActiveView() {
+  if (activeView.value === 'guild')
+    return <GuildMap />;
   if (activeView.value === 'quests')
     return <QuestBoard />;
   if (activeView.value === 'market')

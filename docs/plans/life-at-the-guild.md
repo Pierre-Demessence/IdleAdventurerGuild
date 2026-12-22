@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5c done (committed); next open item is S5d The picture, standing still.
+Status: S5d done (committed); next open item is S5e The map as the main view.
 
 ## Acceptance criteria
 
@@ -275,15 +275,25 @@ let the composer accept that missing pose, and run it again.
 
 ### S5d The picture, standing still
 
-- [ ] `guild-map.ts`, with tests that every seat, bed and spot can be reached from the
+- [x] `guild-map.ts`, with tests that every seat, bed and spot can be reached from the
   exit.
-- [ ] `src/scene/` draws the map, furniture, lights and night by the header's clock, as a
+- [x] `src/scene/` draws the map, furniture, lights and night by the header's clock, as a
   new "Guild" view in the rail. Sample characters stand, sit and drink by day, and some
   sleep at night; one row outside shows every look.
-- [ ] The message when an image cannot be loaded (AC18).
+- [x] The message when an image cannot be loaded (AC18).
 
 Visible after: a Guild view shows the rooms, with people who do not move.
 Needs you: nothing (you judge it with the layout, in S5e)
+
+Decided during the run: the shop and the dormitory form a wing west of the hall, the shop
+above, so the hall and the tavern stay as the prototype has them and the whole map keeps a
+wide shape for a desktop. The alternative is the dormitory in a wing of its own east of the
+tavern, a much wider map; rooms and furniture move in `src/sim/place/guild-map.ts`.
+
+Decided during the run: night falls from 19:00 to 21:00 and lifts from 05:00 to 07:00, so
+it is dark when people go to bed at 22:00 and light when the keeper arrives at 07:00. The
+alternative is a shorter night matching the sleep hours; change `DUSK`, `DAWN` and
+`TWILIGHT_HOURS` in `src/scene/light.ts`.
 
 ### S5e The map as the main view
 

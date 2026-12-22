@@ -1,0 +1,14 @@
+/* Fills a panel that has a height of its own; where panels are stacked, the map's shape gives it one. */
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The canvas lies over the stage without taking room in it. */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}

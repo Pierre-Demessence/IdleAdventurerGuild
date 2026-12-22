@@ -1,8 +1,9 @@
 # Agent notes
 
 Visible-first idle RPG guild simulation: characters living on a map, over a
-deterministic, DOM-free sim core. The map is not built yet (S5 in `docs/roadmap.md`);
-until then the UI is panels. Vite + TypeScript + Preact, consuming the
+deterministic, DOM-free sim core. The map is being built (S5 in `docs/roadmap.md`):
+the sim has no positions yet, and the UI is panels plus a drawn Guild view with sample
+people. Vite + TypeScript + Preact, consuming the
 sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 ## Commands
@@ -31,30 +32,33 @@ over any other design doc that still assumes a world without positions.
   randomness flows through the single seeded RNG owned by `Simulation`
   (`makeSeededRng`). Never call `Math.random()` in `src/sim/`.
 - **No DOM / timers in the sim core.** `Simulation` must run in Node/tests
-  unchanged. Timers live only in drivers under `src/runtime/`, and the DOM only in
-  observers, the UI and the entry (`src/main.tsx`).
+  unchanged. Timers live only in drivers under `src/runtime/` (and the drawing loop of
+  `src/scene/`, which never steps the sim), and the DOM only in observers, the UI, the
+  scene and the entry (`src/main.tsx`).
 - **Enforced by lint.** The ESLint override `iag/sim-core` in `eslint.config.ts`
   enforces both rules above for `src/sim/`: it bans `Math.random`, wall-clock, timer,
-  DOM and I/O globals, and imports of UI libraries, `ui/`, `observers/`, `runtime/`
-  and `main.tsx`.
+  DOM and I/O globals, and imports of UI libraries, `ui/`, `scene/`, `observers/`,
+  `runtime/` and `main.tsx`.
 - **The golden run is the behaviour spec.** `src/sim/golden.test.ts` replays seed 42
   (2 days) against the committed files in `src/sim/__snapshots__/`. A pure refactor
   leaves them byte-identical; a failure means the change is wrong, so never regenerate
   to make it pass. They change only with a deliberate behaviour change: run
   `vitest -u`, review the diff, and say so in the commit message. Run tests from the
   `S:\…` path; from lowercase `s:\…` Vitest loads twice and every suite fails.
-- **Observers are read-only.** Anything under `src/observers/` (and UI) may read
-  state and subscribe to the Chronicle, but must never mutate the simulation.
+- **Observers are read-only.** Anything under `src/observers/` (and UI and scene) may
+  read state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time, a tenth of a
   second at 1×; an in-game hour is `TICKS_PER_HOUR` (300) ticks, and rates are written
   per hour. Drivers decide when to call it; the sim never reads wall-clock time.
 - **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
   the simulation), it never imports `@pierre/ecs` (types included),
   `sim/simulation` or `runtime/`, and imports other sim modules as types only,
-  except the engine-free `sim/snapshot`, `sim/chronicle`, `sim/config` and
-  `sim/character/archetypes`. The ESLint override `iag/ui-boundary` in
-  `eslint.config.ts` enforces this; a new engine-free sim module the UI needs as a
-  value goes on its allow-list.
+  except the engine-free `sim/snapshot`, `sim/chronicle`, `sim/config`,
+  `sim/character/archetypes` and `sim/place/guild-map`. `src/scene/` is held to the
+  same boundary, except that it may import `@pierre/ecs` and its drawing modules. The
+  ESLint overrides `iag/ui-boundary` and `iag/scene-boundary` in `eslint.config.ts`
+  enforce this; a new engine-free sim module they need as a value goes on the
+  allow-list they share.
 - **No prose in the sim.** It records typed events; sentences and display labels
   live in `src/ui/`.
 
@@ -95,6 +99,10 @@ over any other design doc that still assumes a world without positions.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
+- `src/sim/place/guild-map.ts` — the guild map as data (ground rows and furniture),
+  engine-free; the sim and the drawing read the same tiles.
+- `src/scene/` — draws the guild on a canvas as engine entities (`showScene` in
+  `scene.ts`); `samples.ts` holds stand-in people until the sim has positions.
 - `src/scene/art/` — the art, under its own licences: pack images (`packs/`), their
   authors' lists (`sources/`, never edited), composed character sheets
   (`characters/`) and `credits.json`, the one source of the Credits view. Every
@@ -111,8 +119,8 @@ over any other design doc that still assumes a world without positions.
   sentence and its category; `app.tsx` is shell composition only.
   `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
   SectionTitle, StatGrid), re-exported from `primitives/index.ts`. `views/` holds one
-  file per region: `guild-header`, `nav-rail`, `roster`, `quest-board`, `market`,
-  `adventurer-sheet`, `quest-detail`, `chronicle`, `credits`.
+  file per region: `guild-header`, `nav-rail`, `guild-map` (hosts the scene), `roster`,
+  `quest-board`, `market`, `adventurer-sheet`, `quest-detail`, `chronicle`, `credits`.
 - **A piece is born inside the view that needs it**, and moves up to `primitives/`
   only once it stops knowing about the domain. `primitives/` must never import from
   `views/`.

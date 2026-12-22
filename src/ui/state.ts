@@ -21,7 +21,7 @@ export const roster = signal<RosterSnapshot>(sim.snapshot());
 export const chronicle = signal<readonly ChronicleEvent[]>(sim.chronicle.recent(MAX_LOG));
 export const speed = signal(driver.speed);
 
-export type ViewId = 'credits' | 'market' | 'quests' | 'roster';
+export type ViewId = 'credits' | 'guild' | 'market' | 'quests' | 'roster';
 
 /** The one docked view on screen. Everything else is a floating window. */
 export const activeView = signal<ViewId>('roster');

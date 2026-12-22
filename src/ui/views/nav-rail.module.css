@@ -53,12 +53,16 @@
     overflow-x: auto;
   }
 
+  /* Never squeezed under its label: the padding gives way on a phone, then the strip scrolls. */
   .button {
+    flex: none;
     min-width: 0;
+    padding-inline: clamp(4px, 4vw - 12px, 12px);
     white-space: nowrap;
   }
 
   .divider {
+    flex: none;
     width: 1px;
     height: auto;
     margin: 4px 6px;

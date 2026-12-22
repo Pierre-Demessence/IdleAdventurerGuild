@@ -5,6 +5,7 @@ import { useIsNarrow } from '../use-media-query.ts';
 import styles from './nav-rail.module.css';
 
 const VIEWS: readonly { id: ViewId; label: string }[] = [
+  { id: 'guild', label: 'Guild' },
   { id: 'roster', label: 'Roster' },
   { id: 'quests', label: 'Quests' },
   { id: 'market', label: 'Market' },

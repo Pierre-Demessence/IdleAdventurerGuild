@@ -3,6 +3,15 @@ import antfu from '@antfu/eslint-config';
 const SIM_INVARIANT = 'Breaks the AGENTS.md invariant "No DOM / timers in the sim core".';
 const simGlobal = (name: string) => ({ name, message: `${SIM_INVARIANT} Timers, I/O and the DOM live in drivers, observers and the UI.` });
 
+// What the UI and the scene may not import from the sim and its drivers.
+const BUILDS_SIM = { regex: '^([.]{2}/)+(sim/simulation([.]ts)?$|runtime(/|$))', message: 'Only src/ui/state.ts builds the simulation and its drivers.' };
+const ENGINE_SIM = {
+  // Value imports of sim modules other than the engine-free ones pull in @pierre/ecs transitively.
+  regex: '^([.]{2}/)+sim/(?!(snapshot|chronicle|config|character/archetypes|place/guild-map)([.]ts)?$)',
+  allowTypeImports: true,
+  message: 'The UI and the scene read only snapshot.ts DTOs and engine-free data; import types only.',
+};
+
 export default antfu({
   ignores: ['docs/**', 'coverage/**', 'dist/**', '.playwright-mcp/**'],
   markdown: false,
@@ -66,7 +75,7 @@ export default antfu({
         patterns: [
           { group: ['preact/*', '@preact/*', '@pierre/winkit/*'], message: `${SIM_INVARIANT} The sim never imports UI libraries.` },
           // `[.]` rather than `\.`: a single-quoted '\.' is just '.', which matches any character.
-          { regex: '^([.]{2}/)+((ui|observers|runtime)/|main([.]tsx)?$)', message: 'The sim core never depends on the UI, observers, drivers or the entry (AGENTS.md invariants).' },
+          { regex: '^([.]{2}/)+((ui|scene|observers|runtime)/|main([.]tsx)?$)', message: 'The sim core never depends on the UI, the scene, observers, drivers or the entry (AGENTS.md invariants).' },
         ],
       },
     ],
@@ -85,13 +94,27 @@ export default antfu({
         ],
         patterns: [
           { group: ['@pierre/ecs/*'], message: 'The UI reads only snapshot.ts DTOs; only src/ui/state.ts touches the engine.' },
-          { regex: '^([.]{2}/)+(sim/simulation([.]ts)?$|runtime(/|$))', message: 'Only src/ui/state.ts builds the simulation and its drivers.' },
+          BUILDS_SIM,
+          ENGINE_SIM,
+        ],
+      },
+    ],
+  },
+}, {
+  // The drawing is held to the UI's boundary, except that it draws with the engine.
+  name: 'iag/scene-boundary',
+  files: ['src/scene/**/*.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
           {
-            // Value imports of sim modules other than the engine-free ones pull in @pierre/ecs transitively.
-            regex: '^([.]{2}/)+sim/(?!(snapshot|chronicle|config|character/archetypes)([.]ts)?$)',
-            allowTypeImports: true,
-            message: 'The UI reads only snapshot.ts DTOs; import types only, or keep a display copy in src/ui/format.ts.',
+            regex: '^@pierre/ecs/(?!modules/(camera|lifetime|motion|particles|render-canvas2d|transform|viewport)$)',
+            message: 'src/scene/ uses the engine to draw only: add a module to iag/scene-boundary if it needs one.',
           },
+          BUILDS_SIM,
+          ENGINE_SIM,
         ],
       },
     ],
