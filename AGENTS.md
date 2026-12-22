@@ -1,10 +1,9 @@
 # Agent notes
 
 Visible-first idle RPG guild simulation: characters living on a map, over a
-deterministic, DOM-free sim core. The map is being built (S5 in `docs/roadmap.md`):
-the sim moves people about a drawn map of the guild, under panels. Vite + TypeScript +
-Preact, consuming the sibling ECS engine `@pierre/ecs` via
-`file:../Entity-Cornponent-System-Engine`.
+deterministic, DOM-free sim core. The sim moves people about a drawn map of the guild,
+the main view, with panels over it. Vite + TypeScript + Preact, consuming the sibling
+ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 ## Commands
 
@@ -59,8 +58,9 @@ over any other design doc that still assumes a world without positions.
   ESLint overrides `iag/ui-boundary` and `iag/scene-boundary` in `eslint.config.ts`
   enforce this; a new engine-free sim module they need as a value goes on the
   allow-list they share.
-- **No prose in the sim.** It records typed events; sentences and display labels
-  live in `src/ui/`.
+- **No prose in the sim.** It records typed events; sentences (`narrate()` in
+  `src/ui/narrate.ts`) and display labels (`src/ui/format.ts`) live in `src/ui/`. An
+  event copies the names it needs, since what it names may be gone when it is told.
 
 ## Key paths
 
@@ -87,8 +87,9 @@ over any other design doc that still assumes a world without positions.
 - `src/sim/chronicle.ts` — the event log (primary observability surface): the union
   of event types and `Chronicle`, which numbers and keeps them.
 - `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
-  `rollAdventurer`, names). Deepen abstractions here. `staff.ts` names those who work at
-  the guild, who are on the map and never on the roster.
+  `rollAdventurer`, names) and who wears which look (`looks.ts`). Deepen abstractions
+  here. `staff.ts` names those who work at the guild, who are on the map and never on
+  the roster.
 - `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
   `resolveEncounter`). Deepen combat/quest generation here.
 - `src/sim/economy/` — economy seams: `items.ts` (`makeItem`, `rollLoot`,
@@ -98,8 +99,9 @@ over any other design doc that still assumes a world without positions.
   and sell the rest to the guild, so the shop only ever holds second-hand stock
   (`SimConfig.sellFraction` sets the guild's buy-back price).
 - `src/sim/config.ts` — the clock (`TICKS_PER_HOUR`, `clockOf`) and the central
-  tunables (starting roster, board size, recruitment curve, rest rate, guild buy-back
-  and cut fractions), which `SimulationOptions.config` overrides.
+  tunables (starting roster, board size, recruitment curve, rest and idle training
+  rates, guild buy-back and cut fractions, when parties may leave and how many stay),
+  which `SimulationOptions.config` overrides.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet, body).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.

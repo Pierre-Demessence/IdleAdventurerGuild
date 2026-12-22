@@ -37,5 +37,5 @@ until then, no system is designed around player input.
 | Items &amp; equipment | Placeholder built (flat mods, baked price) · deep design drafted, not implemented | Every item has an origin — loot, crafting, rarity, and worth set by scarcity | [items.md](items.md) |
 | Monsters | Planned · persistence policy drafted, not implemented | Encounters as real stat-bearing foes and bosses with their own tricks, a few of them named and remembered — and the origin of themed loot | [monsters.md](monsters.md) |
 | Guild &amp; facilities | Planned | Training yard, infirmary, tavern, forge, and library as rooms adventurers walk to and use, which passively buff the roster and gate progression | — |
-| World map | Planned · drafted, not implemented | One continuous map of the guild and the land around it, with biomes and territory that quests pin to | [visible-world.md](visible-world.md) |
+| World map | Planned · the guild's rooms built, the land around drafted | One continuous map of the guild and the land around it, with biomes and territory that quests pin to | [visible-world.md](visible-world.md) |
 | World pressure | Planned · drafted, not implemented | A world that never settles — crises, windfalls and shifts in a rhythm of build-up, crisis and aftermath, sized to the guild, so a long run rises, falls and recovers | [world-pressure.md](world-pressure.md) |

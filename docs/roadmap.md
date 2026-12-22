@@ -37,20 +37,6 @@ Next ID: S10
 In build order. Each one keeps what already works running until its visible version
 replaces it.
 
-- **S5 — Life at the guild.** ([Plan](plans/life-at-the-guild.md)) The guild hall and the
-  tavern on screen. Adventurers walk
-  around them, sit down, drink, read the quest board, browse the shop, sleep, and
-  gather before a quest. A party leaves by the door and comes back through it; what
-  happens outside still follows today's rules, unseen. Brings positions, the grid,
-  pathfinding, the new clock (with the rates in `src/sim/config.ts` and quest durations
-  rescaled to it), smooth drawing, and events as data for the screen to draw from (F3
-  in [research/architecture-review.md](research/architecture-review.md)). The look
-  is pixel characters on a grid, drawn with the LPC art
-  [design/visible-world.md](design/visible-world.md) names. The throwaway page in
-  `prototype/` (`/prototype/` on the dev server) shows the movement and the effects in the
-  chosen art, and is deleted when this slice replaces it.
-  *Done when* watching the guild for ten minutes shows who is doing what without
-  opening a panel.
 - **S6 — The land outside.** The road, the forest and the ruins join the map. Parties
   walk to where the quest is and back, herbs are picked where they grow, and monsters
   stand where they live. A fight is still settled in one roll, on the spot. Brings the
@@ -58,7 +44,9 @@ replaces it.
   *Done when* a party can be followed from the board to its goal and home.
 - **S7 — Fights on the map.** Monsters as creatures with stats, fighting in real time
   and real places: melee, arrows, a fireball, a heal. Builds most of the kit of visual
-  pieces.
+  pieces. Commit `c78c24c` holds a throwaway fireball in `prototype/` (the ball, the
+  burst, burning ground and people getting away from it), with its explosion art and
+  that art's credit.
   *Done when* a watcher can tell why a fight was won or lost by looking at it.
 - **S8 — The fallen and the found.** At 0 HP an adventurer goes down where they stand.
   Friends stabilise and carry them, a passer-by can find them, and the infirmary has

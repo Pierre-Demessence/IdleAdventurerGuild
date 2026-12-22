@@ -11,12 +11,16 @@ with whom.
 
 ## How it works today
 
-The clock is built (a day lasts about twelve minutes at normal speed), and the guild's
-rooms are drawn, day and night. Adventurers have a position there: they walk about, drink
-in the tavern, sit in the hall, step outside for air and read the quest board. A party
-meets in the hall, walks off along the road and comes back by it. Pointing at someone tells
-who they are and what they are doing. The rest of the game is panels of names, bars and a
-written log, a journey is a countdown, and a fight is one roll.
+The clock is built (a day lasts about twelve minutes at normal speed), and the guild is
+drawn, day and night: a hall, a tavern, a shop, a dormitory and the road out. Adventurers
+have a position there. They walk about, drink in the tavern, sit in the hall, step outside
+for air, read the quest board, buy at the shop and sleep in their own beds, where the
+wounded stay until healed. A tavern keeper and a shopkeeper work behind their counters
+from 07:00 to 23:00. A party meets in the hall, a "!" over each member, walks off along
+the road and comes back by it. Pointing at someone tells who they are and what they are
+doing, and clicking or tapping an adventurer opens their sheet. The rest of the game is
+panels of names, bars and a written log, a journey is a countdown, and a fight is one
+roll.
 
 ## If it happens, it happens somewhere
 
@@ -203,5 +207,5 @@ stakes stand; the parts listed here give way to this doc. Each is reworked when 
   of a party that goes there.
 - **Fast speeds:** what is still readable at 16×, and whether the game should slow down
   by itself when something important starts.
-- **Where the map comes from:** drawn by hand, generated from the seed, or a hand-drawn
-  guild in generated land.
+- **The land's map:** the guild is drawn by hand; whether the land around it is drawn
+  too or generated from the seed.

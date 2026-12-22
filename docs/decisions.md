@@ -25,6 +25,11 @@ each [design/](design/) doc.
   glance. The engine `Scheduler` (B7) is for once the order becomes a real dependency
   graph; adopting it earlier adds machinery without removing a hand-written line.
 
+- **Time in the sim is counted in ticks, not with the engine's `timer` or `cooldown`
+  modules.** Those count milliseconds, and a tick is the sim's only unit of time: rates
+  are written per in-game hour of 300 ticks, and anything timed, a skill's cooldown
+  included, counts ticks. Milliseconds belong to the driver and the drawing.
+
 - **The simulation stays DOM-free although the game is visible-first.** Positions,
   paths, reach and sight are simulation state, and the screen only draws them. That
   keeps movement and fights testable without a browser, makes a run replayable from its

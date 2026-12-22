@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5j done (committed). Next: S5k Close the slice.
+Status: finished, waiting for the user's review.
 
 ## Acceptance criteria
 
@@ -407,8 +407,8 @@ more, which needs a retune, starting with `stayHomeOneIn` in `src/sim/config.ts`
 
 ### S5k Close the slice
 
-- [ ] Delete `prototype/`; put the fireball's commit in the roadmap's S7 entry.
-- [ ] Docs: "How it works today" in visible-world, adventurers, quests and economy;
+- [x] Delete `prototype/`; put the fireball's commit in the roadmap's S7 entry.
+- [x] Docs: "How it works today" in visible-world, adventurers, quests and economy;
   `AGENTS.md` (paths, clock, events, scene boundary); README; the state B8 lists; the
   numbers in B45; the settled findings of the architecture review. Delete S5, B1, B2,
   B11, B31 and this plan.
@@ -417,3 +417,8 @@ Visible after: nothing new: the prototype page is gone.
 Needs you: watch the guild for ten minutes at 1× with every panel closed, then a minute
 at 4× and at 16×; say where you could not tell who was doing what, and whether walking
 looks smooth (at the end)
+
+Decided during the run: the explosion art and its credit are deleted with the prototype,
+because only its fireball drew them, so Credits no longer lists "LPC explosions". The
+alternative is to keep them for S7; restore `src/scene/art/packs/explosion.png` and its
+entry in `src/scene/art/credits.json` from commit `c78c24c`.

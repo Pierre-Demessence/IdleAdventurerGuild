@@ -1,6 +1,6 @@
 # Backlog
 
-Everything not done. One line each; a slice tag (`[S5]`) when scheduled. Work that
+Everything not done. One line each; a slice tag (`[S6]`) when scheduled. Work that
 becomes real moves into a plan in `docs/plans/`; the build order lives in
 [roadmap.md](roadmap.md).
 
@@ -12,18 +12,16 @@ Next ID: B48
 
 ## Bugs & balance
 
-- B1 `[S5]` Progress bars advance in visible chunks because the UI mirrors a snapshot every ~200 ms; the CSS transition only softens it. Interpolate between snapshots or drive fills off a continuous value — `MeterLine` in `src/ui/primitives/meter.tsx`.
-- B2 `[S5]` Chronicle rows are keyed by `tick` + index, so every drop-off from the sliding buffer re-creates all visible rows; give `ChronicleEntry` a monotonic `id` — `src/sim/chronicle.ts`, `Chronicle` view in `src/ui/views/chronicle.tsx`.
-- B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 7: 300 items after 60 days). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `sellToGuild` in `src/sim/systems/economy.ts`.
+- B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 7: 39 items after 60 days, and climbing). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `sellToGuild` in `src/sim/systems/economy.ts`.
 - B4 Long-run loot tuning: with no conjured stock, the shop depends entirely on quest success rate and `rollLoot`'s 50% drop chance — `src/sim/economy/items.ts`, `src/sim/config.ts`.
-- B45 Most quests fail: 13 to 23% succeed over 5000 ticks (seeds 1, 2, 3, 42). Likely cause: `chooseParty` also sends a party that is too weak for the quest once it has the minimum number of members — `src/sim/quest/party.ts`, `resolveEncounter` in `src/sim/quest/encounter.ts`.
+- B45 More than half of quests fail: 42 to 49% succeed over 30 days (seeds 1, 2, 3, 42). Likely cause: `chooseParty` also sends a party that is too weak for the quest once it has the minimum number of members. Refusing such parties left no deaths in a 30-day trial, so a fix needs another source of risk — `src/sim/quest/party.ts`, `resolveEncounter` in `src/sim/quest/encounter.ts`.
 
 ## Tests & tech debt
 
 - B5 Missing quest-loop tests: a death removes the adventurer, and wounds persist then heal through resting — `src/sim/quest-loop.test.ts`.
 - B6 `[S6]` Show who is on a quest: `QuestSnapshot` exposes `partySize` only; the quest detail needs a `party` field — `src/sim/snapshot.ts`, `QuestDetail` view.
 - B7 Adopt the engine `Scheduler` for `step()` once the ordered systems warrant a DAG instead of hand-ordered calls — `SYSTEMS` and `Simulation.step` in `src/sim/simulation.ts`.
-- B8 Save/load: `EcsWorld` `toJSON`/`loadJSON` (they preserve entity ids, so `Assignment.questId` and the equipment map keys stay valid) plus the rest of `SimState` (guild gold, quests completed and shelf, the ordered `roster` and `quests` lists, the equipment map as entries, `nextItemId`, `tick`, and from S5 each creature's position, path and current action), `Simulation`'s `SeededRng` state (`rng.state`, assigned back on load) and the Chronicle log. No save API exists yet; New game and load also need a session object instead of the module-level simulation in `src/ui/state.ts` — `src/sim/state.ts`, `Simulation`.
+- B8 Save/load: `EcsWorld` `toJSON`/`loadJSON` (they preserve entity ids, so `Assignment.questId` and the map keys stay valid; the components hold each body's tile and pose) plus the rest of `SimState` (guild gold, quests completed and shelf, the ordered `roster`, `quests` and `arrivals` lists, the `equipment`, `nights`, `plans` (the task under way, the next ones and the path left), `returnedAt` and `staff` maps as entries, `nextItemId`, `tick`), `Simulation`'s `SeededRng` state (`rng.state`, assigned back on load) and the Chronicle log with its next event id, which makes the event fields part of the save format. No save API exists yet; New game and load also need a session object instead of the module-level simulation in `src/ui/state.ts` — `src/sim/state.ts`, `Simulation`.
 
 ## Ideas
 
@@ -31,15 +29,14 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 
 ### World & structure
 
-- B9 `easy` The guild as a persistent hub with reputation and facilities (training yard, infirmary, tavern, forge, library): rooms on the map that adventurers walk to and use, that passively buff the roster and gate progression. S5 builds the hall and the tavern, S8 the infirmary.
+- B9 `easy` The guild as a persistent hub with reputation and facilities (training yard, infirmary, tavern, forge, library): rooms on the map that adventurers walk to and use, that passively buff the roster and gate progression. The hall and the tavern are drawn, without buffs; S8 brings the infirmary.
 - B10 `[S6]` A world map of locations (dungeons, wilds, towns, ruins) with danger tier and biome: the land around the guild, on the same tile grid. Dungeons are designed as lasting places in [design/dungeons.md](design/dungeons.md).
-- B11 `[S5]` Show the in-world day and hour, with day and night on the map, and rescale the per-tick rates (rest healing, recruitment chance, quest travel) to the clock in [design/visible-world.md](design/visible-world.md) — `src/sim/config.ts`, `rollQuest`.
 - B12 `easy` Quests tied to the world: biome, reputation and faction state shape which quests appear — see [design/quests.md](design/quests.md).
 - B41 `panel` Set the calendar (days in a year) and re-tune what was designed for a year of 15 minutes: careers, how fast fame fades, the pace of crises — [design/visible-world.md](design/visible-world.md), [design/renown.md](design/renown.md), [design/world-pressure.md](design/world-pressure.md).
 
 ### Adventurers
 
-- B13 `new piece` Skills and spells: learnable, levelled, cooldown-gated (the engine has a cooldown module), each assembled from the kit of visual pieces; S7 brings the first few — see [design/creature/skills.md](design/creature/skills.md).
+- B13 `new piece` Skills and spells: learnable, levelled, cooldown-gated (counted in ticks, see [decisions.md](decisions.md)), each assembled from the kit of visual pieces; S7 brings the first few — see [design/creature/skills.md](design/creature/skills.md).
 - B14 `easy` Personality traits that bias behaviour (a coward flees earlier, a greedy one hoards loot) — see [design/creature/personality.md](design/creature/personality.md).
 - B15 `easy` Relationships (friendships, rivalries, romances) feeding morale, who teams up and who sits with whom — see [design/creature/bonds-history.md](design/creature/bonds-history.md).
 - B16 `[S8]` Injuries that need infirmary recovery, beyond lost HP — see [design/creature/condition.md](design/creature/condition.md).
@@ -73,7 +70,6 @@ The unfiltered wishlist: nothing here is a commitment. Big axes and their north 
 ### Observability
 
 - B30 `panel` Charts of the guild over time.
-- B31 `[S5]` A 2D map view with adventurers moving around it, the main view of the game — see [design/visible-world.md](design/visible-world.md).
 - B32 `costly` Replay a fight the watcher missed, from its recorded events.
 - B33 `panel` Item rarity in the UI once items carry it — see [design/items.md](design/items.md).
 - B40 `[S6]` Follow a character or a party with the camera, and click a chronicle line to go to where it happened — see [design/visible-world.md](design/visible-world.md).

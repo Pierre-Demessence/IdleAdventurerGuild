@@ -15,17 +15,20 @@ fame earned the hard way. A roster that tells stories rather than a table of num
 - **Every adventurer has a class.** Warrior, mage, ranger, rogue, or cleric — each with
   its own strengths and a role to play in a party: soaking up danger, dealing damage,
   healing, or supporting.
+- **Each one is recognisable.** A class has six looks, and while fewer than seven of a
+  class are alive, no two of them look alike.
 - **Attributes become ability.** An adventurer's core traits translate into how hard
   they hit, how much punishment they can take, how much health they have, and how
   quickly they act. Gear adds to all of it (see [economy.md](economy.md)).
 - **They grow with experience.** Questing and idle practice earn experience; enough of
   it and an adventurer levels up, growing stronger and hardier along the way.
 - **They live at the guild between quests.** They walk about, read the quest board, order
-  a drink from the tavern keeper and take it to a table, sit in the hall and step outside
-  for air. Those called to a quest meet in the hall and leave by the road; a party comes
-  home along it, and so does a new recruit.
-- **They rest to recover.** An adventurer who comes home wounded stays at the guild and
-  recuperates until fully healed, then rejoins the ready pool.
+  a drink from the tavern keeper and take it to a table, look over the shelf at the shop,
+  sit in the hall and step outside for air. From about 22:00 to 06:00, each at their own
+  hour, they sleep in their own bed. Those called to a quest meet in the hall and leave by
+  the road; a party comes home along it, and so does a new recruit.
+- **They rest to recover.** An adventurer who comes home wounded goes to bed and heals
+  there, 10 health an hour, until whole, then rejoins the ready pool.
 - **Death is permanent.** An adventurer who falls on a quest is gone for good.
 - **The roster breathes.** New recruits drift in on their own — quickly when the guild
   is small and thinning out as it fills up. Balanced against the toll of dangerous
@@ -35,7 +38,7 @@ fame earned the hard way. A roster that tells stories rather than a table of num
 
 One day wounds will be more than lost health: real injuries with meaningful recovery
 time and a cost to heal, tied to the cost of living (see [economy.md](economy.md)).
-Today it is simpler — a hurt adventurer simply rests until they are whole again.
+Today it is simpler — a hurt adventurer simply stays in bed until they are whole again.
 
 ## Design decisions
 

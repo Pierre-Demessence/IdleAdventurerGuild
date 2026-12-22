@@ -22,9 +22,10 @@ find is valuable because it is rare — not because a number says so.
 - **Adventurers earn their own money.** When a party completes a quest, the reward is
   shared out: the guild keeps a cut, and the rest is split between the adventurers who
   earned it. That money is theirs.
-- **They spend it themselves.** An adventurer with money in their pocket decides on
-  their own what to buy — each looks for the best gear they can afford that is a real
-  improvement over what they already carry. Nobody hands out equipment from above.
+- **They spend it themselves.** An adventurer buys in person: after looking over the
+  shelf at the shop counter, while the shopkeeper is there, they take the best gear they
+  can afford that is a real improvement over what they carry, or leave with nothing.
+  Nobody hands out equipment from above. Drinks at the tavern are free.
 - **Three kinds of gear.** Every adventurer can carry a weapon, a piece of armour, and
   an accessory. Weapons sharpen their attacks, armour keeps them alive, accessories
   add a mix of smaller edges. Better gear means an adventurer hits harder, endures

@@ -117,20 +117,6 @@
       "files": [
         "packs/house-inside.png"
       ]
-    },
-    {
-      "title": "LPC explosions",
-      "authors": "theidiotmachine",
-      "licences": [
-        "CC0"
-      ],
-      "sources": [
-        "https://opengameart.org/content/lpc-explosions"
-      ],
-      "changes": "Unchanged",
-      "files": [
-        "packs/explosion.png"
-      ]
     }
   ],
   "parts": [

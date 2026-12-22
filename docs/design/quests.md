@@ -26,16 +26,19 @@ guild has earned the reputation to be trusted with them.
   level, how many adventurers it needs, how long the journey takes, and the gold and
   experience it pays.
 - **Parties are called from the board.** An adventurer who finishes reading it puts
-  forward the first open contract a party can be found for, strong enough and large
-  enough for the danger, from those who are healthy and have been home for six hours.
-  Parties are called between 07:00 and 15:00, one at a time, and a third of the roster,
-  rounded up and counting the wounded, always stays home.
+  forward the first open contract a party can be found for, among those who are awake,
+  healthy and have been home for six hours (newcomers count as rested). The strongest
+  join first, until there are enough of them and they match the danger, or no more may
+  join: a party too weak for it still goes. Parties are called between 07:00 and 15:00,
+  one gathering at a time, and a third of the roster, rounded up and counting the wounded,
+  always stays home.
 - **A party gathers, then sets out.** Those called drop what they do, meet in the hall
   and leave together by its door, along the road and off the map. If one of them has not
   arrived after an hour, the party is called off and the contract is open again.
 - **A quest unfolds over time.** The party travels out, faces what awaits, and travels
-  home — win, wounded, or lost. Survivors come back along the road, one after another.
-  Setting out, the fight and the return are told in the guild's running chronicle.
+  home — win, wounded, or lost. Each way takes two to six hours, longer for a more
+  dangerous contract. Survivors come back along the road, one after another. Setting out,
+  the fight, the return and a party called off are told in the guild's running chronicle.
 
 ## Design decisions
 
