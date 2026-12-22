@@ -17,6 +17,11 @@
   user-select: none;
 }
 
+/* Over an adventurer, whose sheet a click opens. */
+.stage[data-pointing] {
+  cursor: pointer;
+}
+
 .stage[data-dragging] {
   cursor: grabbing;
 }

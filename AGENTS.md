@@ -69,8 +69,8 @@ over any other design doc that still assumes a world without positions.
   `scene()` (the bodies the map draws). It owns the `SeededRng` and the Chronicle and
   holds no game rule; a rule goes in a system.
 - `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
-  `quests` id lists, the equipment, plans and came-home maps, guild gold/stock, `tick`,
-  `nextItemId`),
+  `quests` id lists, the equipment, plans, came-home and staff maps, guild gold/stock,
+  `tick`, `nextItemId`),
   `SimContext` (`rng`, `chronicle`, `config`) and `SimSystem = (state, ctx) => void`. New sim
   state is a field here, not a loose field on `Simulation`.
 - `src/sim/creature.ts` — the one place that reads and changes a creature:
@@ -78,15 +78,16 @@ over any other design doc that still assumes a world without positions.
   `grantXp`, `addGold`, `setActivity` write. Only `refreshDerived` writes the cached
   `Vitals.maxHp` and only `equip` writes an equipment slot.
 - `src/sim/systems/` — one file per phase of a tick (`quest-board`, `expeditions`,
-  `recovery`, `economy`, `recruitment`, `training`, `daily-life`). `step()` increments `tick`, then
-  runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
+  `recovery`, `economy`, `recruitment`, `training`, `staff`, `daily-life`). `step()` increments
+  `tick`, then runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
   part of determinism because they share one RNG.
 - `src/runtime/driver.ts` — real-time `SimDriver` (animation frames into fixed ticks,
   times the speed).
 - `src/sim/chronicle.ts` — the event log (primary observability surface): the union
   of event types and `Chronicle`, which numbers and keeps them.
 - `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
-  `rollAdventurer`, names). Deepen abstractions here.
+  `rollAdventurer`, names). Deepen abstractions here. `staff.ts` names those who work at
+  the guild, who are on the map and never on the roster.
 - `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
   `resolveEncounter`). Deepen combat/quest generation here.
 - `src/sim/economy/` — economy seams: `items.ts` (`makeItem`, `rollLoot`,
@@ -107,7 +108,7 @@ over any other design doc that still assumes a world without positions.
   doing.
 - `src/scene/` — draws the guild on a canvas as engine entities (`showScene` in
   `scene.ts`); `camera.ts` is where the player looks (opening view, drag and zoom);
-  `glide.ts` puts someone between two tiles.
+  `glide.ts` puts someone between two tiles; `hit.ts` says who is under the pointer.
 - `src/scene/art/` — the art, under its own licences: pack images (`packs/`), their
   authors' lists (`sources/`, never edited), composed character sheets
   (`characters/`) and `credits.json`, the one source of the Credits view. Every
@@ -124,8 +125,9 @@ over any other design doc that still assumes a world without positions.
   sentence and its category; `app.tsx` is shell composition only.
   `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
   SectionTitle, StatGrid), re-exported from `primitives/index.ts`. `views/` holds one
-  file per region: `guild-header`, `nav-rail`, `guild-map` (hosts the scene), `roster`,
-  `quest-board`, `market`, `adventurer-sheet`, `quest-detail`, `chronicle`, `credits`.
+  file per region: `guild-header`, `nav-rail`, `guild-map` (hosts the scene),
+  `map-tooltip` (who is pointed at, over the map), `roster`, `quest-board`, `market`,
+  `adventurer-sheet`, `quest-detail`, `chronicle`, `credits`.
 - **A piece is born inside the view that needs it**, and moves up to `primitives/`
   only once it stops knowing about the domain. `primitives/` must never import from
   `views/`.

@@ -5,10 +5,11 @@
 import type { EntityId } from '@pierre/ecs/entity-id';
 
 import type { Archetype } from '../character/archetypes.ts';
+import type { StaffRole } from '../character/staff.ts';
 import type { Body, Pose } from '../components/body.ts';
 import type { SimState } from '../state.ts';
 import type { Facing } from './guild-map.ts';
-import type { Plan, Tile } from './plan.ts';
+import type { Plan, Task, Tile } from './plan.ts';
 
 import { findPath } from '@pierre/ecs/modules/pathfinding';
 
@@ -23,7 +24,7 @@ const GIVE_UP = 25;
 const DIAGONAL = 1.4;
 
 /** Ticks to cross one tile: rangers and rogues are quicker. */
-const PACE: Readonly<Record<Archetype, number>> = { cleric: 4, mage: 4, ranger: 3, rogue: 3, warrior: 4 };
+const PACE: Readonly<Record<Archetype | StaffRole, number>> = { cleric: 4, keeper: 4, mage: 4, ranger: 3, rogue: 3, warrior: 4 };
 
 const STEPS: readonly (readonly [number, number])[] = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 
@@ -39,8 +40,8 @@ const ROAD: readonly Tile[] = Array.from({ length: MAP_WIDTH }, (_, i) => MAP_WI
   .flatMap(x => Array.from({ length: MAP_HEIGHT }, (_, y) => ({ x, y })))
   .filter(({ x, y }) => groundAt(x, y) === 'path');
 
-export function paceOf(archetype: Archetype): number {
-  return PACE[archetype];
+export function paceOf(who: Archetype | StaffRole): number {
+  return PACE[who];
 }
 
 function takenTiles(state: SimState, self?: EntityId): Set<number> {
@@ -141,9 +142,51 @@ export function stepAlong(state: SimState, id: EntityId, body: Body, plan: Plan,
   return true;
 }
 
+/** Drops what was planned, so that something else is chosen next tick. */
+function giveUp(state: SimState, id: EntityId, body: Body): void {
+  body.held = 'nothing';
+  rest(body, state.tick);
+  state.stores.body.set(id, body);
+  state.plans.set(id, emptyPlan());
+}
+
+/** Moves a plan on by a tick. True once what was under way is over and the next task can start. */
+export function followPlan(state: SimState, id: EntityId, body: Body, plan: Plan, pace: number): boolean {
+  // In the middle of a step.
+  if (state.tick < body.stepStart + body.stepTicks)
+    return false;
+  if (plan.path.length > 0) {
+    if (!stepAlong(state, id, body, plan, pace))
+      giveUp(state, id, body);
+    return false;
+  }
+  return state.tick >= plan.until;
+}
+
+/** Takes up a task: in place it starts at once, and a way to go starts with its first step. */
+export function startTask(state: SimState, id: EntityId, body: Body, plan: Plan, task: Task, pace: number): void {
+  plan.task = task;
+  body.held = task.held ?? 'nothing';
+  if (task.kind === 'do') {
+    plan.until = state.tick + task.ticks;
+    rest(body, state.tick);
+    if (task.pose)
+      setPose(body, task.pose, state.tick);
+    body.facing = task.facing ?? body.facing;
+    state.stores.body.set(id, body);
+    return;
+  }
+  plan.until = state.tick;
+  // Around whoever stands in the way, or through them and wait where there is no other way.
+  plan.path = findRoute(state, body, task.to, id, true) ?? findRoute(state, body, task.to) ?? [];
+  state.stores.body.set(id, body);
+  if (plan.path.length > 0 && !stepAlong(state, id, body, plan, pace))
+    giveUp(state, id, body);
+}
+
 /** Puts someone on a tile of the map, with nothing planned. */
 export function placeBody(state: SimState, id: EntityId, { x, y }: Tile, facing: Facing): void {
-  state.stores.body.set(id, { facing, fromX: x, fromY: y, pose: 'stand', poseSince: state.tick, stepStart: state.tick, stepTicks: 0, x, y });
+  state.stores.body.set(id, { facing, fromX: x, fromY: y, held: 'nothing', pose: 'stand', poseSince: state.tick, stepStart: state.tick, stepTicks: 0, x, y });
   state.plans.set(id, emptyPlan());
 }
 

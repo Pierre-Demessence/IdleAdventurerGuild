@@ -3,20 +3,22 @@
  * map and the scene, and never writes to the simulation.
  */
 import type { EntityId } from '@pierre/ecs';
-import type { Furniture, FurnitureKind } from '../sim/place/guild-map.ts';
+import type { Facing, Furniture, FurnitureKind } from '../sim/place/guild-map.ts';
 
 import type { ActorSnapshot, SceneSnapshot } from '../sim/snapshot.ts';
+import type { Point } from './camera.ts';
 import { EcsWorld } from '@pierre/ecs';
-import { cameraToView } from '@pierre/ecs/modules/camera';
+import { cameraToView, viewToWorld, worldToView } from '@pierre/ecs/modules/camera';
 import { Canvas2DRenderer, OpacityDef, RenderableDef, RenderOrderDef } from '@pierre/ecs/modules/render-canvas2d';
 import { PositionDef, RotationDef, ScaleDef } from '@pierre/ecs/modules/transform';
 import { createViewport } from '@pierre/ecs/modules/viewport';
 
+import { SIP_TICKS } from '../sim/config.ts';
 import { FURNITURE, MAP_HEIGHT, MAP_WIDTH } from '../sim/place/guild-map.ts';
 import { makeGuildCamera, steerCamera } from './camera.ts';
 import { sizeOf, TILE } from './canvas.ts';
 import { FLAT } from './draw-furniture.ts';
-import { glide } from './glide.ts';
+import { ABOVE, actorAt, BELOW, standingAt } from './hit.ts';
 import { loadImages } from './images.ts';
 import { darkness } from './light.ts';
 import { makePictures } from './pictures.ts';
@@ -26,6 +28,9 @@ const HEIGHT = MAP_HEIGHT * TILE;
 
 /** Frames of one walk cycle; one shows for each tick of walking. */
 const WALK_FRAMES = 8;
+
+/** The step each facing looks towards. */
+const AHEAD: Readonly<Record<Facing, readonly [x: number, y: number]>> = { down: [0, 1], left: [-1, 0], right: [1, 0], up: [0, -1] };
 
 /** The colour of the grass, so the lawn goes on past the edge of the map. */
 const LAWN = '#2f8136';
@@ -43,8 +48,25 @@ interface Light { flicker: number; readonly id: EntityId; readonly size: number;
 /** What to draw this frame: the scene, and how far into its next tick it is. */
 export interface SceneFrame { readonly alpha: number; readonly scene: SceneSnapshot }
 
+/** Whom the player points at, and where they are in CSS pixels of the map. */
+export interface Pointed {
+  readonly actor: ActorSnapshot;
+  /** The top of their head and the bottom of their feet. */
+  readonly above: number;
+  readonly below: number;
+  readonly x: number;
+}
+
+/** What the player does to the people on the map. */
+export interface SceneListener {
+  /** An adventurer was clicked or tapped; staff have nothing to open. */
+  readonly onClick: (id: number) => void;
+  /** Whoever is pointed at changed, or moved. */
+  readonly onPoint: (pointed: Pointed | undefined) => void;
+}
+
 /** Draws into `parent` until `signal` aborts. Rejects if a picture cannot be loaded. */
-export async function showScene(parent: HTMLElement, read: () => SceneFrame, signal: AbortSignal): Promise<void> {
+export async function showScene(parent: HTMLElement, read: () => SceneFrame, listener: SceneListener, signal: AbortSignal): Promise<void> {
   const images = await loadImages();
   if (signal.aborted)
     return;
@@ -129,23 +151,42 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, sig
 
   // People
 
-  const cast = new Map<number, { readonly body: EntityId; readonly shadow: EntityId }>();
+  const cast = new Map<number, { readonly body: EntityId; readonly mug: EntityId; readonly shadow: EntityId }>();
+
+  /** The mug is carried or stands on the table, and goes to the mouth for a sip. */
+  function holdMug(id: EntityId, { facing, pose, poseSince }: ActorSnapshot, x: number, y: number, time: number): void {
+    const [fx, fy] = AHEAD[facing];
+    const seated = pose === 'sit' || pose === 'drink';
+    const sip = pose === 'drink' ? Math.sin(Math.min(1, (time - poseSince) / SIP_TICKS) * Math.PI) ** 0.5 : 0;
+    const toMouth = (rest: number, mouth: number): number => rest + (mouth - rest) * sip;
+    const [dx, dy] = seated
+      ? [toMouth(fx * 23 - fy * 5, fx * 9), toMouth(fy * 20 - (fy < 0 ? 2 : 6), -11)]
+      : [fx * 6 - fy * 10, -4];
+    // Facing away, the mug is drawn behind the body, which hides it, on the table too.
+    const over = fy < 0 ? -1 : seated && fy > 0 ? 40 : 1;
+    put(id, 'mug', x + dx, y + dy, y + 10 + over, { angle: -0.5 * sip * (fx || 1) });
+  }
 
   /** Shows someone where they are at `time`, on a whole screen pixel so they do not shimmer. */
   function dress(actor: ActorSnapshot, time: number, snap: number): void {
     let sprites = cast.get(actor.id);
     if (!sprites) {
-      sprites = { body: ecs.createEntity(), shadow: ecs.createEntity() };
+      sprites = { body: ecs.createEntity(), mug: ecs.createEntity(), shadow: ecs.createEntity() };
       cast.set(actor.id, sprites);
     }
-    const at = glide(actor, time);
-    const x = Math.round((at.x + 0.5) * TILE * snap) / snap;
-    const y = Math.round((at.y + 0.5) * TILE * snap) / snap;
-    const seated = actor.pose === 'sit';
-    const pose = actor.pose === 'walk' ? `walk${1 + Math.floor(time - actor.poseSince) % WALK_FRAMES}` : actor.pose;
+    const at = standingAt(actor, time);
+    const x = Math.round(at.x * snap) / snap;
+    const y = Math.round(at.y * snap) / snap;
+    const seated = actor.pose === 'sit' || actor.pose === 'drink';
+    const pose = seated ? 'sit' : actor.pose === 'walk' ? `walk${1 + Math.floor(time - actor.poseSince) % WALK_FRAMES}` : actor.pose;
+    const sheet = actor.staff ?? `${actor.archetype}-${actor.look}`;
     put(sprites.shadow, 'shadow', x, y + 10, ORDER.shadow, { opacity: seated ? 0 : 1 });
     // The sitting frame is lifted a little to land on the seat.
-    put(sprites.body, `person/${actor.archetype}-${actor.look}/${pose}/${actor.facing}`, x, y - (seated ? 25 : 20), y + 10);
+    put(sprites.body, `person/${sheet}/${pose}/${actor.facing}`, x, y - (seated ? 25 : 20), y + 10);
+    if (actor.held === 'mug')
+      holdMug(sprites.mug, actor, x, y, time);
+    else
+      renderables.delete(sprites.mug);
   }
 
   /** Draws the people of a scene and takes away those who have left it. */
@@ -155,6 +196,7 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, sig
       if (present.has(id))
         continue;
       ecs.destroyEntity(sprites.body);
+      ecs.destroyEntity(sprites.mug);
       ecs.destroyEntity(sprites.shadow);
       cast.delete(id);
     }
@@ -174,7 +216,61 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, sig
   const viewport = createViewport({ height: HEIGHT, mode: 'resize', parent, width: WIDTH });
   const ctx = viewport.canvas.getContext('2d')!;
   const camera = makeGuildCamera(viewport.width, viewport.height);
-  steerCamera(parent, viewport, camera, signal);
+
+  // Whom the player points at
+
+  /** Where a mouse or a pen is over the map. */
+  let resting: Point | undefined;
+  /** A member of staff a finger tapped: they open nothing, so the tap stays on them. */
+  let tapped: number | undefined;
+
+  function under({ x, y }: Point, { alpha, scene }: SceneFrame): ActorSnapshot | undefined {
+    const { wx, wy } = viewToWorld(x, y, camera);
+    return actorAt(scene.actors, scene.tick + alpha, wx, wy);
+  }
+
+  let shown = '';
+  function point(frame: SceneFrame): void {
+    let actor: ActorSnapshot | undefined;
+    if (parent.dataset.dragging === undefined)
+      actor = resting ? under(resting, frame) : frame.scene.actors.find(a => a.id === tapped);
+    parent.toggleAttribute('data-pointing', !!actor && !actor.staff);
+
+    let pointed: Pointed | undefined;
+    if (actor) {
+      const { x, y } = standingAt(actor, frame.scene.tick + frame.alpha);
+      const head = worldToView(x, y - ABOVE, camera);
+      pointed = { above: Math.round(head.vy), actor, below: Math.round(worldToView(x, y + BELOW, camera).vy), x: Math.round(head.vx) };
+    }
+    const seen = pointed ? `${pointed.actor.id} ${pointed.actor.action} ${pointed.x} ${pointed.above} ${pointed.below}` : '';
+    if (seen !== shown) {
+      shown = seen;
+      listener.onPoint(pointed);
+    }
+  }
+
+  parent.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType !== 'touch')
+      resting = viewport.projectPointer(ev);
+  }, { signal });
+  parent.addEventListener('pointerleave', () => {
+    resting = undefined;
+  }, { signal });
+  /** Whom the last press landed on: a walker has moved on by the time it is released. */
+  let pressed: ActorSnapshot | undefined;
+  parent.addEventListener('pointerdown', (ev) => {
+    tapped = undefined;
+    pressed = under(viewport.projectPointer(ev), read());
+  }, { signal });
+  steerCamera(parent, viewport, camera, signal, (_at, pointerType) => {
+    if (!pressed)
+      return;
+    if (!pressed.staff)
+      listener.onClick(pressed.id);
+    else if (pointerType === 'touch')
+      tapped = pressed.id;
+  });
+
   const renderer = new Canvas2DRenderer();
   const atlases = {
     getFrame: (_atlas: string, frame: string) => {
@@ -185,7 +281,9 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, sig
 
   let next = 0;
   function draw(ms: number): void {
-    const { alpha, scene } = read();
+    const frame = read();
+    const { alpha, scene } = frame;
+    point(frame);
     const dark = darkness(scene.tick);
     const { resolution } = viewport;
     const snap = resolution * camera.zoom;

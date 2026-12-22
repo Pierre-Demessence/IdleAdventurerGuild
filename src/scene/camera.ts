@@ -21,6 +21,9 @@ const TAVERN_MIN = 2 / 3;
 const TAVERN_MAX = 1;
 const MAX_ZOOM = 3;
 
+/** How far a pressed pointer may stray, in CSS pixels, and still click or tap rather than drag. */
+export const DRAG_THRESHOLD = 8;
+
 /** How far a wheel turns for one step of zoom; a trackpad gets there in several events. */
 const WHEEL_STEP = 60;
 const WHEEL_LINE = 20;
@@ -107,8 +110,9 @@ export function followPointers(camera: Camera, before: readonly Point[], after: 
 /**
  * Keeps the camera to the size of `viewport` and lets the player move it over `stage`,
  * until `signal` aborts. A resize frames the map anew only while the player has not moved it.
+ * `onClick` hears of each press that was not a drag, at its point in the viewport.
  */
-export function steerCamera(stage: HTMLElement, viewport: Viewport, camera: Camera, signal: AbortSignal): void {
+export function steerCamera(stage: HTMLElement, viewport: Viewport, camera: Camera, signal: AbortSignal, onClick: (at: Point, pointerType: string) => void = () => {}): void {
   let moved = false;
   function resize(): void {
     camera.viewportW = viewport.width;
@@ -122,8 +126,14 @@ export function steerCamera(stage: HTMLElement, viewport: Viewport, camera: Came
   resize();
 
   const held = new Map<number, Point>();
-  function release({ pointerId }: PointerEvent): void {
-    held.delete(pointerId);
+  /** Where the only pointer held was pressed, for as long as it may still be a click. */
+  let press: Point | undefined;
+  function release({ pointerId, pointerType, type }: PointerEvent): void {
+    if (!held.delete(pointerId))
+      return;
+    if (press && type === 'pointerup')
+      onClick(press, pointerType);
+    press = undefined;
     if (held.size === 0)
       delete stage.dataset.dragging;
   }
@@ -134,14 +144,22 @@ export function steerCamera(stage: HTMLElement, viewport: Viewport, camera: Came
     // Or a drag that leaves the map selects the page's text.
     ev.preventDefault();
     stage.setPointerCapture(ev.pointerId);
-    held.set(ev.pointerId, viewport.projectPointer(ev));
+    const at = viewport.projectPointer(ev);
+    // A second finger makes it a pinch.
+    press = held.size === 0 ? at : undefined;
+    held.set(ev.pointerId, at);
     stage.dataset.dragging = '';
   }, { signal });
   stage.addEventListener('pointermove', (ev) => {
     if (!held.has(ev.pointerId))
       return;
+    const at = viewport.projectPointer(ev);
+    // The map stays put under a shaky click; a drag then catches up from where it was pressed.
+    if (press && Math.hypot(at.x - press.x, at.y - press.y) <= DRAG_THRESHOLD)
+      return;
+    press = undefined;
     const before = [...held.values()];
-    held.set(ev.pointerId, viewport.projectPointer(ev));
+    held.set(ev.pointerId, at);
     moved = true;
     followPointers(camera, before, [...held.values()]);
   }, { signal });

@@ -1,14 +1,17 @@
+import type { EntityId } from '@pierre/ecs/entity-id';
 import type { SeededRng } from '@pierre/ecs/modules/rng';
 
 import type { EcsWorld } from '@pierre/ecs/world';
 
 import type { SimTunables } from './config.ts';
+import type { Action } from './place/plan.ts';
 import type { RosterSnapshot, SceneSnapshot } from './snapshot.ts';
 import type { SimContext, SimState, SimSystem } from './state.ts';
 import { makeSeededRng } from '@pierre/ecs/modules/rng';
 
 import { ARCHETYPES } from './character/archetypes.ts';
 import { xpForLevel } from './character/derive.ts';
+import { STAFF_NAMES } from './character/staff.ts';
 import { Chronicle } from './chronicle.ts';
 import { SimConfig } from './config.ts';
 import { creature, partyOf } from './creature.ts';
@@ -19,6 +22,7 @@ import { advanceExpeditions } from './systems/expeditions.ts';
 import { cleanupQuests, postQuests } from './systems/quest-board.ts';
 import { restAdventurers } from './systems/recovery.ts';
 import { recruit, seedRoster } from './systems/recruitment.ts';
+import { openBar, tendBar } from './systems/staff.ts';
 import { trainIdle } from './systems/training.ts';
 
 export interface SimulationOptions {
@@ -36,6 +40,8 @@ export interface SimulationOptions {
  */
 const SYSTEMS: readonly SimSystem[] = [
   postQuests,
+  // Before the others, so that whoever waits at the bar is served the tick she gets there.
+  tendBar,
   liveAtGuild,
   advanceExpeditions,
   cleanupQuests,
@@ -62,6 +68,8 @@ export class Simulation {
     this.rng = makeSeededRng(options.seed);
     const config = { ...SimConfig, ...options.config };
     this.ctx = { chronicle: this.chronicle, config, rng: this.rng };
+    // First, or nobody could be found with a drink when the game opens.
+    openBar(this.state, this.ctx);
     seedRoster(this.state, this.ctx, options.rosterSize ?? config.startingRoster);
   }
 
@@ -81,6 +89,7 @@ export class Simulation {
       if (!view)
         return [];
       return [{
+        action: this.actionOf(id),
         activity: view.activity,
         archetype: view.archetype,
         combat: view.combat,
@@ -127,15 +136,26 @@ export class Simulation {
 
   /** Everyone on the map, for the drawing. */
   scene(): SceneSnapshot {
-    const actors = this.state.roster.flatMap((id) => {
+    const adventurers = this.state.roster.flatMap((id) => {
       const body = this.state.stores.body.get(id);
       const identity = this.state.stores.identity.get(id);
-      if (!body || !identity)
+      const action = this.actionOf(id);
+      if (!body || !identity || !action)
         return [];
-      const action = this.state.plans.get(id)?.task?.action ?? 'lookingAround';
-      return [{ ...body, action, archetype: identity.archetype, id, look: identity.look }];
+      return [{ ...body, action, archetype: identity.archetype, id, look: identity.look, name: identity.name }];
     });
-    return { actors, tick: this.state.tick };
+    const staff = [...this.state.staff].flatMap(([role, id]) => {
+      const body = this.state.stores.body.get(id);
+      const action = this.actionOf(id);
+      return body && action ? [{ ...body, action, id, name: STAFF_NAMES[role], staff: role }] : [];
+    });
+    return { actors: [...adventurers, ...staff], tick: this.state.tick };
+  }
+
+  /** What someone on the map is at; nothing for those away from it. */
+  private actionOf(id: EntityId): Action | undefined {
+    const plan = this.state.plans.get(id);
+    return plan && (plan.task?.action ?? 'lookingAround');
   }
 
   /**

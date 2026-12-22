@@ -13,7 +13,8 @@ layered on top and are never a dependency of the sim.
 - A sourced economy: quest loot goes to the party, who keep their upgrades and sell
   the rest to the guild's second-hand market, where others buy it.
 - The guild's rooms drawn as a map that fills the screen, with day and night. Drag
-  to look around, and scroll or pinch to zoom.
+  to look around, and scroll or pinch to zoom. Point at someone to see who they are
+  and what they are doing, and click or tap an adventurer to open their sheet.
 - Over the map, movable windows for the roster, quest board, market, narrated
   chronicle, adventurer sheets and quest details, with speed controls. A narrow
   screen stacks them under the map.

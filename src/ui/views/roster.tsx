@@ -1,5 +1,5 @@
 import type { AdventurerSnapshot } from '../../sim/snapshot.ts';
-import { activityLabel, activityTone, archetypeLabel, cx, hpTone, roleLabel } from '../format.ts';
+import { activityTone, archetypeLabel, cx, doingLabel, hpTone, roleLabel } from '../format.ts';
 import { Badge, MeterLine } from '../primitives/index.ts';
 import { openSheets, roster, toggleSheet } from '../state.ts';
 import styles from './roster.module.css';
@@ -12,7 +12,7 @@ function AdventurerCard({ adventurer }: { readonly adventurer: AdventurerSnapsho
     adventurer.name,
     `${archetypeLabel(adventurer.archetype)} ${roleLabel(adventurer.role)}`,
     `level ${adventurer.level}`,
-    activityLabel(adventurer.activity),
+    doingLabel(adventurer),
     `${adventurer.hp} of ${adventurer.maxHp} health`,
     `${adventurer.xp} of ${adventurer.xpForNext} experience`,
     open ? 'sheet open' : 'sheet closed',
@@ -40,7 +40,7 @@ function AdventurerCard({ adventurer }: { readonly adventurer: AdventurerSnapsho
             {' · '}
             {roleLabel(adventurer.role)}
           </span>
-          <Badge tone={activityTone(adventurer.activity)}>{activityLabel(adventurer.activity)}</Badge>
+          <Badge tone={activityTone(adventurer.activity)}>{doingLabel(adventurer)}</Badge>
         </span>
         <MeterLine decorative label="HP" max={adventurer.maxHp} tone={hpTone(adventurer.hp, adventurer.maxHp)} value={adventurer.hp} />
         <MeterLine decorative label="XP" max={adventurer.xpForNext} tone="xp" value={adventurer.xp} />

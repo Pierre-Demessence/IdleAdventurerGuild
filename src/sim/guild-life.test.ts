@@ -19,16 +19,24 @@ function at(use: FurnitureUse, { x, y }: ActorSnapshot): Furniture | undefined {
   return FURNITURE.find(item => item.use === use && item.x === x && item.y === y);
 }
 
+const seatedIn = (actor: ActorSnapshot): boolean => actor.pose === 'sit' || actor.pose === 'drink';
+
 /** Where each action is done, and how it looks there. */
 const PLACES: Record<Exclude<Action, 'lookingAround'>, (actor: ActorSnapshot) => boolean> = {
+  drinking: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'tavern' && seatedIn(actor) && actor.held === 'mug',
+  ordering: actor => !!at('barSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
   readingBoard: actor => !!at('boardSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
   sitting: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'hall' && actor.pose === 'sit',
   takingAir: actor => !!at('airSpot', actor) && actor.pose === 'stand',
+  tendingBar: actor => actor.staff === 'keeper' && !!at('serveSpot', actor) && actor.pose === 'stand',
 };
 
 /** Everything a run does against the rules of the map and of going on a quest. */
-function watch(seed: number): { departures: number; done: Set<Action>; faults: string[] } {
+function watch(seed: number): { departures: number; done: Set<Action>; faults: string[]; served: number; sippers: number } {
   const sim = new Simulation({ seed });
+  const keeperId = sim.scene().actors.find(actor => actor.staff === 'keeper')!.id;
+  let served = 0;
+  const sipped = new Set<number>();
   const faults: string[] = [];
   const done = new Set<Action>();
   const events: ChronicleEvent[] = [];
@@ -57,7 +65,8 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
 
       const last = before.get(id);
       const moved = !last || last.x !== x || last.y !== y;
-      if (moved)
+      // Someone who has just taken up something else may stand blocked on their first step there.
+      if (moved || last.action !== actor.action)
         stillSince.set(id, tick);
       if (last && moved) {
         const [dx, dy] = [x - last.x, y - last.y];
@@ -69,8 +78,21 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
           fault(`${id} walks through the seat at ${last.x},${last.y}`);
         seated.delete(id);
       }
-      if (pose === 'sit')
+      if (seatedIn(actor))
         seated.add(id);
+
+      if (actor.held === 'mug' && actor.action !== 'ordering' && actor.action !== 'drinking')
+        fault(`${id} carries a mug while ${actor.action}`);
+      // A mug is only ever picked up off the bar, with the keeper across it.
+      if (last?.held === 'nothing' && actor.held === 'mug') {
+        const keeper = now.get(keeperId);
+        if (!at('barSpot', actor) || keeper?.x !== x || keeper.facing !== 'down' || keeper.pose !== 'stand')
+          fault(`${id} takes a mug at ${x},${y} with nobody to hand it over`);
+        else
+          served++;
+      }
+      if (pose === 'drink')
+        sipped.add(id);
 
       if (actor.action !== 'lookingAround' && tick - stillSince.get(id)! >= SETTLED) {
         if (PLACES[actor.action](actor))
@@ -88,10 +110,12 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
 
     const { adventurers } = sim.snapshot();
     const onMap = adventurers.filter(a => a.activity !== 'onQuest').map(a => a.id);
-    if (onMap.join() !== actors.map(a => a.id).join())
+    if (onMap.join() !== actors.filter(a => !a.staff).map(a => a.id).join())
       fault('the map does not show exactly those at home');
     for (const a of adventurers) {
       const action = now.get(a.id)?.action;
+      if (a.action !== action)
+        fault(`${a.id} is ${a.action} in the roster and ${action} on the map`);
       if (a.activity === 'resting' && action !== 'sitting' && action !== 'lookingAround')
         fault(`${a.id} is wounded and ${action}`);
     }
@@ -125,7 +149,7 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
       }
     }
   }
-  return { departures, done, faults };
+  return { departures, done, faults, served, sippers: sipped.size };
 }
 
 describe.each(SEEDS)('the guild watched tick by tick, seed %i', (seed) => {
@@ -139,8 +163,10 @@ describe.each(SEEDS)('the guild watched tick by tick, seed %i', (seed) => {
     expect(run.departures).toBeGreaterThan(0);
   });
 
-  it('has people reading the board, sitting and taking the air', () => {
-    expect([...run.done].sort()).toEqual(['readingBoard', 'sitting', 'takingAir']);
+  it('has people drinking, reading the board, sitting and taking the air, and a keeper serving', () => {
+    expect([...run.done].sort()).toEqual(['drinking', 'ordering', 'readingBoard', 'sitting', 'takingAir', 'tendingBar']);
+    expect(run.served).toBeGreaterThan(10);
+    expect(run.sippers).toBeGreaterThan(1);
   });
 });
 
@@ -160,7 +186,9 @@ describe('the scene', () => {
   it('opens with everyone already there, in the middle of something', () => {
     const { actors } = new Simulation({ seed: 42 }).scene();
 
-    expect(actors).toHaveLength(8);
+    // Eight adventurers and the keeper.
+    expect(actors).toHaveLength(9);
     expect(actors.filter(actor => !PLACES[actor.action as keyof typeof PLACES]?.(actor))).toEqual([]);
+    expect(actors.filter(actor => actor.action === 'drinking').length).toBeGreaterThan(0);
   });
 });

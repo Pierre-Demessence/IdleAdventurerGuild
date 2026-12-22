@@ -4,7 +4,7 @@ import { cameraViewRect, viewToWorld } from '@pierre/ecs/modules/camera';
 import { describe, expect, it } from 'vitest';
 
 import { groundAt, MAP_HEIGHT, MAP_WIDTH } from '../sim/place/guild-map.ts';
-import { followPointers, makeGuildCamera, openView, steerCamera, wheelZoom, zoomAt } from './camera.ts';
+import { DRAG_THRESHOLD, followPointers, makeGuildCamera, openView, steerCamera, wheelZoom, zoomAt } from './camera.ts';
 import { TILE } from './canvas.ts';
 
 const WIDTH = MAP_WIDTH * TILE;
@@ -30,11 +30,13 @@ function steered(width: number, height: number) {
     width,
   };
   const camera = makeGuildCamera(width, height);
-  steerCamera(stage as unknown as HTMLElement, viewport as unknown as Viewport, camera, new AbortController().signal);
+  const clicks: number[] = [];
+  steerCamera(stage as unknown as HTMLElement, viewport as unknown as Viewport, camera, new AbortController().signal, at => clicks.push(at.x));
   return {
     camera,
-    pointer(type: string, clientX: number): void {
-      stage.dispatchEvent(Object.assign(new Event(type), { button: 0, clientX, clientY: 100, pointerId: 1 }));
+    clicks,
+    pointer(type: string, clientX: number, pointerId = 1): void {
+      stage.dispatchEvent(Object.assign(new Event(type), { button: 0, clientX, clientY: 100, pointerId }));
     },
     resize(toWidth: number, toHeight: number): void {
       Object.assign(viewport, { height: toHeight, width: toWidth });
@@ -111,6 +113,41 @@ describe('the camera', () => {
     resize(364, 354);
     const { x, y, zoom } = phone();
     expect(camera).toMatchObject({ x, y, zoom });
+  });
+
+  it('takes a press that barely strays for a click, and leaves the map where it is', () => {
+    const { camera, clicks, pointer } = steered(364, 354);
+    const { x } = camera;
+    pointer('pointerdown', 100);
+    pointer('pointermove', 100 + DRAG_THRESHOLD);
+    pointer('pointerup', 100 + DRAG_THRESHOLD);
+
+    expect(clicks).toEqual([100]);
+    expect(camera.x).toBe(x);
+  });
+
+  it('never takes a drag for a click, even one that comes back to where it started', () => {
+    const { camera, clicks, pointer } = steered(364, 354);
+    const { x } = camera;
+    pointer('pointerdown', 100);
+    pointer('pointermove', 101 + DRAG_THRESHOLD);
+    expect(camera.x).toBeLessThan(x);
+    pointer('pointermove', 100);
+    pointer('pointerup', 100);
+
+    expect(clicks).toEqual([]);
+  });
+
+  it('takes neither a pinch nor a cancelled press for a click', () => {
+    const { clicks, pointer } = steered(364, 354);
+    pointer('pointerdown', 100);
+    pointer('pointerdown', 200, 2);
+    pointer('pointerup', 200, 2);
+    pointer('pointerup', 100);
+    pointer('pointerdown', 100);
+    pointer('pointercancel', 100);
+
+    expect(clicks).toEqual([]);
   });
 
   it('keeps the view on a resize once the player has moved it', () => {

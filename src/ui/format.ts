@@ -1,6 +1,8 @@
 import type { Archetype, Role } from '../sim/character/archetypes.ts';
+import type { StaffRole } from '../sim/character/staff.ts';
 import type { ActivityState } from '../sim/components/activity.ts';
 import type { EquipSlot, ItemMods } from '../sim/economy/items.ts';
+import type { Action } from '../sim/place/plan.ts';
 import type { QuestPhase, QuestType } from '../sim/quest/quests.ts';
 import type { ChronicleKind } from './narrate.ts';
 
@@ -58,6 +60,18 @@ const ACTIVITY_LABELS: Record<ActivityState, string> = {
   resting: 'Resting',
 };
 
+const ACTION_LABELS: Record<Action, string> = {
+  drinking: 'Having a drink',
+  lookingAround: 'Looking around',
+  ordering: 'Getting a drink',
+  readingBoard: 'Reading the board',
+  sitting: 'Sitting',
+  takingAir: 'Taking the air',
+  tendingBar: 'Tending the bar',
+};
+
+const STAFF_LABELS: Record<StaffRole, string> = { keeper: 'Tavern keeper' };
+
 const QUEST_TYPE_LABELS: Record<QuestType, string> = {
   clearDungeon: 'Clear a dungeon',
   escort: 'Escort a caravan',
@@ -89,8 +103,17 @@ export function roleLabel(role: Role): string {
   return ROLE_LABELS[role];
 }
 
-export function activityLabel(activity: ActivityState): string {
-  return ACTIVITY_LABELS[activity];
+export function staffLabel(role: StaffRole): string {
+  return STAFF_LABELS[role];
+}
+
+export function actionLabel(action: Action): string {
+  return ACTION_LABELS[action];
+}
+
+/** What an adventurer is up to: what they are at on the map, or why they are not on it. */
+export function doingLabel({ action, activity }: { readonly action?: Action; readonly activity: ActivityState }): string {
+  return action ? ACTION_LABELS[action] : ACTIVITY_LABELS[activity];
 }
 
 export function questTypeLabel(type: QuestType): string {

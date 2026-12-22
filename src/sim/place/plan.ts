@@ -1,3 +1,4 @@
+import type { Held } from '../components/body.ts';
 import type { Facing } from './guild-map.ts';
 
 export interface Tile {
@@ -6,18 +7,24 @@ export interface Tile {
 }
 
 /** What someone does: the thing they are at, or on their way to. */
-export type Action = 'lookingAround' | 'readingBoard' | 'sitting' | 'takingAir';
+export type Action = 'drinking' | 'lookingAround' | 'ordering' | 'readingBoard' | 'sitting' | 'takingAir' | 'tendingBar';
 
 /** Something done in place, for a while. */
 export interface DoTask {
   readonly action: Action;
   readonly facing?: Facing;
+  /** What is in their hand meanwhile; absent, nothing. */
+  readonly held?: Held;
   readonly kind: 'do';
+  /** A sip instead of the pose the tile gives. */
+  readonly pose?: 'drink';
   readonly ticks: number;
 }
 
 export interface GoTask {
   readonly action: Action;
+  /** What is carried there; absent, nothing. */
+  readonly held?: Held;
   readonly kind: 'go';
   readonly to: Tile;
 }

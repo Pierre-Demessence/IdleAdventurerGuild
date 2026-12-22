@@ -20,9 +20,9 @@ fame earned the hard way. A roster that tells stories rather than a table of num
   quickly they act. Gear adds to all of it (see [economy.md](economy.md)).
 - **They grow with experience.** Questing and idle practice earn experience; enough of
   it and an adventurer levels up, growing stronger and hardier along the way.
-- **They live at the guild between quests.** They walk about, read the quest board, sit
-  in the hall and step outside for air. A party comes home along the road, and so does a
-  new recruit.
+- **They live at the guild between quests.** They walk about, read the quest board, order
+  a drink from the tavern keeper and take it to a table, sit in the hall and step outside
+  for air. A party comes home along the road, and so does a new recruit.
 - **They rest to recover.** An adventurer who comes home wounded stays at the guild and
   recuperates until fully healed, then rejoins the ready pool.
 - **Death is permanent.** An adventurer who falls on a quest is gone for good.

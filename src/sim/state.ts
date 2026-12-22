@@ -3,6 +3,7 @@ import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
 
 import type { Stats } from './character/derive.ts';
+import type { StaffRole } from './character/staff.ts';
 import type { Chronicle } from './chronicle.ts';
 import type { Activity } from './components/activity.ts';
 import type { Assignment } from './components/assignment.ts';
@@ -66,6 +67,8 @@ export interface SimState {
   readonly returnedAt: Map<EntityId, number>;
   /** Adventurer entities in recruitment order; iteration order is part of determinism. */
   readonly roster: EntityId[];
+  /** Who holds each job at the guild. */
+  readonly staff: Map<StaffRole, EntityId>;
   readonly stores: SimStores;
   /** Total number of ticks advanced so far. */
   tick: number;
@@ -102,6 +105,7 @@ export function createSimState(): SimState {
     quests: [],
     returnedAt: new Map(),
     roster: [],
+    staff: new Map(),
     stores: { activity, assignment, body, identity, progress, quest, stats, vitals, wallet },
     tick: 0,
     world,

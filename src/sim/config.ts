@@ -2,6 +2,8 @@
 export const TICKS_PER_HOUR = 300;
 export const HOURS_PER_DAY = 24;
 export const TICKS_PER_DAY = TICKS_PER_HOUR * HOURS_PER_DAY;
+/** How long a mug is at the mouth: the drawing raises and lowers it over this. */
+export const SIP_TICKS = 11;
 
 /** The hour of day 1 at tick 0. */
 const OPENING_HOUR = 8;

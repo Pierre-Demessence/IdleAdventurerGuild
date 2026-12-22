@@ -21,7 +21,7 @@ export type FurnitureKind
     | 'stool'
     | 'table';
 
-export type FurnitureUse = 'airSpot' | 'barSpot' | 'bed' | 'boardSpot' | 'exit' | 'meetingSpot' | 'seat' | 'shopSpot';
+export type FurnitureUse = 'airSpot' | 'barSpot' | 'bed' | 'boardSpot' | 'exit' | 'meetingSpot' | 'seat' | 'serveSpot' | 'shopSpot';
 
 export interface Furniture {
   /** Nobody walks through it. Whoever uses a seat or a bed still steps onto its tile. */
@@ -170,6 +170,8 @@ const TAVERN: readonly Furniture[] = [
   spot('barSpot', 38, 9, 'up'),
   spot('barSpot', 40, 9, 'up'),
   spot('barSpot', 42, 9, 'up'),
+  // Behind the bar, where the keeper stands.
+  ...[37, 38, 39, 40, 41, 42].map(x => spot('serveSpot', x, 7, 'down')),
   piece('barrel', 43, 6),
   piece('barrel', 43, 15),
   piece('barrel', 42, 16),

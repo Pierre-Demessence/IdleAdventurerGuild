@@ -12,9 +12,10 @@ with whom.
 ## How it works today
 
 The clock is built (a day lasts about twelve minutes at normal speed), and the guild's
-rooms are drawn, day and night. Adventurers have a position there: they walk about, sit
-in the hall, step outside for air and read the quest board. The rest of the game is panels
-of names, bars and a written log, a journey is a countdown, and a fight is one roll.
+rooms are drawn, day and night. Adventurers have a position there: they walk about, drink
+in the tavern, sit in the hall, step outside for air and read the quest board. Pointing at
+someone tells who they are and what they are doing. The rest of the game is panels of
+names, bars and a written log, a journey is a countdown, and a fight is one roll.
 
 ## If it happens, it happens somewhere
 

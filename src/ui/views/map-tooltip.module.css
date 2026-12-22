@@ -1,0 +1,24 @@
+/* Never in the pointer's way, or pointing at it would leave the map. */
+.tip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.name {
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.doing {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}

@@ -4,7 +4,7 @@ import type { StatCell } from '../primitives/index.ts';
 import { useEffect } from 'preact/hooks';
 
 import { ARCHETYPES } from '../../sim/character/archetypes.ts';
-import { activityLabel, activityTone, archetypeLabel, EQUIP_SLOTS, formatNumber, hpTone, modSummary, percent, roleLabel, tierTone } from '../format.ts';
+import { activityTone, archetypeLabel, doingLabel, EQUIP_SLOTS, formatNumber, hpTone, modSummary, percent, roleLabel, tierTone } from '../format.ts';
 import { Badge, MeterLine, SectionTitle, StatGrid } from '../primitives/index.ts';
 import { closeSheet, roster } from '../state.ts';
 import styles from './adventurer-sheet.module.css';
@@ -66,7 +66,7 @@ export function AdventurerSheet({ id }: { readonly id: number }) {
           {adventurer.level}
         </p>
         <div class={styles.badges}>
-          <Badge tone={activityTone(adventurer.activity)}>{activityLabel(adventurer.activity)}</Badge>
+          <Badge tone={activityTone(adventurer.activity)}>{doingLabel(adventurer)}</Badge>
           <Badge tone="gold">
             {formatNumber(adventurer.gold)}
             g

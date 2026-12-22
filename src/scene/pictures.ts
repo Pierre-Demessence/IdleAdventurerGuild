@@ -49,7 +49,7 @@ function person(images: Images, sheet: string, pose: string, facing: Facing): HT
 
 /**
  * Frame names: `map`, `furniture/<index in FURNITURE>`, `person/<sheet>/<stand|sit|walk1…>/<facing>`,
- * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `glow`, `shadow`.
+ * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `mug`, `glow`, `shadow`.
  */
 function draw(images: Images, frame: string): HTMLCanvasElement {
   const [name, a, pose, facing] = frame.split('/');
@@ -63,6 +63,7 @@ function draw(images: Images, frame: string): HTMLCanvasElement {
     case 'glow': return glow();
     case 'hearth': return piece('cooking', [64 + step * TILE, 192, TILE, TILE]);
     case 'map': return drawMap(images);
+    case 'mug': return piece('deco', [11, 551, 14, 19]);
     case 'person': return person(images, a!, pose!, facing as Facing);
     case 'shadow': return shadow();
     default: throw new Error(`No picture is called "${frame}"`);

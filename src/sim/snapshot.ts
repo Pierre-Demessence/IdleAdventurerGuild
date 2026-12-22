@@ -1,5 +1,6 @@
 import type { Archetype, Role } from './character/archetypes.ts';
 import type { CombatStats, Stats } from './character/derive.ts';
+import type { StaffRole } from './character/staff.ts';
 import type { ActivityState } from './components/activity.ts';
 import type { Body } from './components/body.ts';
 import type { EquipmentSet, Item } from './economy/items.ts';
@@ -12,6 +13,8 @@ import type { QuestPhase, QuestType } from './quest/quests.ts';
  * engine.
  */
 export interface AdventurerSnapshot {
+  /** What they are at on the map; absent while they are away from it. */
+  readonly action?: Action;
   readonly activity: ActivityState;
   readonly archetype: Archetype;
   readonly combat: CombatStats;
@@ -55,13 +58,17 @@ export interface RosterSnapshot {
   readonly tick: number;
 }
 
-/** Someone on the map, as the drawing needs them. */
-export interface ActorSnapshot extends Readonly<Body> {
+interface OnMap extends Readonly<Body> {
   readonly action: Action;
-  readonly archetype: Archetype;
   readonly id: number;
-  readonly look: number;
+  readonly name: string;
 }
+
+/** Someone on the map, as the drawing needs them: an adventurer, or one of the staff. */
+export type ActorSnapshot = OnMap & (
+  | { readonly archetype: Archetype; readonly look: number; readonly staff?: never }
+  | { readonly archetype?: never; readonly look?: never; readonly staff: StaffRole }
+);
 
 export interface SceneSnapshot {
   readonly actors: readonly ActorSnapshot[];

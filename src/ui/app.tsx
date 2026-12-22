@@ -144,8 +144,9 @@ export function App() {
            * Narrow screens dock the same content instead of floating it: a
            * free-floating window on a small screen can be dragged out of reach
            * with no snapping to rescue it. Only the host changes — the content
-           * components stay host-agnostic. A sheet or a quest is still closed from
-           * the card that opened it, the others from the rail.
+           * components stay host-agnostic. A sheet is still closed from its roster
+           * card or its figure on the map, a quest from its card, the others from
+           * the rail.
            */}
           {narrow && docked.filter(panel => panel.id !== 'chronicle').map(panel => <DockedPanel key={panel.id} panel={panel} />)}
           {narrow && sheets.map(id => (

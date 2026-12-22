@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5f done (committed); next open item is S5g The tavern.
+Status: S5g done (committed). Next: S5h The shop and the night.
 
 ## Acceptance criteria
 
@@ -339,11 +339,22 @@ b24c2cf:src/scene/scene.ts` has them for S5g and S5h.
 
 ### S5g The tavern
 
-- [ ] The tavern keeper, ordering, finding a seat, sipping.
-- [ ] Tooltip, click and tap (AC5); the action in the roster and the sheet.
+- [x] The tavern keeper, ordering, finding a seat, sipping.
+- [x] Tooltip, click and tap (AC5); the action in the roster and the sheet.
 
 Visible after: adventurers drink at the tavern, and pointing at one tells who it is.
 Needs you: nothing
+
+Decided during the run: in the roster and the sheet, the badge of someone on the map gives
+their action in place of "Idle" or "Resting" and keeps its colour, so someone wounded
+reads "Sitting" in the resting colour, above a health bar that is not full. The alternative
+is a second badge beside the old one; change `doingLabel` in `src/ui/format.ts` and its
+two views.
+
+Decided during the run: a second click or tap on an adventurer on the map closes their
+sheet, as their roster card does and because a docked sheet has no close button. The
+alternative is that the map only ever opens it and the docked sheet gets a close control;
+change `onClick` in `src/ui/views/guild-map.tsx`.
 
 ### S5h The shop and the night
 
