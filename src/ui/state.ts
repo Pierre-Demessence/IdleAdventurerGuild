@@ -1,6 +1,7 @@
-import type { ChronicleEntry, ChronicleKind } from '../sim/chronicle.ts';
+import type { ChronicleEvent } from '../sim/chronicle.ts';
 
 import type { RosterSnapshot } from '../sim/snapshot.ts';
+import type { ChronicleKind } from './narrate.ts';
 import { signal } from '@preact/signals';
 
 import { attachConsoleObserver } from '../observers/console-observer.ts';
@@ -17,7 +18,7 @@ const sim = new Simulation({ rosterSize: 8, seed: 1 });
 const driver = new SimDriver(sim);
 
 export const roster = signal<RosterSnapshot>(sim.snapshot());
-export const chronicle = signal<readonly ChronicleEntry[]>(sim.chronicle.recent(MAX_LOG));
+export const chronicle = signal<readonly ChronicleEvent[]>(sim.chronicle.recent(MAX_LOG));
 export const speed = signal(driver.speed);
 
 export type ViewId = 'market' | 'quests' | 'roster';
@@ -100,7 +101,8 @@ export function resetWindowLayout(): void {
 
 /** Starts the sim and begins mirroring its state into signals. Read-only. */
 export function startUi(): void {
-  attachConsoleObserver(sim);
+  if (import.meta.env.DEV)
+    attachConsoleObserver(sim);
   sim.chronicle.subscribe(() => {
     chronicle.value = sim.chronicle.recent(MAX_LOG);
   });

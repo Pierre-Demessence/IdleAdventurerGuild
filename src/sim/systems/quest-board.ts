@@ -4,7 +4,7 @@ import type { SimState, SimSystem } from '../state.ts';
 import { SimConfig } from '../config.ts';
 import { creature, setActivity } from '../creature.ts';
 import { chooseParty } from '../quest/party.ts';
-import { questLabel, rollQuest } from '../quest/quests.ts';
+import { rollQuest } from '../quest/quests.ts';
 
 /** Tops the board up to its target number of open quests. */
 export const postQuests: SimSystem = (state, ctx) => {
@@ -53,11 +53,7 @@ export const formParties: SimSystem = (state, ctx) => {
     quest.phase = 'outbound';
     quest.ticksRemaining = quest.travelTicks;
     state.stores.quest.set(questId, quest);
-    ctx.chronicle.record(
-      state.tick,
-      'quest',
-      `A party of ${members.length} sets out to ${questLabel(quest.type)} (tier ${quest.tier}).`,
-    );
+    ctx.chronicle.record(state.tick, { type: 'partyDeparted', members, quest: questId, questType: quest.type, tier: quest.tier });
   }
 };
 

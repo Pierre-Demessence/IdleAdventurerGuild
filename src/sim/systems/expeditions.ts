@@ -7,7 +7,6 @@ import type { SimContext, SimState, SimSystem } from '../state.ts';
 import { SimConfig } from '../config.ts';
 import { addGold, creature, grantXp, partyOf, setActivity } from '../creature.ts';
 import { resolveEncounter } from '../quest/encounter.ts';
-import { questLabel } from '../quest/quests.ts';
 import { distributeLoot } from './economy.ts';
 import { removeAdventurer } from './recruitment.ts';
 
@@ -23,7 +22,7 @@ function resolveEncounterFor(state: SimState, ctx: SimContext, questId: EntityId
   for (const outcome of result.outcomes) {
     if (outcome.died) {
       const identity = state.stores.identity.get(outcome.id);
-      ctx.chronicle.record(state.tick, 'combat', `${identity?.name ?? 'An adventurer'} falls in battle.`);
+      ctx.chronicle.record(state.tick, { type: 'adventurerFell', adventurer: outcome.id, name: identity?.name });
       removeAdventurer(state, outcome.id);
     }
     else {
@@ -39,17 +38,13 @@ function resolveEncounterFor(state: SimState, ctx: SimContext, questId: EntityId
   const survivors = partyOf(state, questId);
   if (survivors.length === 0) {
     quest.phase = 'done';
-    ctx.chronicle.record(state.tick, 'combat', `A whole party is lost trying to ${questLabel(quest.type)} — none return.`);
+    ctx.chronicle.record(state.tick, { type: 'partyLost', quest: questId, questType: quest.type });
   }
   else {
     quest.phase = 'returning';
     // Return leg takes the same time as the outbound leg.
     quest.ticksRemaining = quest.travelTicks;
-    ctx.chronicle.record(
-      state.tick,
-      'combat',
-      result.success ? 'The encounter is won; the party heads home.' : 'The party is beaten back and retreats.',
-    );
+    ctx.chronicle.record(state.tick, { type: 'encounterResolved', quest: questId, success: result.success });
   }
   state.stores.quest.set(questId, quest);
 }
@@ -74,13 +69,13 @@ function completeReturn(state: SimState, ctx: SimContext, questId: EntityId, que
     state.guild.questsCompleted++;
     distributeLoot(state, ctx, survivors, quest.tier);
   }
-  ctx.chronicle.record(
-    state.tick,
-    'quest',
-    quest.succeeded
-      ? `The party returns victorious from the quest to ${questLabel(quest.type)} (+${quest.rewardGold}g).`
-      : `The party returns empty-handed from the quest to ${questLabel(quest.type)}.`,
-  );
+  ctx.chronicle.record(state.tick, {
+    type: 'partyReturned',
+    quest: questId,
+    questType: quest.type,
+    rewardGold: quest.rewardGold,
+    success: quest.succeeded === 1,
+  });
   quest.phase = 'done';
   state.stores.quest.set(questId, quest);
 }

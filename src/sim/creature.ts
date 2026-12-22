@@ -132,7 +132,7 @@ export function grantXp(state: SimState, ctx: SimContext, id: EntityId, amount: 
     return;
   state.stores.stats.set(id, stats);
   refreshDerived(state, id);
-  ctx.chronicle.record(state.tick, 'adventurer', `${identity.name} reaches level ${progress.level}.`);
+  ctx.chronicle.record(state.tick, { type: 'adventurerLevelled', adventurer: id, level: progress.level, name: identity.name });
 }
 
 export function addGold(state: SimState, id: EntityId, amount: number): void {

@@ -1,47 +1,60 @@
 /**
- * The Chronicle is the narrated history of the guild — the fun-to-read
- * stream of "who did what". It is the primary observability surface:
- * observers (console, UI) subscribe and render entries. It holds no
+ * The Chronicle is the history of the guild: typed events saying who did what.
+ * The sim records facts, never prose; `src/ui/narrate.ts` turns an event into a
+ * sentence. Observers (console, UI) subscribe and render events. It holds no
  * game logic and never feeds back into the simulation, so deleting every
  * observer leaves the sim behaviour identical.
  */
 
+import type { QuestType } from './quest/quests.ts';
+
 /**
- * Which stream an entry belongs to. Deliberately mirrors the design axes
- * (`docs/design/index.md`) one-for-one, so a new system either lands in an
- * existing category or clearly needs a new axis rather than a new bucket.
- *
- * Observer-only: nothing in the simulation branches on this.
+ * What happened, as data. Names are copied rather than looked up by id, so an
+ * event can still be told after what it names is destroyed (a fallen
+ * adventurer, a finished quest, a sold item).
  */
-export type ChronicleKind = 'adventurer' | 'combat' | 'economy' | 'guild' | 'quest';
+export type ChronicleFact
+  = | { readonly type: 'adventurerFell'; readonly adventurer: number; readonly name?: string }
+    | { readonly type: 'adventurerJoined'; readonly adventurer: number; readonly name: string }
+    | { readonly type: 'adventurerLevelled'; readonly adventurer: number; readonly level: number; readonly name: string }
+    | { readonly type: 'adventurerRecovered'; readonly adventurer: number; readonly name: string }
+    | { readonly type: 'encounterResolved'; readonly quest: number; readonly success: boolean }
+    | { readonly type: 'guildOpened'; readonly adventurers: number }
+    | { readonly type: 'itemBought'; readonly adventurer: number; readonly itemName: string; readonly name: string; readonly price: number }
+    | { readonly type: 'itemSold'; readonly adventurer: number; readonly itemName: string; readonly name: string; readonly paid: number }
+    | { readonly type: 'lootKept'; readonly adventurer: number; readonly itemName: string; readonly name: string }
+    | { readonly type: 'partyDeparted'; readonly members: readonly number[]; readonly quest: number; readonly questType: QuestType; readonly tier: number }
+    | { readonly type: 'partyLost'; readonly quest: number; readonly questType: QuestType }
+    | { readonly type: 'partyReturned'; readonly quest: number; readonly questType: QuestType; readonly rewardGold: number; readonly success: boolean };
 
-export interface ChronicleEntry {
-  readonly kind: ChronicleKind;
-  readonly message: string;
+export type ChronicleEvent = ChronicleFact & {
+  /** Counts up from 1, so two events of one tick can be told apart. */
+  readonly id: number;
   readonly tick: number;
-}
+};
 
-export type ChronicleObserver = (entry: ChronicleEntry) => void;
+export type ChronicleObserver = (event: ChronicleEvent) => void;
 
 export class Chronicle {
-  private readonly entries: ChronicleEntry[] = [];
-  private readonly maxEntries: number;
+  private readonly events: ChronicleEvent[] = [];
+  private readonly maxEvents: number;
+  private nextId = 1;
   private readonly observers = new Set<ChronicleObserver>();
 
-  constructor(maxEntries = 1000) {
-    this.maxEntries = maxEntries;
+  constructor(maxEvents = 1000) {
+    this.maxEvents = maxEvents;
   }
 
-  record(tick: number, kind: ChronicleKind, message: string): void {
-    const entry: ChronicleEntry = { kind, message, tick };
-    this.entries.push(entry);
-    if (this.entries.length > this.maxEntries)
-      this.entries.shift();
-    for (const observe of this.observers) observe(entry);
+  record(tick: number, fact: ChronicleFact): void {
+    const event: ChronicleEvent = { id: this.nextId++, tick, ...fact };
+    this.events.push(event);
+    if (this.events.length > this.maxEvents)
+      this.events.shift();
+    for (const observe of this.observers) observe(event);
   }
 
-  recent(count = 20): readonly ChronicleEntry[] {
-    return this.entries.slice(-count);
+  recent(count = 20): readonly ChronicleEvent[] {
+    return this.events.slice(-count);
   }
 
   subscribe(observer: ChronicleObserver): () => void {

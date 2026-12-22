@@ -21,7 +21,7 @@ function sellToGuild(state: SimState, ctx: SimContext, id: EntityId, item: Item)
   state.guild.shopStock.push(item);
   const identity = state.stores.identity.get(id);
   if (identity)
-    ctx.chronicle.record(state.tick, 'economy', `${identity.name} sells ${item.name} to the guild (${paid}g).`);
+    ctx.chronicle.record(state.tick, { type: 'itemSold', adventurer: id, itemName: item.name, name: identity.name, paid });
 }
 
 /** Equip a looted item, trading whatever it displaces back to the guild. */
@@ -29,7 +29,7 @@ function keepLoot(state: SimState, ctx: SimContext, id: EntityId, item: Item): v
   const replaced = equip(state, id, item);
   const identity = state.stores.identity.get(id);
   if (identity)
-    ctx.chronicle.record(state.tick, 'economy', `${identity.name} keeps ${item.name} from the haul.`);
+    ctx.chronicle.record(state.tick, { type: 'lootKept', adventurer: id, itemName: item.name, name: identity.name });
   if (replaced)
     sellToGuild(state, ctx, id, replaced);
 }
@@ -67,7 +67,7 @@ function buyAndEquip(state: SimState, ctx: SimContext, id: EntityId, item: Item)
     state.guild.shopStock.push(replaced);
   const identity = state.stores.identity.get(id);
   if (identity)
-    ctx.chronicle.record(state.tick, 'economy', `${identity.name} buys ${item.name} (${item.price}g).`);
+    ctx.chronicle.record(state.tick, { type: 'itemBought', adventurer: id, itemName: item.name, name: identity.name, price: item.price });
 }
 
 /** Idle adventurers spend their own gold on the best affordable slot upgrade. */

@@ -1,14 +1,12 @@
 import type { Archetype, Role } from '../sim/character/archetypes.ts';
-import type { ChronicleKind } from '../sim/chronicle.ts';
 import type { ActivityState } from '../sim/components/activity.ts';
 import type { EquipSlot, ItemMods } from '../sim/economy/items.ts';
 import type { QuestPhase, QuestType } from '../sim/quest/quests.ts';
+import type { ChronicleKind } from './narrate.ts';
 
 /**
- * Display labels live here rather than being imported from `src/sim/`. The sim
- * exports `questLabel()`, but that module pulls in `@pierre/ecs/modules/rng`,
- * and the UI must not depend on the engine. `chronicle.ts` is the exception: it
- * imports nothing, so its `kind` type is safe to reference.
+ * Display labels live here, not in `src/sim/`: the sim holds data, and its words
+ * are the UI's.
  */
 
 export const EQUIP_SLOTS: readonly EquipSlot[] = ['weapon', 'armor', 'accessory'];

@@ -40,6 +40,8 @@ over any other design doc that still assumes a world without positions.
   to make it pass. They change only with a deliberate behaviour change: run
   `vitest -u`, review the diff, and say so in the commit message. Run tests from the
   `S:\…` path; from lowercase `s:\…` Vitest loads twice and every suite fails.
+  `golden-seed-42.chronicle.txt` there is the fixed text `src/narrate.test.ts` holds
+  `narrate()` to; `vitest -u` does not rewrite it.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
 - **Ticks are the clock.** One `step()` = one atomic unit of sim time, one in-game
@@ -50,10 +52,11 @@ over any other design doc that still assumes a world without positions.
   the simulation), it never imports `@pierre/ecs` (types included),
   `sim/simulation` or `runtime/`, and imports other sim modules as types only,
   except the engine-free `sim/snapshot`, `sim/chronicle`, `sim/config` and
-  `sim/character/archetypes`. That is why `src/ui/format.ts` keeps its own display
-  labels instead of reusing `questLabel()`. The ESLint override `iag/ui-boundary` in
+  `sim/character/archetypes`. The ESLint override `iag/ui-boundary` in
   `eslint.config.ts` enforces this; a new engine-free sim module the UI needs as a
   value goes on its allow-list.
+- **No prose in the sim.** It records typed events; sentences and display labels
+  live in `src/ui/`.
 
 ## Key paths
 
@@ -73,10 +76,8 @@ over any other design doc that still assumes a world without positions.
   runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
   part of determinism because they share one RNG.
 - `src/runtime/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
-- `src/sim/chronicle.ts` — narrated event log (primary observability surface).
-  Every entry carries a `kind` (`adventurer | combat | economy | guild | quest`)
-  that observers can filter or colour by. The set mirrors the design axes, and
-  `kind` is observer-only: nothing in the simulation branches on it.
+- `src/sim/chronicle.ts` — the event log (primary observability surface): the union
+  of event types and `Chronicle`, which numbers and keeps them.
 - `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
   `rollAdventurer`, names). Deepen abstractions here.
 - `src/sim/quest/` — quest-loop seams (`rollQuest`, `chooseParty`,
@@ -98,7 +99,8 @@ over any other design doc that still assumes a world without positions.
 - **Split by reusability.** `state.ts` mirrors the sim into signals, is the only
   module that constructs the simulation, and owns UI-only state (active view, which
   windows are open, the log filter). `format.ts` holds display labels, colour tones
-  and number formatting (no JSX, no DOM); `app.tsx` is shell composition only.
+  and number formatting (no JSX, no DOM); `narrate.ts` turns an event into its
+  sentence and its category; `app.tsx` is shell composition only.
   `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
   SectionTitle, StatGrid), re-exported from `primitives/index.ts`. `views/` holds one
   file per region: `guild-header`, `nav-rail`, `roster`, `quest-board`, `market`,

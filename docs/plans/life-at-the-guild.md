@@ -9,6 +9,8 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
+Status: S5a done (committed); next open item is S5b The new clock.
+
 ## Acceptance criteria
 
 Watching
@@ -216,14 +218,14 @@ Baseline: 33 tests and the build pass; lint fails only on `.playwright-mcp/`.
 
 ### S5a Events as data
 
-- [ ] Ignore `.playwright-mcp/**` in ESLint.
-- [ ] Typed events with a counter `id` at every `chronicle.record` call; `kind` and
+- [x] Ignore `.playwright-mcp/**` in ESLint.
+- [x] Typed events with a counter `id` at every `chronicle.record` call; `kind` and
   `questLabel()` leave the sim. `simulation.test.ts` compares events, and its two category
   tests become one, on the category of each event type.
-- [ ] `src/ui/narrate.ts`. Its test for AC13 is `src/narrate.test.ts`, outside both lint
+- [x] `src/ui/narrate.ts`. Its test for AC13 is `src/narrate.test.ts`, outside both lint
   boundaries, since it needs the simulation and the UI. `golden.test.ts` then records
   events; its snapshots file does not change.
-- [ ] Chronicle rows keyed by `id` (B2). The console observer prints events, in
+- [x] Chronicle rows keyed by `id` (B2). The console observer prints events, in
   development only (F13).
 
 Visible after: nothing: the chronicle reads the same.

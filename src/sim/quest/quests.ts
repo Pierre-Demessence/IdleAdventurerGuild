@@ -21,19 +21,6 @@ export interface QuestSpec {
 
 const MAX_TIER = 5;
 
-const QUEST_LABELS: Record<QuestType, string> = {
-  clearDungeon: 'clear a dungeon',
-  escort: 'escort a caravan',
-  gather: 'gather rare herbs',
-  huntBounty: 'hunt a bounty',
-  retrieve: 'retrieve an artifact',
-};
-
-/** Human-readable phrase for a quest type, for the Chronicle. */
-export function questLabel(type: QuestType): string {
-  return QUEST_LABELS[type];
-}
-
 /**
  * SEAM: rolls an independent quest by tier. North star: quests generated from
  * world/biome/reputation/faction state rather than in a vacuum.

@@ -27,7 +27,7 @@ export function spawnAdventurer(state: SimState, ctx: SimContext): EntityId {
 
 export function seedRoster(state: SimState, ctx: SimContext, count: number): void {
   for (let i = 0; i < count; i++) spawnAdventurer(state, ctx);
-  ctx.chronicle.record(0, 'guild', `The guild opens its doors with ${count} adventurers.`);
+  ctx.chronicle.record(0, { type: 'guildOpened', adventurers: count });
 }
 
 export function removeAdventurer(state: SimState, id: EntityId): void {
@@ -57,5 +57,5 @@ export const recruit: SimSystem = (state, ctx) => {
   const id = spawnAdventurer(state, ctx);
   const identity = state.stores.identity.get(id);
   if (identity)
-    ctx.chronicle.record(state.tick, 'adventurer', `${identity.name} joins the guild.`);
+    ctx.chronicle.record(state.tick, { type: 'adventurerJoined', adventurer: id, name: identity.name });
 };

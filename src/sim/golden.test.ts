@@ -11,10 +11,10 @@ const TICKS = 5000;
 const SNAPSHOT_TICKS = [1000, 2500, 5000];
 
 describe('golden run', () => {
-  it('matches the recorded chronicle and snapshots for seed 42', async () => {
+  it('matches the recorded events and snapshots for seed 42', async () => {
     const sim = new Simulation({ rosterSize: 8, seed: SEED });
-    const lines: string[] = [];
-    sim.chronicle.subscribe(entry => lines.push(`${entry.tick} ${entry.kind} ${entry.message}`));
+    const events: string[] = [];
+    sim.chronicle.subscribe(event => events.push(JSON.stringify(event)));
 
     const snapshots: Record<string, unknown> = {};
     for (let i = 0; i < TICKS; i++) {
@@ -23,7 +23,7 @@ describe('golden run', () => {
         snapshots[sim.tick] = sim.snapshot();
     }
 
-    await expect(`${lines.join('\n')}\n`).toMatchFileSnapshot('./__snapshots__/golden-seed-42.chronicle.txt');
+    await expect(`${events.join('\n')}\n`).toMatchFileSnapshot('./__snapshots__/golden-seed-42.events.jsonl');
     await expect(`${JSON.stringify(snapshots, null, 2)}\n`).toMatchFileSnapshot('./__snapshots__/golden-seed-42.snapshots.json');
   });
 });

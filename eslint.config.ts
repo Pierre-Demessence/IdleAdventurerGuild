@@ -4,7 +4,7 @@ const SIM_INVARIANT = 'Breaks the AGENTS.md invariant "No DOM / timers in the si
 const simGlobal = (name: string) => ({ name, message: `${SIM_INVARIANT} Timers, I/O and the DOM live in drivers, observers and the UI.` });
 
 export default antfu({
-  ignores: ['docs/**', 'coverage/**', 'dist/**'],
+  ignores: ['docs/**', 'coverage/**', 'dist/**', '.playwright-mcp/**'],
   markdown: false,
   typescript: true,
   stylistic: {

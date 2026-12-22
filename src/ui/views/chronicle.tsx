@@ -1,8 +1,9 @@
-import type { ChronicleKind } from '../../sim/chronicle.ts';
 import type { BadgeTone } from '../format.ts';
+import type { ChronicleKind } from '../narrate.ts';
 import { useEffect, useRef } from 'preact/hooks';
 
 import { CHRONICLE_KINDS, chronicleKindLabel, chronicleKindTone, cx, formatNumber } from '../format.ts';
+import { eventKind, narrate } from '../narrate.ts';
 import { chronicle, chronicleKinds, toggleChronicleKind } from '../state.ts';
 import styles from './chronicle.module.css';
 
@@ -27,7 +28,7 @@ const ALL_KINDS: readonly ChronicleKind[] = CHRONICLE_KINDS;
  */
 export function Chronicle() {
   const active = chronicleKinds.value;
-  const entries = chronicle.value.filter(entry => active.length === 0 || active.includes(entry.kind));
+  const events = chronicle.value.filter(event => active.length === 0 || active.includes(eventKind(event)));
 
   const scroller = useRef<HTMLDivElement>(null);
   const following = useRef(true);
@@ -36,7 +37,7 @@ export function Chronicle() {
     const body = scroller.current;
     if (body && following.current)
       body.scrollTop = body.scrollHeight;
-  }, [entries]);
+  }, [events]);
 
   function handleScroll(): void {
     const body = scroller.current;
@@ -69,12 +70,12 @@ export function Chronicle() {
         tabIndex={0}
         onScroll={handleScroll}
       >
-        {entries.length > 0
-          ? entries.map((entry, index) => (
-              <p key={`${entry.tick}-${index}`} class={styles.row}>
-                <span aria-hidden="true" class={cx(styles.dot, DOT_CLASS[chronicleKindTone(entry.kind)])} />
-                <span class={styles.tick}>{formatNumber(entry.tick)}</span>
-                <span class={styles.text}>{entry.message}</span>
+        {events.length > 0
+          ? events.map(event => (
+              <p key={event.id} class={styles.row}>
+                <span aria-hidden="true" class={cx(styles.dot, DOT_CLASS[chronicleKindTone(eventKind(event))])} />
+                <span class={styles.tick}>{formatNumber(event.tick)}</span>
+                <span class={styles.text}>{narrate(event)}</span>
               </p>
             ))
           : <p class="empty">Nothing to show for that filter.</p>}

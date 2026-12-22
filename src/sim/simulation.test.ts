@@ -1,11 +1,12 @@
+import type { ChronicleEvent } from './chronicle.ts';
 import { describe, expect, it } from 'vitest';
 
 import { Simulation } from './simulation.ts';
 
-function runFor(seed: number, ticks: number): string[] {
+function runFor(seed: number, ticks: number): ChronicleEvent[] {
   const sim = new Simulation({ rosterSize: 8, seed });
-  const log: string[] = [];
-  sim.chronicle.subscribe(entry => log.push(`${entry.tick}:${entry.message}`));
+  const log: ChronicleEvent[] = [];
+  sim.chronicle.subscribe(event => log.push(event));
   for (let i = 0; i < ticks; i++) sim.step();
   return log;
 }
@@ -35,22 +36,14 @@ describe('simulation determinism', () => {
   });
 });
 
-describe('chronicle categories', () => {
-  it('tags every entry, and uses more than one category', () => {
-    const sim = new Simulation({ rosterSize: 8, seed: 1 });
-    for (let i = 0; i < 20_000; i++) sim.step();
+describe('chronicle events', () => {
+  it('numbers events in the order they are recorded', () => {
+    const sim = new Simulation({ rosterSize: 8, seed: 42 });
+    for (let i = 0; i < 500; i++) sim.step();
 
-    const entries = sim.chronicle.recent(1000);
-    expect(entries.length).toBeGreaterThan(0);
-    // A category that silently defaulted to one value would still typecheck, so
-    // assert the streams are genuinely distinct rather than merely present.
-    expect(new Set(entries.map(entry => entry.kind)).size).toBeGreaterThan(1);
-  });
-
-  it('does not let the category affect the simulation', () => {
-    // The same seed must produce the same run regardless: `kind` is
-    // observer-only and nothing in the sim may branch on it.
-    expect(runFor(42, 500)).toEqual(runFor(42, 500));
+    const ids = sim.chronicle.recent(1000).map(event => event.id);
+    expect(ids.length).toBeGreaterThan(1);
+    expect(ids).toEqual(ids.map((_, index) => index + 1));
   });
 });
 

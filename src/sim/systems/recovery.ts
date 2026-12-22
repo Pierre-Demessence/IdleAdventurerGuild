@@ -17,7 +17,7 @@ export const restAdventurers: SimSystem = (state, ctx) => {
       setActivity(state, id, 'idle');
       const identity = state.stores.identity.get(id);
       if (identity)
-        ctx.chronicle.record(state.tick, 'adventurer', `${identity.name} has fully recovered.`);
+        ctx.chronicle.record(state.tick, { type: 'adventurerRecovered', adventurer: id, name: identity.name });
     }
   }
 };
