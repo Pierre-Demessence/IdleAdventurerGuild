@@ -13,7 +13,7 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 56,
+        "hp": 64,
         "id": 2,
         "level": 2,
         "maxHp": 66,
@@ -29,7 +29,7 @@
         "xpForNext": 141
       },
       {
-        "action": "drinking",
+        "action": "browsing",
         "activity": "idle",
         "archetype": "mage",
         "combat": {
@@ -52,7 +52,7 @@
           "str": 3,
           "vit": 5
         },
-        "xp": 0,
+        "xp": 4,
         "xpForNext": 50
       },
       {
@@ -83,8 +83,8 @@
         "xpForNext": 50
       },
       {
-        "action": "sitting",
-        "activity": "idle",
+        "action": "sleeping",
+        "activity": "resting",
         "archetype": "cleric",
         "combat": {
           "attack": 22,
@@ -94,7 +94,7 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 78,
+        "hp": 71,
         "id": 5,
         "level": 2,
         "maxHp": 78,
@@ -110,8 +110,8 @@
         "xpForNext": 141
       },
       {
-        "action": "readingBoard",
-        "activity": "idle",
+        "action": "sleeping",
+        "activity": "resting",
         "archetype": "mage",
         "combat": {
           "attack": 25,
@@ -121,7 +121,7 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 62,
+        "hp": 60,
         "id": 6,
         "level": 2,
         "maxHp": 62,
@@ -164,7 +164,7 @@
         "xpForNext": 141
       },
       {
-        "action": "takingAir",
+        "action": "drinking",
         "activity": "idle",
         "archetype": "mage",
         "combat": {
@@ -187,7 +187,7 @@
           "str": 6,
           "vit": 5
         },
-        "xp": 11,
+        "xp": 5,
         "xpForNext": 50
       },
       {
@@ -202,7 +202,7 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 40,
+        "hp": 47,
         "id": 9,
         "level": 1,
         "maxHp": 61,
@@ -277,8 +277,8 @@
   "7200": {
     "adventurers": [
       {
-        "action": "ordering",
-        "activity": "idle",
+        "action": "joiningParty",
+        "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
           "attack": 22,
@@ -327,7 +327,7 @@
           "str": 3,
           "vit": 5
         },
-        "xp": 0,
+        "xp": 4,
         "xpForNext": 50
       },
       {
@@ -358,6 +358,7 @@
         "xpForNext": 50
       },
       {
+        "action": "settingOut",
         "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
@@ -384,6 +385,7 @@
         "xpForNext": 141
       },
       {
+        "action": "settingOut",
         "activity": "onQuest",
         "archetype": "mage",
         "combat": {
@@ -410,6 +412,7 @@
         "xpForNext": 141
       },
       {
+        "action": "settingOut",
         "activity": "onQuest",
         "archetype": "mage",
         "combat": {
@@ -436,7 +439,7 @@
         "xpForNext": 141
       },
       {
-        "action": "takingAir",
+        "action": "ordering",
         "activity": "idle",
         "archetype": "mage",
         "combat": {
@@ -459,12 +462,12 @@
           "str": 6,
           "vit": 5
         },
-        "xp": 19,
+        "xp": 9,
         "xpForNext": 50
       },
       {
-        "action": "ordering",
-        "activity": "idle",
+        "action": "joiningParty",
+        "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
           "attack": 16,
@@ -502,15 +505,15 @@
         "id": 12,
         "partySize": 3,
         "phase": "outbound",
-        "progress": 0.10388437217705515,
+        "progress": 0.07588075880758804,
         "rewardGold": 66,
         "tier": 3,
         "type": "retrieve"
       },
       {
         "id": 13,
-        "partySize": 0,
-        "phase": "open",
+        "partySize": 2,
+        "phase": "gathering",
         "progress": 0,
         "rewardGold": 57,
         "tier": 2,
@@ -548,8 +551,17 @@
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 101,
-        "tier": 5,
+        "rewardGold": 21,
+        "tier": 1,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 4194314,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 44,
+        "tier": 2,
         "type": "gather"
       }
     ],
@@ -561,17 +573,31 @@
         "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
-          "attack": 22,
-          "defense": 10,
-          "maxHp": 66,
-          "speed": 7
+          "attack": 24,
+          "defense": 11,
+          "maxHp": 67,
+          "speed": 9
         },
-        "equipment": {},
-        "gold": 0,
-        "hp": 66,
+        "equipment": {
+          "accessory": {
+            "id": 1,
+            "mods": {
+              "attack": 2,
+              "defense": 1,
+              "maxHp": 1,
+              "speed": 2
+            },
+            "name": "Plain Amulet",
+            "price": 26,
+            "slot": "accessory",
+            "tier": 2
+          }
+        },
+        "gold": 17,
+        "hp": 67,
         "id": 2,
         "level": 2,
-        "maxHp": 66,
+        "maxHp": 67,
         "name": "Dara the Grim",
         "role": "healer",
         "stats": {
@@ -580,73 +606,60 @@
           "str": 6,
           "vit": 9
         },
-        "xp": 33,
+        "xp": 85,
         "xpForNext": 141
       },
       {
         "action": "ordering",
         "activity": "idle",
-        "archetype": "mage",
-        "combat": {
-          "attack": 19,
-          "defense": 5,
-          "maxHp": 45,
-          "speed": 9
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 45,
-        "id": 3,
-        "level": 1,
-        "maxHp": 45,
-        "name": "Kara the Quick",
-        "role": "dps",
-        "stats": {
-          "dex": 9,
-          "int": 12,
-          "str": 3,
-          "vit": 5
-        },
-        "xp": 4,
-        "xpForNext": 50
-      },
-      {
-        "action": "readingBoard",
-        "activity": "idle",
         "archetype": "cleric",
         "combat": {
-          "attack": 16,
-          "defense": 9,
-          "maxHp": 61,
+          "attack": 20,
+          "defense": 10,
+          "maxHp": 70,
           "speed": 5
         },
         "equipment": {},
         "gold": 0,
-        "hp": 61,
+        "hp": 70,
         "id": 4,
-        "level": 1,
-        "maxHp": 61,
+        "level": 2,
+        "maxHp": 70,
         "name": "Dara the Ironclad",
         "role": "healer",
         "stats": {
           "dex": 5,
-          "int": 10,
+          "int": 12,
           "str": 5,
-          "vit": 9
+          "vit": 10
         },
-        "xp": 0,
-        "xpForNext": 50
+        "xp": 19,
+        "xpForNext": 141
       },
       {
         "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
-          "attack": 22,
+          "attack": 31,
           "defense": 12,
           "maxHp": 78,
-          "speed": 7
+          "speed": 8
         },
-        "equipment": {},
+        "equipment": {
+          "weapon": {
+            "id": 2,
+            "mods": {
+              "attack": 9,
+              "defense": 0,
+              "maxHp": 0,
+              "speed": 1
+            },
+            "name": "Sturdy Sword",
+            "price": 60,
+            "slot": "weapon",
+            "tier": 3
+          }
+        },
         "gold": 13,
         "hp": 78,
         "id": 5,
@@ -660,7 +673,7 @@
           "str": 5,
           "vit": 12
         },
-        "xp": 135,
+        "xp": 138,
         "xpForNext": 141
       },
       {
@@ -686,38 +699,24 @@
           "str": 3,
           "vit": 8
         },
-        "xp": 135,
+        "xp": 140,
         "xpForNext": 141
       },
       {
         "activity": "onQuest",
         "archetype": "mage",
         "combat": {
-          "attack": 30,
-          "defense": 10,
-          "maxHp": 71,
-          "speed": 12
+          "attack": 29,
+          "defense": 8,
+          "maxHp": 67,
+          "speed": 9
         },
-        "equipment": {
-          "accessory": {
-            "id": 1,
-            "mods": {
-              "attack": 1,
-              "defense": 2,
-              "maxHp": 4,
-              "speed": 3
-            },
-            "name": "Sturdy Band",
-            "price": 42,
-            "slot": "accessory",
-            "tier": 3
-          }
-        },
+        "equipment": {},
         "gold": 13,
-        "hp": 71,
+        "hp": 67,
         "id": 7,
         "level": 3,
-        "maxHp": 71,
+        "maxHp": 67,
         "name": "Sable the Grim",
         "role": "dps",
         "stats": {
@@ -726,11 +725,11 @@
           "str": 5,
           "vit": 8
         },
-        "xp": 1,
+        "xp": 3,
         "xpForNext": 260
       },
       {
-        "action": "ordering",
+        "action": "browsing",
         "activity": "idle",
         "archetype": "mage",
         "combat": {
@@ -753,88 +752,34 @@
           "str": 6,
           "vit": 5
         },
-        "xp": 24,
-        "xpForNext": 50
-      },
-      {
-        "action": "readingBoard",
-        "activity": "idle",
-        "archetype": "cleric",
-        "combat": {
-          "attack": 16,
-          "defense": 10,
-          "maxHp": 61,
-          "speed": 5
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 61,
-        "id": 9,
-        "level": 1,
-        "maxHp": 61,
-        "name": "Rook the Lucky",
-        "role": "healer",
-        "stats": {
-          "dex": 5,
-          "int": 10,
-          "str": 8,
-          "vit": 9
-        },
-        "xp": 49,
+        "xp": 19,
         "xpForNext": 50
       },
       {
         "activity": "onQuest",
-        "archetype": "warrior",
+        "archetype": "cleric",
         "combat": {
-          "attack": 19,
-          "defense": 13,
-          "maxHp": 65,
-          "speed": 7
+          "attack": 20,
+          "defense": 11,
+          "maxHp": 70,
+          "speed": 5
         },
         "equipment": {},
-        "gold": 0,
-        "hp": 65,
-        "id": 17,
-        "level": 1,
-        "maxHp": 65,
-        "name": "Gull the Ember",
-        "role": "tank",
+        "gold": 17,
+        "hp": 70,
+        "id": 9,
+        "level": 2,
+        "maxHp": 70,
+        "name": "Rook the Lucky",
+        "role": "healer",
         "stats": {
-          "dex": 7,
-          "int": 5,
-          "str": 12,
+          "dex": 5,
+          "int": 12,
+          "str": 8,
           "vit": 10
         },
-        "xp": 28,
-        "xpForNext": 50
-      },
-      {
-        "action": "ordering",
-        "activity": "idle",
-        "archetype": "ranger",
-        "combat": {
-          "attack": 19,
-          "defense": 9,
-          "maxHp": 53,
-          "speed": 12
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 53,
-        "id": 4194316,
-        "level": 1,
-        "maxHp": 53,
-        "name": "Kara the Bold",
-        "role": "dps",
-        "stats": {
-          "dex": 12,
-          "int": 7,
-          "str": 9,
-          "vit": 7
-        },
-        "xp": 0,
-        "xpForNext": 50
+        "xp": 55,
+        "xpForNext": 141
       },
       {
         "action": "sitting",
@@ -842,50 +787,41 @@
         "archetype": "rogue",
         "combat": {
           "attack": 16,
-          "defense": 9,
-          "maxHp": 57,
+          "defense": 7,
+          "maxHp": 49,
           "speed": 10
         },
         "equipment": {},
         "gold": 0,
-        "hp": 57,
-        "id": 4194317,
+        "hp": 49,
+        "id": 4194318,
         "level": 1,
-        "maxHp": 57,
-        "name": "Yara the Quick",
+        "maxHp": 49,
+        "name": "Pell the Lucky",
         "role": "support",
         "stats": {
           "dex": 10,
           "int": 8,
-          "str": 7,
-          "vit": 8
+          "str": 6,
+          "vit": 6
         },
         "xp": 0,
         "xpForNext": 50
       }
     ],
     "guild": {
-      "gold": 27,
-      "questsCompleted": 1,
-      "rosterSize": 11,
+      "gold": 50,
+      "questsCompleted": 2,
+      "rosterSize": 8,
       "shopStock": 0,
       "stock": []
     },
     "quests": [
       {
-        "id": 14,
+        "id": 15,
         "partySize": 5,
         "phase": "outbound",
-        "progress": 0.028042959427207692,
-        "rewardGold": 138,
-        "tier": 5,
-        "type": "escort"
-      },
-      {
-        "id": 15,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
+        "progress": 0.08972845336481705,
         "rewardGold": 101,
         "tier": 5,
         "type": "clearDungeon"
@@ -904,26 +840,35 @@
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 101,
-        "tier": 5,
+        "rewardGold": 21,
+        "tier": 1,
+        "type": "clearDungeon"
+      },
+      {
+        "id": 4194314,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 44,
+        "tier": 2,
         "type": "gather"
       },
       {
-        "id": 18,
+        "id": 4194317,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 49,
+        "rewardGold": 63,
         "tier": 2,
-        "type": "huntBounty"
+        "type": "retrieve"
       },
       {
-        "id": 8388618,
+        "id": 4194307,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 45,
-        "tier": 2,
+        "rewardGold": 133,
+        "tier": 5,
         "type": "retrieve"
       }
     ],

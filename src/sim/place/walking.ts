@@ -8,7 +8,7 @@ import type { Archetype } from '../character/archetypes.ts';
 import type { StaffRole } from '../character/staff.ts';
 import type { Body, Pose } from '../components/body.ts';
 import type { SimState } from '../state.ts';
-import type { Facing } from './guild-map.ts';
+import type { Facing, Ground } from './guild-map.ts';
 import type { Plan, Task, Tile } from './plan.ts';
 
 import { findPath } from '@pierre/ecs/modules/pathfinding';
@@ -22,6 +22,10 @@ const PATIENCE = 3;
 const GIVE_UP = 25;
 /** How much longer a step takes on a diagonal. */
 const DIAGONAL = 1.4;
+/** How many more steps a way around people may take before waiting for them beats it. */
+const DETOUR = 6;
+/** The ground under the open sky. */
+const OUTSIDE: ReadonlySet<Ground | undefined> = new Set<Ground>(['door', 'grass', 'path']);
 
 /** Ticks to cross one tile: rangers and rogues are quicker. */
 const PACE: Readonly<Record<Archetype | StaffRole, number>> = { cleric: 4, keeper: 4, mage: 4, ranger: 3, rogue: 3, shopkeeper: 4, warrior: 4 };
@@ -30,6 +34,7 @@ const STEPS: readonly (readonly [number, number])[] = [[-1, -1], [0, -1], [1, -1
 
 const keyOf = ({ x, y }: Tile): number => y * MAP_WIDTH + x;
 const sameTile = (a: Tile, b: Tile): boolean => a.x === b.x && a.y === b.y;
+const isOutside = ({ x, y }: Tile): boolean => OUTSIDE.has(groundAt(x, y));
 
 const SEATS: ReadonlyMap<number, Facing> = new Map(
   FURNITURE.filter(item => item.use === 'seat').map(item => [keyOf(item), item.facing ?? 'down']),
@@ -77,18 +82,26 @@ export function isClaimed(state: SimState, tile: Tile, self: EntityId): boolean 
 
 /**
  * The tiles to walk from one tile to another, in eight directions and never
- * cutting a corner. Only its last tile may be one that blocks, such as a seat.
- * With `around`, the way also keeps off the tiles others stand on.
+ * cutting a corner. Only its last tile may be one that blocks, such as a seat,
+ * and between two places outside it never goes back indoors. With `around`, the
+ * way also keeps off the tiles others stand on, unless that takes so much longer
+ * that there is none worth taking.
  */
 export function findRoute(state: SimState, from: Tile, to: Tile, self?: EntityId, around = false): Tile[] | null {
-  const taken = around ? takenTiles(state, self) : undefined;
-  return findPath({
+  const outside = isOutside(from) && isOutside(to);
+  const search = (taken?: ReadonlySet<number>): Tile[] | null => findPath({
     from,
     neighbors: (x, y) => STEPS.flatMap(([dx, dy]) =>
       (dx && dy && (isBlocked(x + dx, y) || isBlocked(x, y + dy)) ? [] : [{ x: x + dx, y: y + dy }])),
     to,
-    traversable: (x, y) => (x === to.x && y === to.y) || (!isBlocked(x, y) && !taken?.has(y * MAP_WIDTH + x)),
+    traversable: (x, y) => (x === to.x && y === to.y)
+      || (!isBlocked(x, y) && !taken?.has(y * MAP_WIDTH + x) && (!outside || isOutside({ x, y }))),
   });
+  const direct = search();
+  if (!around || !direct)
+    return direct;
+  const route = search(takenTiles(state, self));
+  return route && route.length <= direct.length + DETOUR ? route : null;
 }
 
 function setPose(body: Body, pose: Pose, tick: number): void {
@@ -180,6 +193,18 @@ function giveUp(state: SimState, id: EntityId, body: Body): void {
   rest(body, state.tick);
   state.stores.body.set(id, body);
   state.plans.set(id, emptyPlan());
+}
+
+/**
+ * Breaks off what someone is at, hands empty, for `task` if there is one. What
+ * comes next starts once the step under way is over.
+ */
+export function interrupt(state: SimState, id: EntityId, task?: Task): void {
+  const body = state.stores.body.get(id)!;
+  body.held = 'nothing';
+  state.stores.body.set(id, body);
+  // In place: whoever is moving everyone on may hold the plan.
+  Object.assign(state.plans.get(id)!, emptyPlan(), { task });
 }
 
 /** Moves a plan on by a tick. True once what was under way is over and the next task can start. */

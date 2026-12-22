@@ -6,7 +6,7 @@ import { TICKS_PER_HOUR } from '../config.ts';
 
 export type QuestType = 'clearDungeon' | 'escort' | 'gather' | 'huntBounty' | 'retrieve';
 
-export type QuestPhase = 'done' | 'open' | 'outbound' | 'returning';
+export type QuestPhase = 'done' | 'gathering' | 'open' | 'outbound' | 'returning';
 
 const QUEST_TYPES: readonly QuestType[] = ['clearDungeon', 'escort', 'gather', 'huntBounty', 'retrieve'];
 

@@ -22,7 +22,8 @@ fame earned the hard way. A roster that tells stories rather than a table of num
   it and an adventurer levels up, growing stronger and hardier along the way.
 - **They live at the guild between quests.** They walk about, read the quest board, order
   a drink from the tavern keeper and take it to a table, sit in the hall and step outside
-  for air. A party comes home along the road, and so does a new recruit.
+  for air. Those called to a quest meet in the hall and leave by the road; a party comes
+  home along it, and so does a new recruit.
 - **They rest to recover.** An adventurer who comes home wounded stays at the guild and
   recuperates until fully healed, then rejoins the ready pool.
 - **Death is permanent.** An adventurer who falls on a quest is gone for good.

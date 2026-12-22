@@ -25,13 +25,17 @@ guild has earned the reputation to be trusted with them.
   caravan, gather rare herbs, hunt a bounty, retrieve an artifact — along with a danger
   level, how many adventurers it needs, how long the journey takes, and the gold and
   experience it pays.
-- **Parties set out from the board.** An adventurer who finishes reading it puts forward
-  the first open contract a party can be found for, strong enough and large enough for
-  the danger, from those who are healthy and have been home for six hours, and the party
-  leaves at once. Parties leave between 07:00 and 15:00, and a third of the roster,
+- **Parties are called from the board.** An adventurer who finishes reading it puts
+  forward the first open contract a party can be found for, strong enough and large
+  enough for the danger, from those who are healthy and have been home for six hours.
+  Parties are called between 07:00 and 15:00, one at a time, and a third of the roster,
   rounded up and counting the wounded, always stays home.
+- **A party gathers, then sets out.** Those called drop what they do, meet in the hall
+  and leave together by its door, along the road and off the map. If one of them has not
+  arrived after an hour, the party is called off and the contract is open again.
 - **A quest unfolds over time.** The party travels out, faces what awaits, and travels
-  home — win, wounded, or lost. Every step is told in the guild's running chronicle.
+  home — win, wounded, or lost. Survivors come back along the road, one after another.
+  Setting out, the fight and the return are told in the guild's running chronicle.
 
 ## Design decisions
 

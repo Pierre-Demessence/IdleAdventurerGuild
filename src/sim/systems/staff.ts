@@ -15,6 +15,7 @@ import { pick, randomInt } from '@pierre/ecs/modules/rng';
 
 import { clockOf } from '../config.ts';
 import { FURNITURE, groundAt } from '../place/guild-map.ts';
+import { EXITS, isExit } from '../place/journey.ts';
 import { arriveByRoad, followPlan, isClaimed, leaveMap, paceOf, placeBody, startTask } from '../place/walking.ts';
 
 /** The hours they are at work: from the first, up to but not including the second. */
@@ -48,7 +49,6 @@ const JOBS: Readonly<Record<StaffRole, Job>> = {
   shopkeeper: { action: 'tendingShop', awaits: isBrowsing, posts: postsIn('shop') },
 };
 
-const EXITS = FURNITURE.filter(item => item.use === 'exit');
 /** How long they stay across the counter from a customer. */
 const SERVE_TICKS = 12;
 
@@ -144,7 +144,7 @@ function keepHours(state: SimState, ctx: SimContext, role: StaffRole, id: Entity
   }
   if (!followPlan(state, id, body, plan, pace))
     return;
-  if (!onShift && plan.task?.action === 'goingHome' && EXITS.some(exit => exit.x === body.x && exit.y === body.y)) {
+  if (!onShift && plan.task?.action === 'goingHome' && isExit(body)) {
     leaveMap(state, id);
     return;
   }

@@ -23,6 +23,7 @@ export type ChronicleFact
     | { readonly type: 'itemBought'; readonly adventurer: number; readonly itemName: string; readonly name: string; readonly price: number }
     | { readonly type: 'itemSold'; readonly adventurer: number; readonly itemName: string; readonly name: string; readonly paid: number }
     | { readonly type: 'lootKept'; readonly adventurer: number; readonly itemName: string; readonly name: string }
+    | { readonly type: 'partyCalledOff'; readonly quest: number; readonly questType: QuestType }
     | { readonly type: 'partyDeparted'; readonly members: readonly number[]; readonly quest: number; readonly questType: QuestType; readonly tier: number }
     | { readonly type: 'partyLost'; readonly quest: number; readonly questType: QuestType }
     | { readonly type: 'partyReturned'; readonly quest: number; readonly questType: QuestType; readonly rewardGold: number; readonly success: boolean };

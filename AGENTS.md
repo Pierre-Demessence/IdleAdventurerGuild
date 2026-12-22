@@ -69,8 +69,8 @@ over any other design doc that still assumes a world without positions.
   `scene()` (the bodies the map draws). It owns the `SeededRng` and the Chronicle and
   holds no game rule; a rule goes in a system.
 - `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
-  `quests` id lists, the equipment, plans, nights, came-home and staff maps, guild
-  gold/stock, `tick`, `nextItemId`),
+  `quests` id lists, the queue of those on their way in, the equipment, plans, nights,
+  came-home and staff maps, guild gold/stock, `tick`, `nextItemId`),
   `SimContext` (`rng`, `chronicle`, `config`) and `SimSystem = (state, ctx) => void`. New sim
   state is a field here, not a loose field on `Simulation`.
 - `src/sim/creature.ts` — the one place that reads and changes a creature:
@@ -78,7 +78,7 @@ over any other design doc that still assumes a world without positions.
   `grantXp`, `addGold`, `setActivity` write. Only `refreshDerived` writes the cached
   `Vitals.maxHp` and only `equip` writes an equipment slot.
 - `src/sim/systems/` — one file per phase of a tick (`quest-board`, `expeditions`,
-  `recovery`, `recruitment`, `training`, `staff`, `daily-life`), and `economy`, what
+  `recovery`, `recruitment`, `arrivals`, `training`, `staff`, `daily-life`), and `economy`, what
   changes hands. `step()` increments `tick`, then runs the systems in the order
   `SYSTEMS` lists them in `simulation.ts`; the order is part of determinism because
   they share one RNG.
@@ -105,8 +105,8 @@ over any other design doc that still assumes a world without positions.
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
 - `src/sim/place/` — `guild-map.ts` is the guild map as data (ground rows and
   furniture), engine-free: the sim and the drawing read the same tiles. `walking.ts`
-  owns who holds which tile, routes and steps; `plan.ts` is what someone on the map is
-  doing.
+  owns who holds which tile, routes and steps; `journey.ts` is the walks of going on a
+  quest and coming back; `plan.ts` is what someone on the map is doing.
 - `src/scene/` — draws the guild on a canvas as engine entities (`showScene` in
   `scene.ts`); `camera.ts` is where the player looks (opening view, drag and zoom);
   `glide.ts` puts someone between two tiles; `hit.ts` says who is under the pointer.

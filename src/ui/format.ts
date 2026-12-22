@@ -61,13 +61,17 @@ const ACTIVITY_LABELS: Record<ActivityState, string> = {
 };
 
 const ACTION_LABELS: Record<Action, string> = {
+  arriving: 'Arriving',
   browsing: 'Browsing the shop',
+  comingHome: 'Coming home',
   drinking: 'Having a drink',
   goingHome: 'Going home',
   goingToBed: 'Going to bed',
+  joiningParty: 'Joining a party',
   lookingAround: 'Looking around',
   ordering: 'Getting a drink',
   readingBoard: 'Reading the board',
+  settingOut: 'Setting out',
   sitting: 'Sitting',
   sleeping: 'Sleeping',
   takingAir: 'Taking the air',
@@ -87,6 +91,7 @@ const QUEST_TYPE_LABELS: Record<QuestType, string> = {
 
 const QUEST_PHASE_LABELS: Record<QuestPhase, string> = {
   done: 'Resolved',
+  gathering: 'Gathering',
   open: 'Open',
   outbound: 'Travelling out',
   returning: 'Returning',
@@ -186,6 +191,7 @@ export function questPhaseTone(phase: QuestPhase): BadgeTone {
   switch (phase) {
     case 'open':
       return 'accent';
+    case 'gathering':
     case 'outbound':
     case 'returning':
       return 'warn';

@@ -43,7 +43,11 @@ const NIGHT = '#6673b8';
 const NIGHT_STRENGTH = 0.8;
 
 // Painter's order. People and furniture are sorted by how far south they stand, in between.
-const ORDER = { glow: 5000, map: -1000, night: 4900, shadow: -100, wall: -900 };
+// What tells about someone, a level or a "!", is above the night.
+const ORDER = { alarm: 7000, glow: 5000, levelLight: 6000, map: -1000, night: 4900, shadow: -100, wall: -900 };
+
+/** How long the light of a level gained lasts, in real time. */
+const LEVEL_LIGHT_MS = 2000;
 
 interface SpriteOptions { angle?: number; blend?: GlobalCompositeOperation; opacity?: number; scale?: number }
 
@@ -156,16 +160,46 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
   // People
 
   interface Sprites {
+    readonly alarm: EntityId;
     readonly blanket: EntityId;
     readonly body: EntityId;
     /** Their last purchase already shown. */
     boughtAt: number;
+    readonly light: EntityId;
+    /** When the light of their last level began, on the clock of `elapsed`. */
+    litAt: number;
     readonly mug: EntityId;
     readonly shadow: EntityId;
   }
 
   const cast = new Map<number, Sprites>();
   const sparks = makeSparks(ecs);
+  /** The level each adventurer was last seen at, kept while they are away. */
+  const levels = new Map<number, number>();
+  /** Real time drawn so far, for the effects that do not wait for the guild. */
+  let elapsed = 0;
+
+  /** A "!" over whoever is on their way to their party, bobbing as they go. */
+  function raiseAlarm({ alarm }: Sprites, { action }: ActorSnapshot, x: number, y: number, time: number): void {
+    if (action === 'joiningParty')
+      put(alarm, 'alarm', x, y - 58 - Math.abs(Math.sin(time * 0.9)) * 3, ORDER.alarm);
+    else
+      renderables.delete(alarm);
+  }
+
+  /** A light on whoever has gained a level, which swells and dies away. */
+  function lightLevel(sprites: Sprites, actor: ActorSnapshot, x: number, y: number): void {
+    if (!actor.staff) {
+      if (actor.level > (levels.get(actor.id) ?? actor.level))
+        sprites.litAt = elapsed;
+      levels.set(actor.id, actor.level);
+    }
+    const age = (elapsed - sprites.litAt) / LEVEL_LIGHT_MS;
+    if (age < 1)
+      put(sprites.light, 'levelLight', x, y - 24, ORDER.levelLight, { blend: 'lighter', opacity: Math.sin(Math.PI * age) ** 0.5 });
+    else
+      renderables.delete(sprites.light);
+  }
 
   /** The mug is carried or stands on the table, and goes to the mouth for a sip. */
   function holdMug(id: EntityId, { facing, pose, poseSince }: ActorSnapshot, x: number, y: number, time: number): void {
@@ -197,7 +231,7 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
   function dress(actor: ActorSnapshot, time: number, snap: number): void {
     let sprites = cast.get(actor.id);
     if (!sprites) {
-      sprites = { blanket: ecs.createEntity(), body: ecs.createEntity(), boughtAt: actor.boughtAt, mug: ecs.createEntity(), shadow: ecs.createEntity() };
+      sprites = { alarm: ecs.createEntity(), blanket: ecs.createEntity(), body: ecs.createEntity(), boughtAt: actor.boughtAt, light: ecs.createEntity(), litAt: -Infinity, mug: ecs.createEntity(), shadow: ecs.createEntity() };
       cast.set(actor.id, sprites);
     }
     const at = standingAt(actor, time);
@@ -207,6 +241,8 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     if (actor.boughtAt > sprites.boughtAt)
       sparks.at(x, y - TILE);
     sprites.boughtAt = actor.boughtAt;
+    raiseAlarm(sprites, actor, x, y, time);
+    lightLevel(sprites, actor, x, y);
     if (actor.pose === 'sleep') {
       tuckIn(sprites, sheet, actor, x);
       return;
@@ -229,8 +265,10 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     for (const [id, sprites] of cast) {
       if (present.has(id))
         continue;
+      ecs.destroyEntity(sprites.alarm);
       ecs.destroyEntity(sprites.blanket);
       ecs.destroyEntity(sprites.body);
+      ecs.destroyEntity(sprites.light);
       ecs.destroyEntity(sprites.mug);
       ecs.destroyEntity(sprites.shadow);
       cast.delete(id);
@@ -321,6 +359,7 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     // A long gap, such as a hidden tab, moves the effects on by no more than this.
     const dtMs = Math.min(100, ms - (last ?? ms));
     last = ms;
+    elapsed += dtMs;
     const frame = read();
     const { alpha, scene } = frame;
     point(frame);

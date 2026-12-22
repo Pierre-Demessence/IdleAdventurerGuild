@@ -21,6 +21,7 @@ const EVENT_KINDS: Record<ChronicleEvent['type'], ChronicleKind> = {
   itemBought: 'economy',
   itemSold: 'economy',
   lootKept: 'economy',
+  partyCalledOff: 'quest',
   partyDeparted: 'quest',
   partyLost: 'combat',
   partyReturned: 'quest',
@@ -56,6 +57,8 @@ export function narrate(event: ChronicleEvent): string {
       return `${event.name} sells ${event.itemName} to the guild (${event.paid}g).`;
     case 'lootKept':
       return `${event.name} keeps ${event.itemName} from the haul.`;
+    case 'partyCalledOff':
+      return `The party to ${questPhrase(event.questType)} is called off.`;
     case 'partyDeparted':
       return `A party of ${event.members.length} sets out to ${questPhrase(event.questType)} (tier ${event.tier}).`;
     case 'partyLost':

@@ -15,6 +15,7 @@ function standing(id: number, x: number, y: number, step: { fromX?: number; step
     fromY: y,
     held: 'nothing',
     id,
+    level: 1,
     look: 0,
     name: `number ${id}`,
     pose: 'stand',

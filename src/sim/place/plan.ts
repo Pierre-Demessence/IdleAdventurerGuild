@@ -8,13 +8,17 @@ export interface Tile {
 
 /** What someone does: the thing they are at, or on their way to. */
 export type Action
-  = | 'browsing'
+  = | 'arriving'
+    | 'browsing'
+    | 'comingHome'
     | 'drinking'
     | 'goingHome'
     | 'goingToBed'
+    | 'joiningParty'
     | 'lookingAround'
     | 'ordering'
     | 'readingBoard'
+    | 'settingOut'
     | 'sitting'
     | 'sleeping'
     | 'takingAir'

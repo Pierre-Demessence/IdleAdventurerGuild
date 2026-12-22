@@ -8,7 +8,6 @@ import { deriveCombat } from '../character/derive.ts';
 import { apart, rarestLooks } from '../character/looks.ts';
 import { rollAdventurer } from '../character/roll.ts';
 import { TICKS_PER_HOUR } from '../config.ts';
-import { arriveByRoad } from '../place/walking.ts';
 import { settle, takeBed } from './daily-life.ts';
 
 /** The living members of a class, in the order they joined. */
@@ -86,7 +85,7 @@ export const recruit: SimSystem = (state, ctx) => {
   if (chance <= 0 || ctx.rng() >= chance)
     return;
   const id = spawnAdventurer(state, ctx);
-  arriveByRoad(state, id);
+  state.arrivals.push(id);
   const identity = state.stores.identity.get(id);
   if (identity)
     ctx.chronicle.record(state.tick, { type: 'adventurerJoined', adventurer: id, name: identity.name });

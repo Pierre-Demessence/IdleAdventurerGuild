@@ -16,6 +16,7 @@ import { Chronicle } from './chronicle.ts';
 import { SimConfig } from './config.ts';
 import { creature, partyOf } from './creature.ts';
 import { createSimState } from './state.ts';
+import { letIn } from './systems/arrivals.ts';
 import { liveAtGuild } from './systems/daily-life.ts';
 import { advanceExpeditions } from './systems/expeditions.ts';
 import { cleanupQuests, postQuests } from './systems/quest-board.ts';
@@ -46,6 +47,7 @@ const SYSTEMS: readonly SimSystem[] = [
   cleanupQuests,
   restAdventurers,
   recruit,
+  letIn,
   trainIdle,
 ];
 
@@ -112,7 +114,7 @@ export class Simulation {
       const travelling = q.phase === 'outbound' || q.phase === 'returning';
       const progress = travelling && q.travelTicks > 0
         ? 1 - q.ticksRemaining / q.travelTicks
-        : (q.phase === 'open' ? 0 : 1);
+        : (q.phase === 'done' ? 1 : 0);
       return [{
         id,
         partySize: partyOf(this.state, id).length,
@@ -137,10 +139,11 @@ export class Simulation {
     const adventurers = this.state.roster.flatMap((id) => {
       const body = this.state.stores.body.get(id);
       const identity = this.state.stores.identity.get(id);
+      const progress = this.state.stores.progress.get(id);
       const action = this.actionOf(id);
-      if (!body || !identity || !action)
+      if (!body || !identity || !progress || !action)
         return [];
-      return [{ ...body, action, archetype: identity.archetype, id, look: identity.look, name: identity.name }];
+      return [{ ...body, action, archetype: identity.archetype, id, level: progress.level, look: identity.look, name: identity.name }];
     });
     const staff = [...this.state.staff].flatMap(([role, id]) => {
       const body = this.state.stores.body.get(id);

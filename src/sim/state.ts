@@ -61,6 +61,8 @@ export interface Night {
  * `Simulation` owns. Gathered in one place so a save can later capture it.
  */
 export interface SimState {
+  /** Those on their way in, not yet on the map: the first reaches the road first. */
+  readonly arrivals: EntityId[];
   /** Equipped gear per adventurer — value objects, not ECS entities. */
   readonly equipment: Map<EntityId, EquipmentSet>;
   readonly guild: GuildState;
@@ -106,6 +108,7 @@ export function createSimState(): SimState {
   const wallet = world.registerComponent(WalletDef);
   const body = world.registerComponent(BodyDef);
   return {
+    arrivals: [],
     equipment: new Map(),
     guild: { gold: 0, questsCompleted: 0, shopStock: [] },
     nextItemId: 1,

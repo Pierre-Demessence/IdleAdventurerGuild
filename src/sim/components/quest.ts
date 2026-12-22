@@ -11,6 +11,7 @@ export interface Quest {
   rewardXp: number;
   /** 0 until resolved, then 1 on success / 0 on failure. */
   succeeded: number;
+  /** Of the hour a party has to gather, or of the leg it travels. */
   ticksRemaining: number;
   tier: number;
   travelTicks: number;

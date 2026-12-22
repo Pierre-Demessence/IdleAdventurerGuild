@@ -46,6 +46,26 @@ describe('routes', () => {
     expect(unreached).toEqual([]);
   });
 
+  it('never go back indoors between two places outside', () => {
+    const state = createSimState();
+    // Across everything south of the buildings: the only way around is through them.
+    for (const y of [18, 19, 20, 21])
+      put(state, { x: 30, y });
+
+    expect(findRoute(state, { x: 21, y: 17 }, { x: 45, y: 19 }, undefined, true)).toBeNull();
+    expect(findRoute(state, { x: 21, y: 17 }, { x: 45, y: 19 })).not.toBeNull();
+  });
+
+  it('wait for people rather than take a far longer way around them', () => {
+    const state = createSimState();
+    // Everyone beside the hall door on the inside: the way around is by the tavern door.
+    for (const [x, y] of [[20, 16], [21, 16], [22, 16], [22, 17]] as const)
+      put(state, { x, y });
+
+    expect(findRoute(state, { x: 23, y: 15 }, { x: 21, y: 17 }, undefined, true)).toBeNull();
+    expect(findRoute(state, { x: 23, y: 15 }, { x: 21, y: 17 })).not.toBeNull();
+  });
+
   it('go around a table without cutting its corners', () => {
     // From the chair left of the table at (17, 12) to the floor right of it.
     const route = findRoute(createSimState(), { x: 16, y: 12 }, { x: 20, y: 12 })!;

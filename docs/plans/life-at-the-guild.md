@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5h done (committed). Next: S5i Leaving and coming home.
+Status: S5i done (committed). Next: S5j The pace.
 
 ## Acceptance criteria
 
@@ -367,11 +367,25 @@ approved; to go back, remove `squeezePast` from `src/sim/place/walking.ts`.
 
 ### S5i Leaving and coming home
 
-- [ ] The `gathering` phase and its label, meeting, leaving, calling off (AC8, AC9).
-- [ ] Returns and recruits by the road; "!" overhead; the light on a level gained.
+- [x] The `gathering` phase and its label, meeting, leaving, calling off (AC8, AC9).
+- [x] Returns and recruits by the road; "!" overhead; the light on a level gained.
 
 Visible after: parties meet, walk out of the door and come back.
 Needs you: nothing
+
+Decided during the run: a level brought home from a quest lights up as its owner steps onto
+the road, like one gained in training at the guild, because quest experience is paid on
+coming home and is where nearly all levels come from. The alternative is a light for
+training alone; change `lightLevel` in `src/scene/scene.ts`.
+
+Decided during the run: the "!" stays over each member while they walk to the meeting place
+and wait there, and goes when the party sets off, so the watcher can follow who is in it.
+The alternative is a short flash at the call; change `raiseAlarm` in `src/scene/scene.ts`.
+
+Decided during the run: nobody takes a way around people that is more than six steps longer
+than the straight one, they wait instead, because a party crowding the hall door sent its
+last member out by the tavern. This holds for every walk; change `DETOUR` in
+`src/sim/place/walking.ts`.
 
 ### S5j The pace
 

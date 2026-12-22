@@ -1,6 +1,6 @@
 /**
- * What people on the map do with their time: bed at night and for the wounded, and
- * otherwise chance picks among what is open at the hour.
+ * What people on the map do with their time: their party once called, bed at night
+ * and for the wounded, and otherwise chance picks among what is open at the hour.
  */
 import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
@@ -13,8 +13,10 @@ import type { Night, SimContext, SimState, SimSystem } from '../state.ts';
 import { pick, randomInt } from '@pierre/ecs/modules/rng';
 
 import { clockOf, hourAt, HOURS_PER_DAY, SIP_TICKS } from '../config.ts';
+import { partyOf } from '../creature.ts';
 import { FURNITURE, groundAt, isBlocked, MAP_HEIGHT, MAP_WIDTH } from '../place/guild-map.ts';
-import { followPlan, isClaimed, paceOf, placeBody, startTask } from '../place/walking.ts';
+import { isExit, joinTasks, setOutTasks } from '../place/journey.ts';
+import { followPlan, isClaimed, leaveMap, paceOf, placeBody, startTask } from '../place/walking.ts';
 import { buyAtCounter } from './economy.ts';
 import { proposeQuest } from './quest-board.ts';
 import { isAtWork, isAwaitingDrink, isBrowsing, isOnShift, isServed } from './staff.ts';
@@ -155,8 +157,23 @@ function turnIn({ bed }: Night): Task[] {
   ];
 }
 
+/** What someone called to a quest does while on the map: joins their party, then walks out with it. */
+function partyTasks(state: SimState, id: EntityId): Task[] | undefined {
+  const assigned = state.stores.assignment.get(id)?.questId;
+  const questId = state.quests.find(quest => quest === assigned);
+  if (questId === undefined)
+    return undefined;
+  const place = partyOf(state, questId).indexOf(id);
+  return state.stores.quest.get(questId)?.phase === 'gathering'
+    ? joinTasks(place)
+    : setOutTasks(state.stores.body.get(id)!, place);
+}
+
 /** The tasks of what to do next. */
 function choose(state: SimState, ctx: SimContext, id: EntityId): Task[] {
+  const called = partyTasks(state, id);
+  if (called)
+    return called;
   const night = dueInBed(state, id);
   if (night)
     return turnIn(night);
@@ -181,6 +198,11 @@ export const liveAtGuild: SimSystem = (state, ctx) => {
     const pace = paceOf(state.stores.identity.get(id)!.archetype);
     if (!followPlan(state, id, body, plan, pace))
       continue;
+    // Whoever has set out is gone once at the edge of the map.
+    if (plan.task?.action === 'settingOut' && isExit(body)) {
+      leaveMap(state, id);
+      continue;
+    }
     // An order is waited for until the keeper is there to take it, or has gone home.
     if (isAwaitingDrink(plan, body) && !isServed(state, body)) {
       if (isOnShift(state.tick))
@@ -189,12 +211,8 @@ export const liveAtGuild: SimSystem = (state, ctx) => {
     }
     if (isBrowsing(plan) && isAtWork(state, 'shopkeeper'))
       buyAtCounter(state, ctx, id, body);
-    if (plan.task?.kind === 'do' && plan.task.action === 'readingBoard') {
+    if (plan.task?.kind === 'do' && plan.task.action === 'readingBoard')
       proposeQuest(state, ctx);
-      // The reader may have left with the party.
-      if (!state.plans.has(id))
-        continue;
-    }
     const night = dueInBed(state, id);
     if (plan.task?.action === 'sleeping') {
       if (night)

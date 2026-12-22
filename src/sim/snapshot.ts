@@ -66,8 +66,8 @@ interface OnMap extends Readonly<Body> {
 
 /** Someone on the map, as the drawing needs them: an adventurer, or one of the staff. */
 export type ActorSnapshot = OnMap & (
-  | { readonly archetype: Archetype; readonly look: number; readonly staff?: never }
-  | { readonly archetype?: never; readonly look?: never; readonly staff: StaffRole }
+  | { readonly archetype: Archetype; readonly level: number; readonly look: number; readonly staff?: never }
+  | { readonly archetype?: never; readonly level?: never; readonly look?: never; readonly staff: StaffRole }
 );
 
 export interface SceneSnapshot {
