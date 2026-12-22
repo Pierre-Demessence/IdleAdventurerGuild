@@ -2,8 +2,8 @@
 
 Visible-first idle RPG guild simulation: characters living on a map, over a
 deterministic, DOM-free sim core. The map is being built (S5 in `docs/roadmap.md`):
-the sim has no positions yet, and the UI is panels plus a drawn Guild view with sample
-people. Vite + TypeScript + Preact, consuming the
+the sim has no positions yet, and the UI is a drawn map of the guild with sample
+people, under panels. Vite + TypeScript + Preact, consuming the
 sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 
 ## Commands
@@ -102,7 +102,8 @@ over any other design doc that still assumes a world without positions.
 - `src/sim/place/guild-map.ts` — the guild map as data (ground rows and furniture),
   engine-free; the sim and the drawing read the same tiles.
 - `src/scene/` — draws the guild on a canvas as engine entities (`showScene` in
-  `scene.ts`); `samples.ts` holds stand-in people until the sim has positions.
+  `scene.ts`); `camera.ts` is where the player looks (opening view, drag and zoom);
+  `samples.ts` holds stand-in people until the sim has positions.
 - `src/scene/art/` — the art, under its own licences: pack images (`packs/`), their
   authors' lists (`sources/`, never edited), composed character sheets
   (`characters/`) and `credits.json`, the one source of the Credits view. Every
@@ -113,8 +114,8 @@ over any other design doc that still assumes a world without positions.
 ## UI (`src/ui/`)
 
 - **Split by reusability.** `state.ts` mirrors the sim into signals, is the only
-  module that constructs the simulation, and owns UI-only state (active view, which
-  windows are open, the log filter). `format.ts` holds display labels, colour tones
+  module that constructs the simulation, and owns UI-only state (which panels,
+  sheets and quests are open, the log filter). `format.ts` holds display labels, colour tones
   and number formatting (no JSX, no DOM); `narrate.ts` turns an event into its
   sentence and its category; `app.tsx` is shell composition only.
   `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
@@ -130,19 +131,20 @@ over any other design doc that still assumes a world without positions.
   classes `.app`, `.shell`, `.rail`, `.work` in `styles/shell.css` (which also owns
   the breakpoints and the winkit theme variables on `.wk-layer`). `shell.css` loads last and wins ties, so it must never set a property a
   module also sets.
-- **Shape:** a docked spine — header, nav rail, one active view — plus floating
-  windows from `@pierre/winkit` for the chronicle, adventurer sheets and quest
-  details. Views are for browsing; windows are for watching or comparing. Window
-  geometry persists to `localStorage` under `iag.window.*`; the rail's "Reset
-  windows" control clears it and remounts the windows via `layoutEpoch`.
+- **Shape:** a docked spine — header, nav rail, the map — plus floating windows from
+  `@pierre/winkit`: the rail's panels (roster, quest board, market, credits,
+  chronicle), and adventurer sheets and quest details opened from their cards. The
+  map is the main view and is never replaced. Window geometry persists to
+  `localStorage` under `iag.window.*`, except while the screen is narrow; the rail's
+  "Reset windows" control clears it and remounts the windows via `layoutEpoch`.
 - **Widths:** the `1080px` breakpoint is written five times — once as
   `NARROW_QUERY` in `src/ui/use-media-query.ts` and once in each of
   `styles/shell.css`, `primitives/panel.module.css`, `views/nav-rail.module.css`
   and `views/chronicle.module.css`. CSS cannot read a TS constant, so they must be
   changed together. Below it the rail becomes a tab strip and `useIsNarrow` swaps
-  the floating windows for docked stacked panels of the *same* content components
-  (which is why those components own no frame); the reset control is hidden, since
-  nothing has geometry.
+  the floating windows for panels stacked under the map, with the *same* content
+  components (which is why those components own no frame); the reset control is
+  hidden, since nothing has geometry.
 - `@pierre/winkit` — a local `file:` dependency at `../../Packages/winkit`, built
   by its own `prepare` script. Import `'@pierre/winkit/styles.css'` before the app
   stylesheets so the app's palette wins. The library is owned separately; do not

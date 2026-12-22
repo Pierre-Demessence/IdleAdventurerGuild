@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5d done (committed); next open item is S5e The map as the main view.
+Status: S5e done (committed); next open item is S5f Walking and the quest board.
 
 ## Acceptance criteria
 
@@ -297,10 +297,20 @@ alternative is a shorter night matching the sleep hours; change `DUSK`, `DAWN` a
 
 ### S5e The map as the main view
 
-- [ ] The layout in "Screen", on desktop and phone (AC1), and the camera.
+- [x] The layout in "Screen", on desktop and phone (AC1), and the camera.
 
 Visible after: the guild fills the screen.
 Needs you: approve the rooms, the looks, the night and the layout (stops the run)
+
+Decided during the run: on a first run the chronicle opens small in the bottom left corner,
+mostly under the rail (beside it on a screen too short for that), because at its old place
+on the right it hid the whole tavern at 1280 × 720; the other rail windows open beside the
+rail, and sheets and quest details to their right. The alternative is the old place, on the
+right; change `firstRunLayout`, `DETAIL_X` and the sizes in `PANELS` in `src/ui/app.tsx`.
+
+Decided during the run: B47 (a window saved squeezed against the left edge after the screen
+turns narrow) is fixed here, because the four new windows had it too. To go back, remove
+`windowStorage` from `src/ui/app.tsx`.
 
 ### S5f Walking and the quest board
 

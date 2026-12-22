@@ -8,6 +8,11 @@ import { useEffect, useState } from 'preact/hooks';
  */
 const NARROW_QUERY = '(max-width: 1080px)';
 
+/** Whether the screen is narrow right now, for code that cannot wait for a redraw. */
+export function isNarrow(): boolean {
+  return window.matchMedia(NARROW_QUERY).matches;
+}
+
 /**
  * Reactive `matchMedia`.
  *
@@ -16,7 +21,7 @@ const NARROW_QUERY = '(max-width: 1080px)';
  * hiding one with CSS would leave two live copies of every panel.
  */
 export function useIsNarrow(): boolean {
-  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW_QUERY).matches);
+  const [narrow, setNarrow] = useState(isNarrow);
 
   useEffect(() => {
     const list = window.matchMedia(NARROW_QUERY);

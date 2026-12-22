@@ -60,13 +60,6 @@
     padding-inline: clamp(4px, 4vw - 12px, 12px);
     white-space: nowrap;
   }
-
-  .divider {
-    flex: none;
-    width: 1px;
-    height: auto;
-    margin: 4px 6px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

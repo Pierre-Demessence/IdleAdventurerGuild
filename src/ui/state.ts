@@ -21,22 +21,19 @@ export const roster = signal<RosterSnapshot>(sim.snapshot());
 export const chronicle = signal<readonly ChronicleEvent[]>(sim.chronicle.recent(MAX_LOG));
 export const speed = signal(driver.speed);
 
-export type ViewId = 'credits' | 'guild' | 'market' | 'quests' | 'roster';
+export type PanelId = 'chronicle' | 'credits' | 'market' | 'quests' | 'roster';
 
-/** The one docked view on screen. Everything else is a floating window. */
-export const activeView = signal<ViewId>('roster');
+/**
+ * The panels the rail has open: windows over the map, or stacked under it on a
+ * narrow screen. Every one is closable, so what is open has to live somewhere.
+ */
+export const openPanels = signal<readonly PanelId[]>(['chronicle']);
 
 /** Adventurer ids whose sheet window is open. Several may be open at once. */
 export const openSheets = signal<readonly number[]>([]);
 
 /** Quest ids whose detail window is open. */
 export const openQuests = signal<readonly number[]>([]);
-
-/**
- * The chronicle is a normal, closable window, so its visibility has to live
- * somewhere — otherwise closing it would make it unreachable until a reload.
- */
-export const chronicleOpen = signal(true);
 
 /**
  * Which chronicle categories the log shows. Empty means everything, which is the
@@ -49,12 +46,16 @@ export function setSpeed(multiplier: number): void {
   speed.value = driver.speed;
 }
 
-export function showView(view: ViewId): void {
-  activeView.value = view;
+function toggled<T>(list: readonly T[], id: T): readonly T[] {
+  return list.includes(id) ? list.filter(open => open !== id) : [...list, id];
 }
 
-function toggled(list: readonly number[], id: number): readonly number[] {
-  return list.includes(id) ? list.filter(open => open !== id) : [...list, id];
+export function togglePanel(id: PanelId): void {
+  openPanels.value = toggled(openPanels.value, id);
+}
+
+export function closePanel(id: PanelId): void {
+  openPanels.value = openPanels.value.filter(open => open !== id);
 }
 
 export function toggleSheet(id: number): void {
@@ -82,7 +83,7 @@ export function toggleChronicleKind(kind: ChronicleKind): void {
 /**
  * Bumping this remounts the window layer, which is how a layout reset re-reads
  * each window's defaults. A `key` rather than a page reload: a reload would also
- * restart the simulation and reset the active view.
+ * restart the simulation and close the panels.
  */
 export const layoutEpoch = signal(0);
 

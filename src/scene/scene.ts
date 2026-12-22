@@ -7,12 +7,13 @@ import type { Furniture, FurnitureKind } from '../sim/place/guild-map.ts';
 
 import type { Person } from './samples.ts';
 import { EcsWorld } from '@pierre/ecs';
-import { cameraToView, makeCamera } from '@pierre/ecs/modules/camera';
+import { cameraToView } from '@pierre/ecs/modules/camera';
 import { Canvas2DRenderer, OpacityDef, RenderableDef, RenderOrderDef } from '@pierre/ecs/modules/render-canvas2d';
 import { PositionDef, RotationDef, ScaleDef } from '@pierre/ecs/modules/transform';
 import { createViewport } from '@pierre/ecs/modules/viewport';
 
 import { FURNITURE, MAP_HEIGHT, MAP_WIDTH } from '../sim/place/guild-map.ts';
+import { makeGuildCamera, steerCamera } from './camera.ts';
 import { sizeOf, TILE } from './canvas.ts';
 import { BED, FLAT } from './draw-furniture.ts';
 import { loadImages } from './images.ts';
@@ -162,11 +163,12 @@ export async function showScene(parent: HTMLElement, clock: () => number, signal
   orders.set(night, { value: ORDER.night });
   renderables.set(night, { blendMode: 'multiply', fill: NIGHT, h: HEIGHT * 9, kind: 'rect', w: WIDTH * 9 });
 
-  // The whole map, in the middle of the space there is
+  // The canvas, as large as the space there is
 
   const viewport = createViewport({ height: HEIGHT, mode: 'resize', parent, width: WIDTH });
   const ctx = viewport.canvas.getContext('2d')!;
-  const camera = makeCamera({ viewportH: viewport.height, viewportW: viewport.width, x: WIDTH / 2, y: HEIGHT / 2 });
+  const camera = makeGuildCamera(viewport.width, viewport.height);
+  steerCamera(parent, viewport, camera, signal);
   const renderer = new Canvas2DRenderer();
   const atlases = {
     getFrame: (_atlas: string, frame: string) => {
@@ -192,9 +194,6 @@ export async function showScene(parent: HTMLElement, clock: () => number, signal
     ecs.endOfTick();
 
     const { resolution } = viewport;
-    camera.viewportW = viewport.width;
-    camera.viewportH = viewport.height;
-    camera.zoom = Math.min(viewport.width / WIDTH, viewport.height / HEIGHT);
     const snap = resolution * camera.zoom;
     const view = cameraToView(camera);
     view.x = Math.round(view.x * snap) / snap;

@@ -1,6 +1,6 @@
 import type { Item } from '../../sim/economy/items.ts';
 import { formatNumber, modSummary, tierTone } from '../format.ts';
-import { Badge, Panel } from '../primitives/index.ts';
+import { Badge } from '../primitives/index.ts';
 import { roster } from '../state.ts';
 import styles from './market.module.css';
 
@@ -32,19 +32,16 @@ function MarketRow({ item }: { readonly item: Item }) {
 /**
  * The guild's second-hand shelf. Every item here came from a quest drop — the
  * guild buys back what the party does not keep — but the item record carries no
- * origin, so the list cannot say *which* quest it came from.
+ * origin, so the list cannot say *which* quest it came from. Content only — the
+ * host decides the frame.
  */
 export function MarketView() {
   const stock = [...roster.value.guild.stock].sort(byPrice);
+  if (stock.length === 0)
+    return <p class="empty">The shelf is empty — the guild buys back whatever a party does not keep.</p>;
   return (
-    <Panel count={stock.length} title="Market">
-      {stock.length > 0
-        ? (
-            <ul class={styles.list}>
-              {stock.map(item => <MarketRow key={item.id} item={item} />)}
-            </ul>
-          )
-        : <p class="empty">The shelf is empty — the guild buys back whatever a party does not keep.</p>}
-    </Panel>
+    <ul class={styles.list}>
+      {stock.map(item => <MarketRow key={item.id} item={item} />)}
+    </ul>
   );
 }

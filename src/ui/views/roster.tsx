@@ -1,6 +1,6 @@
 import type { AdventurerSnapshot } from '../../sim/snapshot.ts';
 import { activityLabel, activityTone, archetypeLabel, cx, hpTone, roleLabel } from '../format.ts';
-import { Badge, MeterLine, Panel } from '../primitives/index.ts';
+import { Badge, MeterLine } from '../primitives/index.ts';
 import { openSheets, roster, toggleSheet } from '../state.ts';
 import styles from './roster.module.css';
 
@@ -49,13 +49,12 @@ function AdventurerCard({ adventurer }: { readonly adventurer: AdventurerSnapsho
   );
 }
 
+/** Content only — the host decides the frame. */
 export function Roster() {
   const adventurers = roster.value.adventurers;
   return (
-    <Panel count={adventurers.length} title="Roster">
-      <ul class={styles.list}>
-        {adventurers.map(adventurer => <AdventurerCard key={adventurer.id} adventurer={adventurer} />)}
-      </ul>
-    </Panel>
+    <ul class={styles.list}>
+      {adventurers.map(adventurer => <AdventurerCard key={adventurer.id} adventurer={adventurer} />)}
+    </ul>
   );
 }

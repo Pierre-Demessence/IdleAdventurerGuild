@@ -1,6 +1,6 @@
 import credits from '../../scene/art/credits.json';
 import { sourceLabel } from '../format.ts';
-import { Panel, SectionTitle } from '../primitives/index.ts';
+import { SectionTitle } from '../primitives/index.ts';
 import styles from './credits.module.css';
 
 interface Work {
@@ -44,10 +44,10 @@ function WorkEntry({ work }: { readonly work: Work }) {
   );
 }
 
-/** Whose art the game uses. Their licences require every line of it. */
+/** Whose art the game uses. Their licences require every line of it. Content only. */
 export function CreditsView() {
   return (
-    <Panel title="Credits">
+    <>
       {SECTIONS.map(section => (
         <section key={section.title} class={styles.section}>
           <SectionTitle>{section.title}</SectionTitle>
@@ -56,6 +56,6 @@ export function CreditsView() {
           </ul>
         </section>
       ))}
-    </Panel>
+    </>
   );
 }

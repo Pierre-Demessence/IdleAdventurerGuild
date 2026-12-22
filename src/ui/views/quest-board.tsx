@@ -1,6 +1,6 @@
 import type { QuestSnapshot } from '../../sim/snapshot.ts';
 import { cx, formatNumber, questPhaseLabel, questPhaseTone, questTypeLabel, tierTone } from '../format.ts';
-import { Badge, MeterLine, Panel } from '../primitives/index.ts';
+import { Badge, MeterLine } from '../primitives/index.ts';
 import { openQuests, roster, toggleQuest } from '../state.ts';
 import styles from './quest-board.module.css';
 
@@ -44,17 +44,14 @@ function QuestCard({ quest }: { readonly quest: QuestSnapshot }) {
   );
 }
 
+/** Content only — the host decides the frame. */
 export function QuestBoard() {
   const quests = roster.value.quests;
+  if (quests.length === 0)
+    return <p class="empty">No quests on the board.</p>;
   return (
-    <Panel count={quests.length} title="Quest board">
-      {quests.length > 0
-        ? (
-            <ul class={styles.list}>
-              {quests.map(quest => <QuestCard key={quest.id} quest={quest} />)}
-            </ul>
-          )
-        : <p class="empty">No quests on the board.</p>}
-    </Panel>
+    <ul class={styles.list}>
+      {quests.map(quest => <QuestCard key={quest.id} quest={quest} />)}
+    </ul>
   );
 }

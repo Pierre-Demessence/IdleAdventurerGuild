@@ -1,6 +1,6 @@
 /*
- * The application frame: header, nav rail, one docked view, and the floating
- * window layer over all of it.
+ * The application frame: header, nav rail, the map, and the floating window
+ * layer over all of it.
  *
  * This file never reaches into a component's hashed module class names. The
  * `.wk-*` selectors below are winkit's documented theming surface (its own class
@@ -38,7 +38,7 @@
   grid-area: rail;
 }
 
-/* Holds the one docked view, stretched to the area whatever it renders. */
+/* Holds the map, stretched to the area, and on a narrow screen the panels under it. */
 .work {
   display: grid;
   grid-area: work;
@@ -68,6 +68,12 @@
   --wk-title: var(--surface-raised);
 }
 
+/* A window's body scrolls like a docked panel's. */
+.wk-layer .wk-body {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
 /*
  * Below this width the rail becomes a strip above the work area, and the panels
  * that floated are docked and stacked instead — a free-floating window on a small
@@ -84,12 +90,20 @@
   }
 
   .work {
-    grid-template-rows: none;
+    grid-template-rows: 100%;
     /* Without it the rows shrink to fit the screen and the panels clip their content. */
     grid-auto-rows: max-content;
     align-content: start;
     gap: var(--gap);
     overflow-y: auto;
     scrollbar-width: thin;
+  }
+
+  /*
+   * With panels under it, the map leaves the top of them in view, however short
+   * the screen: a drag on the map moves the camera, so the page is scrolled by them.
+   */
+  .work:has(> :nth-child(2)) {
+    grid-template-rows: min(max(260px, 70%), calc(100% - 96px));
   }
 }
