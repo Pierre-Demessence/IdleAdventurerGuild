@@ -47,8 +47,8 @@ replaces it.
   in [research/architecture-review.md](research/architecture-review.md)). The look
   is pixel characters on a grid, drawn with the LPC art
   [design/visible-world.md](design/visible-world.md) names. The throwaway page in
-  `prototype/` (`/prototype/` on the dev server) shows the movement and the effects, with
-  stand-in drawings, and is deleted when this slice replaces it.
+  `prototype/` (`/prototype/` on the dev server) shows the movement and the effects in the
+  chosen art, and is deleted when this slice replaces it.
   *Done when* watching the guild for ten minutes shows who is doing what without
   opening a panel.
 - **S6 — The land outside.** The road, the forest and the ruins join the map. Parties

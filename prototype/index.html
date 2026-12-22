@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S5 prototype: tokens or pixels</title>
+  <title>S5 prototype: life at the guild</title>
   <style>
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
@@ -13,12 +13,6 @@
       font: 14px/1.4 system-ui, 'Segoe UI', sans-serif; overflow: hidden;
     }
     header { display: flex; align-items: center; gap: 18px; padding: 8px 14px; background: #221b28; border-bottom: 1px solid #3a2f42; }
-    .switch { display: flex; border: 1px solid #57485f; border-radius: 8px; overflow: hidden; }
-    .switch label { cursor: pointer; }
-    .switch input { position: absolute; opacity: 0; }
-    .switch span { display: block; padding: 6px 14px; }
-    .switch input:checked + span { background: #e2b45a; color: #241a10; font-weight: 600; }
-    .switch input:focus-visible + span { outline: 2px solid #fff; outline-offset: -3px; }
     button { padding: 7px 16px; border: 0; border-radius: 8px; background: #d5532b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
     button:hover { background: #e8683d; }
     button:disabled { background: #5b4038; color: #b7a49b; cursor: default; }
@@ -31,22 +25,29 @@
       pointer-events: none; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2;
     }
     #tip b { color: #f3cf7e; }
+    .plain { background: #3a2f42; }
+    .plain:hover { background: #4c3e56; }
+    #credits { width: min(1000px, 90vw); height: 80vh; padding: 16px; border: 1px solid #57485f; border-radius: 10px; background: #221b28; color: inherit; }
+    #credits::backdrop { background: rgba(10, 6, 14, .6); }
+    #credits form { position: sticky; top: 0; float: right; }
+    #credits pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 system-ui, sans-serif; }
   </style>
 </head>
 
 <body>
   <header>
-    <div class="switch" role="radiogroup" aria-label="Look">
-      <label><input type="radio" name="look" value="token" checked /><span>Round tokens</span></label>
-      <label><input type="radio" name="look" value="pixel" /><span>Pixel characters</span></label>
-    </div>
     <button id="fireball" type="button">Throw a fireball</button>
     <label class="check"><input id="grid" type="checkbox" /> Show the grid</label>
     <span class="hint">Scroll to zoom, drag to move, point at someone to see who it is</span>
+    <button id="show-credits" class="plain" type="button">Art credits</button>
   </header>
   <div id="stage">
     <div id="tip"></div>
   </div>
+  <dialog id="credits">
+    <form method="dialog"><button class="plain">Close</button></form>
+    <pre></pre>
+  </dialog>
   <script type="module" src="./main.ts"></script>
 </body>
 

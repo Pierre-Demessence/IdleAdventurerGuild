@@ -1,6 +1,6 @@
 /**
  * PROTOTYPE: throwaway. Positions, habits and the fireball on a grid, moved ten times a
- * second. Nothing here knows how it is drawn, so both looks show exactly the same world.
+ * second. Nothing here knows how it is drawn.
  */
 import { hasLineOfSight } from '@pierre/ecs/modules/grid-based';
 import { findPath } from '@pierre/ecs/modules/pathfinding';
@@ -8,6 +8,9 @@ import { makeSeededRng, pick, randomInt } from '@pierre/ecs/modules/rng';
 
 export const W = 32;
 export const H = 18;
+/** The drawn map is taller than the grid: the north walls rise above it. */
+export const TOP = -3;
+export const BOTTOM = 19;
 
 export type Dir = 'down' | 'left' | 'right' | 'up';
 export type Pose = 'cast' | 'drink' | 'sit' | 'stand' | 'walk';
@@ -27,14 +30,14 @@ const DOORS = ['14,8', '14,9', '7,14', '8,14', '21,14', '22,14'];
 export function ground(x: number, y: number): Ground {
   if (DOORS.includes(`${x},${y}`))
     return 'door';
-  if (x >= 1 && x <= 30 && y >= 1 && y <= 14) {
-    if (x === 1 || x === 30 || x === 14 || y === 1 || y === 14)
+  if (x >= 1 && x <= 30 && y >= -1 && y <= 14) {
+    if (x === 1 || x === 30 || x === 14 || y === -1 || y === 14)
       return 'wall';
-    if (y === 2)
+    if (y <= 2)
       return 'face';
     return x < 14 ? 'stone' : 'wood';
   }
-  if ((y === 15 && [7, 8, 21, 22].includes(x)) || (y === 16 && x >= 6 && x <= 23))
+  if ((y === 15 && [7, 8, 21, 22].includes(x)) || ((y === 16 || y === 17) && x >= 6 && x <= 23))
     return 'path';
   return 'grass';
 }
@@ -92,6 +95,12 @@ export function isFloor(x: number, y: number): boolean {
   return x >= 0 && y >= 0 && x < W && y < H && !['face', 'wall'].includes(ground(x, y)) && !blocked.has(key(x, y));
 }
 export const isSeat = (x: number, y: number): boolean => seats.has(key(x, y));
+
+/** Walls stop a fireball and its fire. */
+const SIGHT = {
+  blocksSight: (x: number, y: number) => ['face', 'wall'].includes(ground(x, y)),
+  isInBounds: (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H,
+};
 
 const BOARD: Tile[] = [6, 7, 8, 9].map(x => ({ x, y: 3 }));
 const COUNTER: Tile[] = [24, 26, 28].map(x => ({ x, y: 6 }));
@@ -415,17 +424,13 @@ export class World {
   // The fireball
 
   private aim(mage: Actor): Tile | undefined {
-    const grid = {
-      blocksSight: (x: number, y: number) => ['face', 'wall'].includes(ground(x, y)),
-      isInBounds: (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H,
-    };
     const people = this.actors.filter(a => a !== mage);
     for (const [min, clear] of [[5, 2.3], [4, 1.5], [3, 1], [2, 0]] as const) {
       const spots: Tile[] = [];
       for (let x = 0; x < W; x++) {
         for (let y = 0; y < H; y++) {
           const d = Math.hypot(x - mage.at.x, y - mage.at.y);
-          if (d < min || d > 10 || !isFloor(x, y) || isSeat(x, y) || !hasLineOfSight(grid, mage.at.x, mage.at.y, x, y))
+          if (d < min || d > 10 || !isFloor(x, y) || isSeat(x, y) || !hasLineOfSight(SIGHT, mage.at.x, mage.at.y, x, y))
             continue;
           if (people.every(p => Math.hypot(p.at.x - x, p.at.y - y) > clear))
             spots.push({ x, y });
@@ -478,7 +483,7 @@ export class World {
     for (let dx = -2; dx <= 2; dx++) {
       for (let dy = -2; dy <= 2; dy++) {
         const d = Math.hypot(dx, dy);
-        if (d < 2.1 && isFloor(x + dx, y + dy) && !isSeat(x + dx, y + dy))
+        if (d < 2.1 && isFloor(x + dx, y + dy) && !isSeat(x + dx, y + dy) && hasLineOfSight(SIGHT, x, y, x + dx, y + dy))
           this.fires.push({ end: this.tick + BURN_TICKS - Math.round(d * 12) - randomInt(12, this.rng), start: this.tick + Math.round(d * 2), x: x + dx, y: y + dy });
       }
     }
