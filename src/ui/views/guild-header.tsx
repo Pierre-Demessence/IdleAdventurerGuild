@@ -1,4 +1,4 @@
-import { cx, formatNumber } from '../format';
+import { cx, formatNumber, formatTime } from '../format';
 import { roster, setSpeed, speed } from '../state';
 import styles from './guild-header.module.css';
 
@@ -24,11 +24,7 @@ export function GuildHeader() {
     <header class={styles.header}>
       <div class={styles.brand}>
         <h1>Idle Adventurer Guild</h1>
-        <p>
-          tick
-          {' '}
-          <span class="num">{formatNumber(tick)}</span>
-        </p>
+        <p class="num">{formatTime(tick)}</p>
       </div>
 
       <dl class={styles.stats}>

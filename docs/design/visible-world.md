@@ -11,8 +11,9 @@ with whom.
 
 ## How it works today
 
-None of it is built. The game is panels of names, bars and a written log. Adventurers
-have no position, a journey is a countdown, and a fight is one roll.
+Only the clock is built: a day lasts about twelve minutes at normal speed. The game is
+panels of names, bars and a written log. Adventurers have no position, a journey is a
+countdown, and a fight is one roll.
 
 ## If it happens, it happens somewhere
 

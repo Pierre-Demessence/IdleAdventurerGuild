@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { TICKS_PER_DAY } from './config.ts';
 import { Simulation } from './simulation.ts';
 
 // The reference for the simulation restructure: a long seeded run recorded to
@@ -7,8 +8,8 @@ import { Simulation } from './simulation.ts';
 // iteration order, a rule) changes these files. Regenerate with `vitest -u`
 // only for a deliberate behaviour change, never to make a refactor pass.
 const SEED = 42;
-const TICKS = 5000;
-const SNAPSHOT_TICKS = [1000, 2500, 5000];
+const TICKS = 2 * TICKS_PER_DAY;
+const SNAPSHOT_TICKS = [TICKS_PER_DAY / 2, TICKS_PER_DAY, TICKS];
 
 describe('golden run', () => {
   it('matches the recorded events and snapshots for seed 42', async () => {

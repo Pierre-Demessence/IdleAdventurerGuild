@@ -4,7 +4,7 @@ import type { SimContext, SimState, SimSystem } from '../state.ts';
 
 import { deriveCombat } from '../character/derive.ts';
 import { rollAdventurer } from '../character/roll.ts';
-import { SimConfig } from '../config.ts';
+import { TICKS_PER_HOUR } from '../config.ts';
 
 export function spawnAdventurer(state: SimState, ctx: SimContext): EntityId {
   const rolled = rollAdventurer(ctx.rng);
@@ -48,10 +48,10 @@ export function removeAdventurer(state: SimState, id: EntityId): void {
 
 /** New adventurers drift in; the chance falls to 0 at the soft cap. */
 export const recruit: SimSystem = (state, ctx) => {
-  if (state.roster.length >= SimConfig.rosterHardCap)
+  if (state.roster.length >= ctx.config.rosterHardCap)
     return;
   // Chance falls to 0 at the soft cap, so population settles below it; the hard cap is a ceiling.
-  const chance = SimConfig.recruitBaseChance * (1 - state.roster.length / SimConfig.rosterSoftCap);
+  const chance = (ctx.config.recruitChancePerHour / TICKS_PER_HOUR) * (1 - state.roster.length / ctx.config.rosterSoftCap);
   if (chance <= 0 || ctx.rng() >= chance)
     return;
   const id = spawnAdventurer(state, ctx);

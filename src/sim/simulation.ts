@@ -2,6 +2,7 @@ import type { SeededRng } from '@pierre/ecs/modules/rng';
 
 import type { EcsWorld } from '@pierre/ecs/world';
 
+import type { SimTunables } from './config.ts';
 import type { RosterSnapshot } from './snapshot.ts';
 import type { SimContext, SimState, SimSystem } from './state.ts';
 import { makeSeededRng } from '@pierre/ecs/modules/rng';
@@ -20,7 +21,9 @@ import { recruit, seedRoster } from './systems/recruitment.ts';
 import { trainIdle } from './systems/training.ts';
 
 export interface SimulationOptions {
-  /** Number of adventurers to seed the guild with (defaults to SimConfig). */
+  /** Tunables to change for this run; the rest come from {@link SimConfig}. */
+  readonly config?: Partial<SimTunables>;
+  /** Number of adventurers to seed the guild with (defaults to the config's). */
   readonly rosterSize?: number;
   /** Seed for the single owned RNG — the whole sim is reproducible from this. */
   readonly seed: number;
@@ -56,8 +59,9 @@ export class Simulation {
 
   constructor(options: SimulationOptions) {
     this.rng = makeSeededRng(options.seed);
-    this.ctx = { chronicle: this.chronicle, rng: this.rng };
-    seedRoster(this.state, this.ctx, options.rosterSize ?? SimConfig.startingRoster);
+    const config = { ...SimConfig, ...options.config };
+    this.ctx = { chronicle: this.chronicle, config, rng: this.rng };
+    seedRoster(this.state, this.ctx, options.rosterSize ?? config.startingRoster);
   }
 
   get world(): EcsWorld {
@@ -105,7 +109,7 @@ export class Simulation {
         id,
         partySize: partyOf(this.state, id).length,
         phase: q.phase,
-        progress: Math.round(progress * 100) / 100,
+        progress,
         rewardGold: q.rewardGold,
         tier: q.tier,
         type: q.type,

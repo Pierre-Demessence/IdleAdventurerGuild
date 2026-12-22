@@ -5,7 +5,7 @@ import { openQuests, roster, toggleQuest } from '../state.ts';
 import styles from './quest-board.module.css';
 
 function QuestCard({ quest }: { readonly quest: QuestSnapshot }) {
-  const percentComplete = Math.round(quest.progress * 100);
+  const percentComplete = quest.progress * 100;
   const settled = quest.phase === 'done';
   const open = openQuests.value.includes(quest.id);
   return (
@@ -37,7 +37,7 @@ function QuestCard({ quest }: { readonly quest: QuestSnapshot }) {
           max={100}
           tone={settled ? 'ok' : 'xp'}
           value={percentComplete}
-          valueText={`${percentComplete}%`}
+          valueText={`${Math.round(percentComplete)}%`}
         />
       </button>
     </li>

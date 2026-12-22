@@ -53,7 +53,7 @@ export function AdventurerSheet({ id }: { readonly id: number }) {
     return <p class="empty">That adventurer is no longer with the guild.</p>;
 
   const { combat } = adventurer;
-  const xpPercent = percent(adventurer.xp, adventurer.xpForNext);
+  const xpPercent = Math.round(percent(adventurer.xp, adventurer.xpForNext));
 
   return (
     <>

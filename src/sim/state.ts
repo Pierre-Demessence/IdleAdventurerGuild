@@ -11,6 +11,7 @@ import type { Progress } from './components/progress.ts';
 import type { Quest } from './components/quest.ts';
 import type { Vitals } from './components/vitals.ts';
 import type { Wallet } from './components/wallet.ts';
+import type { SimTunables } from './config.ts';
 import type { EquipmentSet, Item } from './economy/items.ts';
 import { EcsWorld } from '@pierre/ecs/world';
 
@@ -62,9 +63,10 @@ export interface SimState {
   readonly world: EcsWorld;
 }
 
-/** What a system needs besides the state: the single owned RNG and the Chronicle. */
+/** What a system needs besides the state: the tunables, the single owned RNG and the Chronicle. */
 export interface SimContext {
   readonly chronicle: Chronicle;
+  readonly config: SimTunables;
   readonly rng: RandomFn;
 }
 

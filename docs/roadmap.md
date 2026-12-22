@@ -21,8 +21,7 @@ Next ID: S10
   writes back.
 - **Ticks are the only clock.** "Real-time" just means a wall-clock driver fires
   ticks; "step" means a test/button fires them. Same tick function either way. It
-  fires ten times a second at 1×. Today each tick stands for one in-game hour; from S5
-  on, an hour takes about 300 ticks.
+  fires ten times a second at 1×, and an in-game hour takes 300 ticks.
 - **A small world, lived in.** About twenty adventurers at the most, each recognisable.
   They have habits (a drink, a night's sleep), never survival needs.
 - **Vertical slices.** Each slice ships its rules and its visuals together, and ends

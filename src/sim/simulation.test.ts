@@ -1,45 +1,74 @@
 import type { ChronicleEvent } from './chronicle.ts';
 import { describe, expect, it } from 'vitest';
 
+import { TICKS_PER_DAY, TICKS_PER_HOUR } from './config.ts';
 import { Simulation } from './simulation.ts';
+import { runDays, runGuild } from './test-runs.ts';
 
-function runFor(seed: number, ticks: number): ChronicleEvent[] {
-  const sim = new Simulation({ rosterSize: 8, seed });
+function runFor(seed: number, days: number): ChronicleEvent[] {
+  const sim = new Simulation({ seed });
   const log: ChronicleEvent[] = [];
   sim.chronicle.subscribe(event => log.push(event));
-  for (let i = 0; i < ticks; i++) sim.step();
+  runDays(sim, days);
   return log;
 }
 
 describe('simulation determinism', () => {
   it('produces an identical chronicle for the same seed', () => {
-    expect(runFor(42, 500)).toEqual(runFor(42, 500));
+    expect(runFor(42, 2)).toEqual(runFor(42, 2));
   });
 
   it('diverges for different seeds', () => {
-    expect(runFor(1, 500)).not.toEqual(runFor(2, 500));
+    expect(runFor(1, 2)).not.toEqual(runFor(2, 2));
   });
 
   it('runs headless without a DOM', () => {
     const sim = new Simulation({ seed: 7 });
-    for (let i = 0; i < 50; i++) sim.step();
-    expect(sim.tick).toBe(50);
+    runDays(sim, 1);
+    expect(sim.tick).toBe(TICKS_PER_DAY);
   });
 
   it('tolerates an empty roster', () => {
-    const sim = new Simulation({ rosterSize: 0, seed: 9 });
-    expect(() => {
-      for (let i = 0; i < 20; i++) sim.step();
-    }).not.toThrow();
+    const sim = new Simulation({ config: { recruitChancePerHour: 0 }, rosterSize: 0, seed: 9 });
+    expect(() => runDays(sim, 1)).not.toThrow();
     expect(sim.snapshot().adventurers).toHaveLength(0);
-    expect(sim.tick).toBe(20);
+    expect(sim.tick).toBe(TICKS_PER_DAY);
+  });
+});
+
+describe('config', () => {
+  it('opens with a roster of 8', () => {
+    expect(new Simulation({ seed: 3 }).snapshot().adventurers).toHaveLength(8);
+  });
+
+  it('takes a run\'s own tunables, keeping the others', () => {
+    const snap = runGuild({ config: { recruitChancePerHour: 0, startingRoster: 3 }, seed: 5 }, 5);
+    // Nobody joins, and the board still keeps its usual five open quests.
+    expect(snap.guild.rosterSize).toBeLessThanOrEqual(3);
+    expect(snap.quests.filter(q => q.phase === 'open')).toHaveLength(5);
+  });
+
+  it('heals a resting adventurer at the hourly rate', () => {
+    const sim = new Simulation({ seed: 42 });
+    const resting = (): Map<number, number> => new Map(
+      sim.snapshot().adventurers.filter(a => a.activity === 'resting').map(a => [a.id, a.hp]),
+    );
+    while (resting().size === 0) sim.step();
+    const before = resting();
+
+    for (let i = 0; i < TICKS_PER_HOUR; i++) sim.step();
+
+    // Whoever is still resting an hour later has not been whole in between.
+    const healed = [...resting()].flatMap(([id, hp]) => (before.has(id) ? [hp - before.get(id)!] : []));
+    expect(healed.length).toBeGreaterThan(0);
+    expect(healed).toEqual(healed.map(() => 10));
   });
 });
 
 describe('chronicle events', () => {
   it('numbers events in the order they are recorded', () => {
-    const sim = new Simulation({ rosterSize: 8, seed: 42 });
-    for (let i = 0; i < 500; i++) sim.step();
+    const sim = new Simulation({ seed: 42 });
+    runDays(sim, 2);
 
     const ids = sim.chronicle.recent(1000).map(event => event.id);
     expect(ids.length).toBeGreaterThan(1);
@@ -49,7 +78,7 @@ describe('chronicle events', () => {
 
 describe('adventurer progression', () => {
   it('seeds a full roster with level-1 adventurers at full HP', () => {
-    const snap = new Simulation({ rosterSize: 8, seed: 3 }).snapshot();
+    const snap = new Simulation({ seed: 3 }).snapshot();
     expect(snap.adventurers).toHaveLength(8);
     for (const a of snap.adventurers) {
       expect(a.level).toBe(1);
@@ -60,117 +89,10 @@ describe('adventurer progression', () => {
   });
 
   it('gains levels deterministically through training', () => {
-    const total = (seed: number): number => {
-      const sim = new Simulation({ rosterSize: 8, seed });
-      for (let i = 0; i < 2000; i++) sim.step();
-      return sim.snapshot().adventurers.reduce((sum, a) => sum + a.level, 0);
-    };
+    const total = (seed: number): number =>
+      runGuild({ seed }, 10).adventurers.reduce((sum, a) => sum + a.level, 0);
     const first = total(11);
     expect(first).toBe(total(11));
     expect(first).toBeGreaterThan(8);
-  });
-});
-
-describe('quest loop', () => {
-  function runGuild(seed: number, ticks: number, rosterSize?: number) {
-    const sim = new Simulation(rosterSize === undefined ? { seed } : { rosterSize, seed });
-    for (let i = 0; i < ticks; i++) sim.step();
-    return sim.snapshot();
-  }
-
-  it('always keeps the quest board topped up', () => {
-    const snap = runGuild(5, 300);
-    const open = snap.quests.filter(q => q.phase === 'open').length;
-    expect(snap.quests.length).toBeGreaterThanOrEqual(open);
-    expect(open).toBeGreaterThan(0);
-  });
-
-  it('completes quests and grows the treasury over time', () => {
-    const snap = runGuild(5, 4000);
-    expect(snap.guild.questsCompleted).toBeGreaterThan(0);
-    expect(snap.guild.gold).toBeGreaterThan(0);
-  });
-
-  it('grows an empty guild through recruitment', () => {
-    const snap = runGuild(5, 3000, 0);
-    expect(snap.guild.rosterSize).toBeGreaterThan(0);
-  });
-
-  it('is deterministic in guild outcomes for a seed', () => {
-    const a = runGuild(21, 3000);
-    const b = runGuild(21, 3000);
-    expect(a.guild).toEqual(b.guild);
-    expect(a.guild).not.toEqual(runGuild(22, 3000).guild);
-  });
-});
-
-describe('economy & gear', () => {
-  function runGuild(seed: number, ticks: number, rosterSize?: number) {
-    const sim = new Simulation(rosterSize === undefined ? { seed } : { rosterSize, seed });
-    for (let i = 0; i < ticks; i++) sim.step();
-    return sim.snapshot();
-  }
-
-  it('opens with an empty shop — every item has to be sourced', () => {
-    const sim = new Simulation({ seed: 5 });
-    expect(sim.snapshot().guild.shopStock).toBe(0);
-  });
-
-  it('stocks the shop only with what adventurers sell on', () => {
-    const snap = runGuild(5, 6000);
-    expect(snap.guild.questsCompleted).toBeGreaterThan(0);
-    expect(snap.guild.shopStock).toBeGreaterThan(0);
-  });
-
-  it('gears adventurers straight from quest loot', () => {
-    const snap = runGuild(5, 6000);
-    const equipped = snap.adventurers.filter(
-      a => a.equipment.weapon ?? a.equipment.armor ?? a.equipment.accessory,
-    );
-    expect(equipped.length).toBeGreaterThan(0);
-  });
-
-  it('grows the guild treasury while gear circulates', () => {
-    const snap = runGuild(5, 6000);
-    expect(snap.guild.gold).toBeGreaterThan(0);
-  });
-
-  it('never lets the treasury go negative buying gear back', () => {
-    const snap = runGuild(5, 6000);
-    expect(snap.guild.gold).toBeGreaterThanOrEqual(0);
-  });
-
-  it('never lets one item be equipped by two adventurers', () => {
-    const snap = runGuild(5, 6000);
-    const ids = snap.adventurers.flatMap(a =>
-      [a.equipment.weapon, a.equipment.armor, a.equipment.accessory].flatMap(item => (item ? [item.id] : [])),
-    );
-    expect(ids.length).toBeGreaterThan(0);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it('reflects gear on an equipped adventurer\'s combat stats', () => {
-    const snap = runGuild(5, 6000);
-    const geared = snap.adventurers.find(a => a.equipment.weapon);
-    if (geared) {
-      const weapon = geared.equipment.weapon;
-      expect(weapon?.mods.attack).toBeGreaterThan(0);
-    }
-  });
-
-  it('is deterministic down to each adventurer\'s equipment', () => {
-    const a = runGuild(7, 3000);
-    const b = runGuild(7, 3000);
-    expect(a.adventurers.map(x => x.equipment)).toEqual(b.adventurers.map(x => x.equipment));
-    expect(a.adventurers.map(x => x.gold)).toEqual(b.adventurers.map(x => x.gold));
-  });
-
-  it('tolerates an empty roster with the economy running', () => {
-    const sim = new Simulation({ rosterSize: 0, seed: 9 });
-    expect(() => {
-      for (let i = 0; i < 50; i++) sim.step();
-    }).not.toThrow();
-    // No adventurers means no quests and no drops, so nothing can be for sale.
-    expect(sim.snapshot().guild.shopStock).toBe(0);
   });
 });

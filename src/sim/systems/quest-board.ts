@@ -1,7 +1,6 @@
 import type { CreatureView } from '../creature.ts';
 import type { SimState, SimSystem } from '../state.ts';
 
-import { SimConfig } from '../config.ts';
 import { creature, setActivity } from '../creature.ts';
 import { chooseParty } from '../quest/party.ts';
 import { rollQuest } from '../quest/quests.ts';
@@ -9,7 +8,7 @@ import { rollQuest } from '../quest/quests.ts';
 /** Tops the board up to its target number of open quests. */
 export const postQuests: SimSystem = (state, ctx) => {
   const open = state.quests.filter(id => state.stores.quest.get(id)?.phase === 'open').length;
-  for (let i = open; i < SimConfig.questBoardTarget; i++) {
+  for (let i = open; i < ctx.config.questBoardTarget; i++) {
     const spec = rollQuest(ctx.rng);
     const id = state.world.spawn({
       name: 'quest',

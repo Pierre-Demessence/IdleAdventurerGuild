@@ -2,7 +2,7 @@ import type { BadgeTone } from '../format.ts';
 import type { ChronicleKind } from '../narrate.ts';
 import { useEffect, useRef } from 'preact/hooks';
 
-import { CHRONICLE_KINDS, chronicleKindLabel, chronicleKindTone, cx, formatNumber } from '../format.ts';
+import { CHRONICLE_KINDS, chronicleKindLabel, chronicleKindTone, cx, formatTime } from '../format.ts';
 import { eventKind, narrate } from '../narrate.ts';
 import { chronicle, chronicleKinds, toggleChronicleKind } from '../state.ts';
 import styles from './chronicle.module.css';
@@ -74,7 +74,7 @@ export function Chronicle() {
           ? events.map(event => (
               <p key={event.id} class={styles.row}>
                 <span aria-hidden="true" class={cx(styles.dot, DOT_CLASS[chronicleKindTone(eventKind(event))])} />
-                <span class={styles.tick}>{formatNumber(event.tick)}</span>
+                <span class={styles.time}>{formatTime(event.tick)}</span>
                 <span class={styles.text}>{narrate(event)}</span>
               </p>
             ))

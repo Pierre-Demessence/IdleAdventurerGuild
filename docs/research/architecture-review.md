@@ -126,7 +126,7 @@ market change stay local.
   ([simulation.test.ts:50-54](../../src/sim/simulation.test.ts#L50-L54)) is a copy of
   the determinism test and cannot fail for the reason it names.
 - "reflects gear on an equipped adventurer's combat stats"
-  ([simulation.test.ts:159-166](../../src/sim/simulation.test.ts#L159-L166)) asserts
+  ([economy.test.ts:66-72](../../src/sim/economy.test.ts#L66-L72)) asserts
   nothing when no adventurer holds a weapon.
 - Most long-run tests assert `> 0` on seed 5, so tuning changes can flip them without a
   bug.

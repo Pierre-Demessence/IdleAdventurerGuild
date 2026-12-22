@@ -14,7 +14,7 @@ const MAX_LOG = 200;
 /** Prefix for remembered window geometry, so a layout reset can find every key. */
 const WINDOW_STORAGE_PREFIX = 'iag.window.';
 
-const sim = new Simulation({ rosterSize: 8, seed: 1 });
+const sim = new Simulation({ seed: 1 });
 const driver = new SimDriver(sim);
 
 export const roster = signal<RosterSnapshot>(sim.snapshot());
@@ -107,7 +107,9 @@ export function startUi(): void {
     chronicle.value = sim.chronicle.recent(MAX_LOG);
   });
   setInterval(() => {
-    roster.value = sim.snapshot();
+    // Nothing changes between two ticks, so a paused guild redraws nothing.
+    if (sim.tick !== roster.value.tick)
+      roster.value = sim.snapshot();
   }, REFRESH_MS);
   driver.start();
 }

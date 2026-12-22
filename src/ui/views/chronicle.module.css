@@ -112,8 +112,10 @@
   background: var(--text-dim);
 }
 
-.tick {
-  flex: 0 0 52px;
+/* Wide enough for `Day 99, 08:00`, so the sentences start on one line. */
+.time {
+  flex: none;
+  min-width: 13ch;
   color: var(--text-dim);
   text-align: right;
   font-variant-numeric: tabular-nums;

@@ -1,17 +1,18 @@
 import type { SimSystem } from '../state.ts';
 
-import { SimConfig } from '../config.ts';
+import { dueThisTick } from '../config.ts';
 import { setActivity } from '../creature.ts';
 
-/** Resting adventurers heal a little each tick and go idle once whole. */
+/** Resting adventurers heal as the hours pass and go idle once whole. */
 export const restAdventurers: SimSystem = (state, ctx) => {
+  const heal = dueThisTick(ctx.config.restHealPerHour, state.tick);
   for (const id of state.roster) {
     if (state.stores.activity.get(id)?.state !== 'resting')
       continue;
     const vitals = state.stores.vitals.get(id);
     if (!vitals)
       continue;
-    vitals.hp = Math.min(vitals.maxHp, vitals.hp + SimConfig.restHealPerTick);
+    vitals.hp = Math.min(vitals.maxHp, vitals.hp + heal);
     state.stores.vitals.set(id, vitals);
     if (vitals.hp >= vitals.maxHp) {
       setActivity(state, id, 'idle');

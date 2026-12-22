@@ -35,19 +35,16 @@ over any other design doc that still assumes a world without positions.
   DOM and I/O globals, and imports of UI libraries, `ui/`, `observers/`, `runtime/`
   and `main.tsx`.
 - **The golden run is the behaviour spec.** `src/sim/golden.test.ts` replays seed 42
-  (5000 ticks) against the committed files in `src/sim/__snapshots__/`. A pure refactor
+  (2 days) against the committed files in `src/sim/__snapshots__/`. A pure refactor
   leaves them byte-identical; a failure means the change is wrong, so never regenerate
   to make it pass. They change only with a deliberate behaviour change: run
   `vitest -u`, review the diff, and say so in the commit message. Run tests from the
   `S:\…` path; from lowercase `s:\…` Vitest loads twice and every suite fails.
-  `golden-seed-42.chronicle.txt` there is the fixed text `src/narrate.test.ts` holds
-  `narrate()` to; `vitest -u` does not rewrite it.
 - **Observers are read-only.** Anything under `src/observers/` (and UI) may read
   state and subscribe to the Chronicle, but must never mutate the simulation.
-- **Ticks are the clock.** One `step()` = one atomic unit of sim time, one in-game
-  hour in today's code (a fight resolves inside a single tick); from S5 an hour
-  takes about 300 ticks. Drivers
-  decide when to call it; the sim never reads wall-clock time.
+- **Ticks are the clock.** One `step()` = one atomic unit of sim time, a tenth of a
+  second at 1×; an in-game hour is `TICKS_PER_HOUR` (300) ticks, and rates are written
+  per hour. Drivers decide when to call it; the sim never reads wall-clock time.
 - **The UI reads only `snapshot.ts` DTOs.** Outside `src/ui/state.ts` (which builds
   the simulation), it never imports `@pierre/ecs` (types included),
   `sim/simulation` or `runtime/`, and imports other sim modules as types only,
@@ -65,7 +62,7 @@ over any other design doc that still assumes a world without positions.
   the `SeededRng` and the Chronicle and holds no game rule; a rule goes in a system.
 - `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
   `quests` id lists, the equipment map, guild gold/stock, `tick`, `nextItemId`),
-  `SimContext` (`rng`, `chronicle`) and `SimSystem = (state, ctx) => void`. New sim
+  `SimContext` (`rng`, `chronicle`, `config`) and `SimSystem = (state, ctx) => void`. New sim
   state is a field here, not a loose field on `Simulation`.
 - `src/sim/creature.ts` — the one place that reads and changes a creature:
   `creature()` returns the readonly `CreatureView`, and `refreshDerived`, `equip`,
@@ -75,7 +72,8 @@ over any other design doc that still assumes a world without positions.
   `recovery`, `economy`, `recruitment`, `training`). `step()` increments `tick`, then
   runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
   part of determinism because they share one RNG.
-- `src/runtime/driver.ts` — real-time `SimDriver` (fixed-tick + speed multiplier).
+- `src/runtime/driver.ts` — real-time `SimDriver` (animation frames into fixed ticks,
+  times the speed).
 - `src/sim/chronicle.ts` — the event log (primary observability surface): the union
   of event types and `Chronicle`, which numbers and keeps them.
 - `src/sim/character/` — archetypes + seams (`deriveCombat`, `xpForLevel`,
@@ -88,8 +86,9 @@ over any other design doc that still assumes a world without positions.
   `SimState`. Every item is sourced: quest loot goes to the party, who keep upgrades
   and sell the rest to the guild, so the shop only ever holds second-hand stock
   (`SimConfig.sellFraction` sets the guild's buy-back price).
-- `src/sim/config.ts` — central tunables (board size, recruitment curve, rest rate,
-  guild buy-back and cut fractions, shop browse chance).
+- `src/sim/config.ts` — the clock (`TICKS_PER_HOUR`, `clockOf`) and the central
+  tunables (starting roster, board size, recruitment curve, rest rate, guild buy-back
+  and cut fractions, shop browse chance), which `SimulationOptions.config` overrides.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.

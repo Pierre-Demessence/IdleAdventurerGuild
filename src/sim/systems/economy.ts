@@ -4,7 +4,7 @@ import type { Item, ItemSpec } from '../economy/items.ts';
 import type { SimContext, SimState, SimSystem } from '../state.ts';
 import { pick } from '@pierre/ecs/modules/rng';
 
-import { SimConfig } from '../config.ts';
+import { TICKS_PER_HOUR } from '../config.ts';
 import { addGold, creature, equip } from '../creature.ts';
 import { rollLoot, sellValue } from '../economy/items.ts';
 import { choosePurchase, shouldKeepLoot } from '../economy/shop.ts';
@@ -15,7 +15,7 @@ function createItem(state: SimState, spec: ItemSpec): Item {
 
 /** The guild buys an item into its second-hand stock, paying from the treasury. */
 function sellToGuild(state: SimState, ctx: SimContext, id: EntityId, item: Item): void {
-  const paid = Math.min(sellValue(item, SimConfig.sellFraction), state.guild.gold);
+  const paid = Math.min(sellValue(item, ctx.config.sellFraction), state.guild.gold);
   state.guild.gold -= paid;
   addGold(state, id, paid);
   state.guild.shopStock.push(item);
@@ -74,10 +74,11 @@ function buyAndEquip(state: SimState, ctx: SimContext, id: EntityId, item: Item)
 export const shopping: SimSystem = (state, ctx) => {
   if (state.guild.shopStock.length === 0)
     return;
+  const chance = ctx.config.shopBrowseChancePerHour / TICKS_PER_HOUR;
   for (const id of state.roster) {
     if (state.stores.activity.get(id)?.state !== 'idle')
       continue;
-    if (ctx.rng() >= SimConfig.shopBrowseChance)
+    if (ctx.rng() >= chance)
       continue;
     const buyer = creature(state, id);
     if (!buyer)

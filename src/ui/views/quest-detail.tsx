@@ -24,7 +24,7 @@ export function QuestDetail({ id }: { readonly id: number }) {
   if (!quest)
     return <p class="empty">That quest has been resolved and left the board.</p>;
 
-  const percentComplete = Math.round(quest.progress * 100);
+  const percentComplete = quest.progress * 100;
 
   return (
     <>
@@ -56,7 +56,7 @@ export function QuestDetail({ id }: { readonly id: number }) {
         max={100}
         tone={quest.phase === 'done' ? 'ok' : 'xp'}
         value={percentComplete}
-        valueText={`${percentComplete}%`}
+        valueText={`${Math.round(percentComplete)}%`}
       />
     </>
   );

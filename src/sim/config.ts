@@ -1,23 +1,58 @@
-/** Central tunables for the simulation. Tweak here, not scattered in systems. */
-export const SimConfig = {
-  /** Idle adventurers to keep on the quest board. */
-  questBoardTarget: 5,
-  /** HP restored per tick to a resting adventurer. */
-  restHealPerTick: 3,
-  /** Chance/tick an idle adventurer trains a little while waiting. */
-  idleTrainChance: 0.25,
+/** A tick is a tenth of a second at 1×, so an in-game hour takes 30 seconds to watch. */
+export const TICKS_PER_HOUR = 300;
+export const HOURS_PER_DAY = 24;
+export const TICKS_PER_DAY = TICKS_PER_HOUR * HOURS_PER_DAY;
 
-  /** Recruitment: chance/tick ∝ (1 − roster/softCap), never above hardCap. */
-  recruitBaseChance: 0.03,
-  rosterSoftCap: 14,
-  rosterHardCap: 20,
+/** The hour of day 1 at tick 0. */
+const OPENING_HOUR = 8;
+
+/** The day (from 1) and the hour of the day (0 to 23) a tick falls in. */
+export function clockOf(tick: number): { day: number; hour: number } {
+  const hours = OPENING_HOUR + Math.floor(tick / TICKS_PER_HOUR);
+  return { day: Math.floor(hours / HOURS_PER_DAY) + 1, hour: hours % HOURS_PER_DAY };
+}
+
+/**
+ * How many whole units of a per-hour rate fall due on this tick, so that a
+ * whole-numbered pool such as HP can grow at any rate.
+ */
+export function dueThisTick(perHour: number, tick: number): number {
+  return Math.floor(tick * perHour / TICKS_PER_HOUR) - Math.floor((tick - 1) * perHour / TICKS_PER_HOUR);
+}
+
+export interface SimTunables {
+  /** Open quests to keep on the quest board. */
+  readonly questBoardTarget: number;
+  /** HP a resting adventurer recovers an hour. */
+  readonly restHealPerHour: number;
+  /** Chance an hour that one of the idle adventurers trains a little while waiting. */
+  readonly idleTrainChancePerHour: number;
+
+  /** Recruitment: the chance an hour ∝ (1 − roster/softCap), never above hardCap. */
+  readonly recruitChancePerHour: number;
+  readonly rosterSoftCap: number;
+  readonly rosterHardCap: number;
   /** Adventurers the guild opens with. */
-  startingRoster: 6,
+  readonly startingRoster: number;
 
   /** Fraction of an item's nominal price the guild pays when buying it back. */
-  sellFraction: 0.5,
+  readonly sellFraction: number;
   /** Fraction of a quest's gold the guild keeps; the rest is split among the party. */
+  readonly guildCutFraction: number;
+  /** Chance an hour that an idle adventurer browses the shop for an upgrade. */
+  readonly shopBrowseChancePerHour: number;
+}
+
+/** Central tunables for the simulation. Tweak here, not scattered in systems. */
+export const SimConfig: SimTunables = {
+  questBoardTarget: 5,
+  restHealPerHour: 10,
+  idleTrainChancePerHour: 0.25,
+  recruitChancePerHour: 0.1,
+  rosterSoftCap: 14,
+  rosterHardCap: 20,
+  startingRoster: 8,
+  sellFraction: 0.5,
   guildCutFraction: 0.4,
-  /** Chance/tick an idle adventurer browses the shop for an upgrade. */
-  shopBrowseChance: 0.35,
-} as const;
+  shopBrowseChancePerHour: 0.35,
+};

@@ -4,7 +4,6 @@ import type { Quest } from '../components/quest.ts';
 import type { EncounterMember } from '../quest/encounter.ts';
 import type { SimContext, SimState, SimSystem } from '../state.ts';
 
-import { SimConfig } from '../config.ts';
 import { addGold, creature, grantXp, partyOf, setActivity } from '../creature.ts';
 import { resolveEncounter } from '../quest/encounter.ts';
 import { distributeLoot } from './economy.ts';
@@ -61,7 +60,7 @@ function completeReturn(state: SimState, ctx: SimContext, questId: EntityId, que
   }
   if (quest.succeeded) {
     // Guild keeps a cut; the party splits the rest into their personal wallets.
-    const guildCut = Math.round(quest.rewardGold * SimConfig.guildCutFraction);
+    const guildCut = Math.round(quest.rewardGold * ctx.config.guildCutFraction);
     const pool = quest.rewardGold - guildCut;
     const share = survivors.length > 0 ? Math.floor(pool / survivors.length) : 0;
     for (const id of survivors) addGold(state, id, share);

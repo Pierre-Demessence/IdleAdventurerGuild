@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5a done (committed); next open item is S5b The new clock.
+Status: S5b done (committed); next open item is S5c Art and credits.
 
 ## Acceptance criteria
 
@@ -233,16 +233,21 @@ Needs you: nothing
 
 ### S5b The new clock
 
-- [ ] Hour and day helpers, rates per hour, quest durations, partial config, AC15.
-- [ ] `SimDriver` on animation frames, tested with a fake frame source (AC14). The
+- [x] Hour and day helpers, rates per hour, quest durations, partial config, AC15.
+- [x] `SimDriver` on animation frames, tested with a fake frame source (AC14). The
   starting roster of 8 moves from `state.ts` to the config.
-- [ ] Golden run over 2 days; delete the old chronicle file. Test runs are given in days,
+- [x] Golden run over 2 days; delete the old chronicle file. Test runs are given in days,
   long enough for the progression, quest and economy tests to keep their assertions.
-- [ ] Quest progress is no longer rounded to 1% in the snapshot, with a test that a bar
+- [x] Quest progress is no longer rounded to 1% in the snapshot, with a test that a bar
   moves by less than 1% between two refreshes at 1× (B1).
 
 Visible after: times read as a day and an hour, and quests take minutes.
 Needs you: nothing
+
+Decided during the run: idle adventurers browse the shop at 0.35 an hour, the same rate
+per hour as before, like idle training. With little idle time until S5f this gives about
+40% of the purchases a 0.35 chance on every tick would (the alternative), until S5h moves
+buying to the counter; change `shopBrowseChancePerHour` in `src/sim/config.ts`.
 
 ### S5c Art and credits
 

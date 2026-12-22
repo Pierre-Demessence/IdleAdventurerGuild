@@ -2,6 +2,8 @@ import type { RandomFn } from '@pierre/ecs/modules/rng';
 
 import { pick, randomInt } from '@pierre/ecs/modules/rng';
 
+import { TICKS_PER_HOUR } from '../config.ts';
+
 export type QuestType = 'clearDungeon' | 'escort' | 'gather' | 'huntBounty' | 'retrieve';
 
 export type QuestPhase = 'done' | 'open' | 'outbound' | 'returning';
@@ -35,7 +37,8 @@ export function rollQuest(rand: RandomFn): QuestSpec {
     rewardGold: Math.round(tier * 25 * (0.8 + rand() * 0.5)),
     rewardXp: Math.round(tier * 40 * (0.8 + rand() * 0.5)),
     tier,
-    travelTicks: 20 + tier * 10 + randomInt(20, rand),
+    // One leg: an hour, plus 0.8 of an hour per tier, plus up to an hour of chance.
+    travelTicks: Math.round((1 + 0.8 * tier) * TICKS_PER_HOUR) + randomInt(TICKS_PER_HOUR, rand),
     type,
   };
 }

@@ -4,6 +4,8 @@ import type { EquipSlot, ItemMods } from '../sim/economy/items.ts';
 import type { QuestPhase, QuestType } from '../sim/quest/quests.ts';
 import type { ChronicleKind } from './narrate.ts';
 
+import { clockOf } from '../sim/config.ts';
+
 /**
  * Display labels live here, not in `src/sim/`: the sim holds data, and its words
  * are the UI's.
@@ -22,6 +24,12 @@ export function cx(...parts: (false | string | undefined)[]): string {
 /** Thousands-separated whole number, so digit grouping stays consistent. */
 export function formatNumber(value: number): string {
   return value.toLocaleString();
+}
+
+/** A tick on the guild's clock, to the hour: `Day 1, 08:00`. */
+export function formatTime(tick: number): string {
+  const { day, hour } = clockOf(tick);
+  return `Day ${formatNumber(day)}, ${String(hour).padStart(2, '0')}:00`;
 }
 
 const ARCHETYPE_LABELS: Record<Archetype, string> = {
@@ -106,11 +114,14 @@ export function modSummary(mods: ItemMods): string {
   return parts.length > 0 ? parts.join(' · ') : 'no bonuses';
 }
 
-/** Whole-percent fill for a meter, clamped to `0..100`. */
+/**
+ * Fill of a meter in percent, clamped to `0..100`. Not rounded, so a slow bar
+ * moves smoothly; round it to print it.
+ */
 export function percent(value: number, max: number): number {
   if (!Number.isFinite(value) || !Number.isFinite(max) || max <= 0)
     return 0;
-  return Math.max(0, Math.min(100, Math.round((value / max) * 100)));
+  return Math.max(0, Math.min(100, (value / max) * 100));
 }
 
 export type MeterTone = 'crit' | 'ok' | 'warn' | 'xp';

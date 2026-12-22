@@ -38,7 +38,7 @@ function Meter({ decorative, label, max, tone = 'ok', value }: MeterProps) {
       aria-label={label}
       aria-valuemax={max}
       aria-valuemin={0}
-      aria-valuenow={value}
+      aria-valuenow={Math.round(value)}
       class={styles.meter}
       role="progressbar"
     >
@@ -65,7 +65,7 @@ export function MeterLine({ decorative, label, max, tone, value, valueText }: Me
         <span class={styles.lineLabel}>{label}</span>
         <span class={styles.lineValue}>{valueText ?? `${formatNumber(value)} / ${formatNumber(max)}`}</span>
       </span>
-      <Meter decorative={decorative} label={`${label}: ${value} of ${max}`} max={max} tone={tone} value={value} />
+      <Meter decorative={decorative} label={`${label}: ${Math.round(value)} of ${max}`} max={max} tone={tone} value={value} />
     </span>
   );
 }
