@@ -47,6 +47,8 @@ guild has earned the reputation to be trusted with them.
 - **Parties are matched by strength.** The guild fields its strongest suitable members
   for the danger. Adventurers gathering their own parties, by personality, friendship
   and rank, is designed in [parties.md](parties.md).
+- **A third of the roster stays home.** Without this rule the guild stands empty for
+  hours at a time, and an empty guild gives nothing to watch.
 
 ## Where it's headed
 
