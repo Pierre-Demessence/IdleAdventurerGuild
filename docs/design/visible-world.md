@@ -103,7 +103,8 @@ Between two ideas of equal interest, the one that is cheaper to show goes first.
   guild has seen are dark.
 - **The map is a grid; the walking is smooth.** Characters occupy tiles, which makes
   chairs, doors, paths, reach and sight simple to decide, and they glide from one tile
-  to the next instead of hopping.
+  to the next instead of hopping. A tile holds one character. Steps go in eight
+  directions, but never cut the corner of a table or a door frame.
 
 ## Time is watchable
 
@@ -169,6 +170,11 @@ stakes stand; the parts listed here give way to this doc. Each is reworked when 
 - **The cost of showing an idea is part of its priority.**
 - **One continuous map with shortened distances,** a separate map per dungeon floor, and
   no difference between on screen and off.
+- **Small pixel characters on a pixel-art map,** seen from above with their front, back
+  and sides drawn. Sitting, drinking and turning away read at a glance. Round portrait
+  tokens would be cheaper, one picture per monster, but a token can only slide, tilt and
+  point. The price is that each new body shape (a wolf, a spider) needs its own walking
+  and fighting drawings, which counts in what it costs to show.
 - **A grid underneath, smooth movement on top.** Free movement would need its own
   answers for crowding, chairs, doors and reach, and would look nearly the same.
 - **A tick is a tenth of a second and a day about twelve minutes** at normal speed.
@@ -177,10 +183,7 @@ stakes stand; the parts listed here give way to this doc. Each is reworked when 
 
 ## Open questions
 
-- **The look:** round portrait tokens as on a tabletop, or small pixel characters.
-  Tokens are far cheaper, since a new monster is one picture with no walking or
-  fighting frames; pixel characters sit, lie down and swing more convincingly. To be
-  chosen by comparing both in motion.
+- **Where the drawings come from:** made in code, a ready-made art pack, or an artist.
 - **The calendar:** how many days make a year. At twelve minutes a day, a year of 365
   would take three days of watching, so careers, fading fame and the storyteller's
   crises need a much shorter one.
