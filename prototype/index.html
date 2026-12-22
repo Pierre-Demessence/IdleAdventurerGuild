@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S5 prototype: tokens or pixels</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column; background: #15111a; color: #eee6d8;
+      font: 14px/1.4 system-ui, 'Segoe UI', sans-serif; overflow: hidden;
+    }
+    header { display: flex; align-items: center; gap: 18px; padding: 8px 14px; background: #221b28; border-bottom: 1px solid #3a2f42; }
+    .switch { display: flex; border: 1px solid #57485f; border-radius: 8px; overflow: hidden; }
+    .switch label { cursor: pointer; }
+    .switch input { position: absolute; opacity: 0; }
+    .switch span { display: block; padding: 6px 14px; }
+    .switch input:checked + span { background: #e2b45a; color: #241a10; font-weight: 600; }
+    .switch input:focus-visible + span { outline: 2px solid #fff; outline-offset: -3px; }
+    button { padding: 7px 16px; border: 0; border-radius: 8px; background: #d5532b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #e8683d; }
+    button:disabled { background: #5b4038; color: #b7a49b; cursor: default; }
+    .check { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .hint { margin-left: auto; color: #a597a8; }
+    #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; }
+    #stage.dragging { cursor: grabbing; }
+    #tip {
+      position: absolute; display: none; padding: 5px 10px; border-radius: 6px; background: rgba(20, 14, 24, .92);
+      pointer-events: none; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2;
+    }
+    #tip b { color: #f3cf7e; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="switch" role="radiogroup" aria-label="Look">
+      <label><input type="radio" name="look" value="token" checked /><span>Round tokens</span></label>
+      <label><input type="radio" name="look" value="pixel" /><span>Pixel characters</span></label>
+    </div>
+    <button id="fireball" type="button">Throw a fireball</button>
+    <label class="check"><input id="grid" type="checkbox" /> Show the grid</label>
+    <span class="hint">Scroll to zoom, drag to move, point at someone to see who it is</span>
+  </header>
+  <div id="stage">
+    <div id="tip"></div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+
+</html>
