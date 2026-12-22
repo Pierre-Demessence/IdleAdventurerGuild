@@ -16,12 +16,12 @@ import { AnimationFrameTickSource, FixedAccumulatorTickSource } from '@pierre/ec
 import { PositionDef, RotationDef, ScaleDef, VelocityDef } from '@pierre/ecs/modules/transform';
 import { createViewport } from '@pierre/ecs/modules/viewport';
 
+import floorCredits from '../src/scene/art/sources/CREDITS-floors.txt?raw';
+import tavernCredits from '../src/scene/art/sources/CREDITS-tavern.txt?raw';
+import terrainCredits from '../src/scene/art/sources/CREDITS-terrain.txt?raw';
+import wallCredits from '../src/scene/art/sources/CREDITS-walls.txt?raw';
 import { art, ART_SCALE, loadArt, noise } from './art-lpc.ts';
 import characterCredits from './assets/CREDITS-characters.md?raw';
-import floorCredits from './assets/packs/CREDITS-floors.txt?raw';
-import tavernCredits from './assets/packs/CREDITS-tavern.txt?raw';
-import terrainCredits from './assets/packs/CREDITS-terrain.txt?raw';
-import wallCredits from './assets/packs/CREDITS-walls.txt?raw';
 import packCredits from './assets/packs/CREDITS.md?raw';
 import { BOTTOM, ground, H, isFloor, isSeat, PROPS, TOP, W, World } from './world.ts';
 

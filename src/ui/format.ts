@@ -32,6 +32,11 @@ export function formatTime(tick: number): string {
   return `Day ${formatNumber(day)}, ${String(hour).padStart(2, '0')}:00`;
 }
 
+/** What a credit's source link shows: an OpenGameArt page by its name, any other address without its scheme. */
+export function sourceLabel(url: string): string {
+  return url.replace(/^https?:\/\/(opengameart\.org\/content\/(?=.))?/, '');
+}
+
 const ARCHETYPE_LABELS: Record<Archetype, string> = {
   cleric: 'Cleric',
   mage: 'Mage',

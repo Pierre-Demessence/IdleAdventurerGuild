@@ -1,0 +1,57 @@
+.section + .section {
+  margin-top: 20px;
+}
+
+/* Entries wrap into as many columns as the work area allows, like the quest board. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 9px;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.changes {
+  color: var(--text-dim);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+  margin-top: 2px;
+}
+
+.links dt {
+  color: var(--text-dim);
+}
+
+.links dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+}
+
+.links a {
+  color: var(--accent);
+}

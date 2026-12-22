@@ -3,7 +3,7 @@
 From the Universal LPC Spritesheet Character Generator:
 https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-Changes: recoloured and stacked into one sheet per character by `compose.py`.
+Changes: recoloured and stacked into one sheet per character.
 The sheets are shared under CC-BY-SA 3.0.
 
 ## arms/armour/plate/thin

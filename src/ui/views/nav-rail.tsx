@@ -8,6 +8,7 @@ const VIEWS: readonly { id: ViewId; label: string }[] = [
   { id: 'roster', label: 'Roster' },
   { id: 'quests', label: 'Quests' },
   { id: 'market', label: 'Market' },
+  { id: 'credits', label: 'Credits' },
 ];
 
 export function NavRail() {

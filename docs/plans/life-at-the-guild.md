@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5b done (committed); next open item is S5c Art and credits.
+Status: S5c done (committed); next open item is S5d The picture, standing still.
 
 ## Acceptance criteria
 
@@ -251,14 +251,27 @@ buying to the counter; change `shopBrowseChancePerHour` in `src/sim/config.ts`.
 
 ### S5c Art and credits
 
-- [ ] Move the packs and the author lists; the prototype imports them from there. It
+- [x] Move the packs and the author lists; the prototype imports them from there. It
   keeps its own character sheets until S5k, since the new composer no longer makes them.
-- [ ] Move and extend the composer; compose the looks and the staff.
-- [ ] `credits.json`, AC17, and the Credits view in the rail (AC16). The README's line on
+- [x] Move and extend the composer; compose the looks and the staff.
+- [x] `credits.json`, AC17, and the Credits view in the rail (AC16). The README's line on
   the art, and the screenshot line in `AGENTS.md`.
 
 Visible after: "Credits" in the navigation lists everyone whose art the game uses.
 Needs you: nothing
+
+Decided during the run: the phone bug B46 (stacked panels cut off with no way to scroll)
+is fixed here rather than left for S5e, because it hid every credit but the first on a
+phone (AC16). Every stacked panel now takes its full height, and one just opened is
+scrolled into view since it would otherwise land below the screen. To go back, remove
+`grid-auto-rows` from `.work` in `src/ui/styles/shell.css` and `useScrollToOpened` from
+`src/ui/app.tsx`.
+
+Decided during the run: the tavern keeper wears white overalls instead of the prototype's
+full apron, because the generator has no sitting frames for any apron and the composer
+stops on a layer that lacks a pose. The alternative is that apron, left off her sitting
+frames. To switch, change the `keeper` entry of `STAFF` in `tools/compose-characters.py`,
+let the composer accept that missing pose, and run it again.
 
 ### S5d The picture, standing still
 

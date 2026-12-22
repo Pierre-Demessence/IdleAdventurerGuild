@@ -11,9 +11,12 @@ sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
 - `npm test` — vitest (determinism + progression + headless checks).
 - `npm run lint` — eslint (@antfu config).
 - `npm run build` — `tsc --noEmit && vite build`.
+- `python -I tools/compose-characters.py <cache folder>` — rebuilds the character
+  sheets and their entries in `credits.json` (needs Pillow).
 
-The user owns the dev server and playtesting/E2E on this project: verification is
-lint + build + tests, not browser runs.
+The user owns playtesting/E2E on this project: verification is lint + build + tests.
+Headless screenshots of the dev server are allowed, to check how the game looks;
+playing it stays the user's.
 
 ## Design rule
 
@@ -92,6 +95,12 @@ over any other design doc that still assumes a world without positions.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
+- `src/scene/art/` — the art, under its own licences: pack images (`packs/`), their
+  authors' lists (`sources/`, never edited), composed character sheets
+  (`characters/`) and `credits.json`, the one source of the Credits view. Every
+  image needs an entry there, or the tests fail; the composer
+  (`tools/compose-characters.py`) rewrites its `characters` list, so edit that in
+  the script.
 
 ## UI (`src/ui/`)
 
@@ -103,7 +112,7 @@ over any other design doc that still assumes a world without positions.
   `primitives/` holds generic building blocks (Badge, Meter/MeterLine, Panel,
   SectionTitle, StatGrid), re-exported from `primitives/index.ts`. `views/` holds one
   file per region: `guild-header`, `nav-rail`, `roster`, `quest-board`, `market`,
-  `adventurer-sheet`, `quest-detail`, `chronicle`.
+  `adventurer-sheet`, `quest-detail`, `chronicle`, `credits`.
 - **A piece is born inside the view that needs it**, and moves up to `primitives/`
   only once it stops knowing about the domain. `primitives/` must never import from
   `views/`.

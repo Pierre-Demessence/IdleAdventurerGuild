@@ -1,4 +1,5 @@
 import { Window, WindowLayer } from '@pierre/winkit';
+import { useEffect, useRef } from 'preact/hooks';
 
 import { questTypeLabel } from './format.ts';
 import { Panel } from './primitives/index.ts';
@@ -6,6 +7,7 @@ import { activeView, chronicleOpen, closeQuest, closeSheet, layoutEpoch, openQue
 import { useIsNarrow } from './use-media-query.ts';
 import { AdventurerSheet } from './views/adventurer-sheet.tsx';
 import { Chronicle } from './views/chronicle.tsx';
+import { CreditsView } from './views/credits.tsx';
 import { GuildHeader } from './views/guild-header.tsx';
 import { MarketView } from './views/market.tsx';
 import { NavRail } from './views/nav-rail.tsx';
@@ -35,7 +37,24 @@ function ActiveView() {
     return <QuestBoard />;
   if (activeView.value === 'market')
     return <MarketView />;
+  if (activeView.value === 'credits')
+    return <CreditsView />;
   return <Roster />;
+}
+
+/**
+ * A narrow screen docks a panel under the whole active view, out of sight, so one
+ * that has just been opened is scrolled to. Those open at start stay put, and a
+ * floating window has no element with such an id.
+ */
+function useScrollToOpened(open: readonly string[]): void {
+  const before = useRef(open);
+  useEffect(() => {
+    const opened = open.find(id => !before.current.includes(id));
+    before.current = open;
+    if (opened)
+      document.getElementById(opened)?.scrollIntoView();
+  });
 }
 
 export function App() {
@@ -48,6 +67,12 @@ export function App() {
   const sheetTitle = (id: number): string => adventurers.find(a => a.id === id)?.name ?? 'Adventurer';
   const questTitle = (id: number): string =>
     questTypeLabel(board.find(q => q.id === id)?.type ?? 'huntBounty');
+
+  useScrollToOpened([
+    ...sheets.map(id => `sheet-${id}`),
+    ...quests.map(id => `quest-${id}`),
+    ...(chronicleOpen.value ? ['chronicle'] : []),
+  ]);
 
   return (
     <div class="app">
@@ -65,12 +90,12 @@ export function App() {
            * that opened the panel.
            */}
           {narrow && sheets.map(id => (
-            <Panel key={`sheet-${id}`} title={sheetTitle(id)}>
+            <Panel key={`sheet-${id}`} id={`sheet-${id}`} title={sheetTitle(id)}>
               <AdventurerSheet id={id} />
             </Panel>
           ))}
           {narrow && quests.map(id => (
-            <Panel key={`quest-${id}`} title={questTitle(id)}>
+            <Panel key={`quest-${id}`} id={`quest-${id}`} title={questTitle(id)}>
               <QuestDetail id={id} />
             </Panel>
           ))}
@@ -79,7 +104,7 @@ export function App() {
             * pushed below the fold by the log's height.
             */}
           {narrow && chronicleOpen.value && (
-            <Panel title="Chronicle">
+            <Panel id="chronicle" title="Chronicle">
               <Chronicle />
             </Panel>
           )}

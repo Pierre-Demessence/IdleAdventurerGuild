@@ -1,17 +1,17 @@
-/** PROTOTYPE: cuts every picture on the page out of the open LPC art in `assets/` (see the credits there). */
+/** PROTOTYPE: cuts every picture on the page out of open LPC art: the packs in `src/scene/art/` and the sheets in `assets/`. */
 import type { Dir } from './world.ts';
 
-import papers from './assets/packs/board-items.png';
-import board from './assets/packs/board.png';
-import explosion from './assets/packs/explosion.png';
-import floors from './assets/packs/floors.png';
-import house from './assets/packs/house-inside.png';
-import shelf from './assets/packs/shelf.png';
-import cooking from './assets/packs/tavern-cooking.png';
-import deco from './assets/packs/tavern-deco.png';
-import furniture from './assets/packs/tavern-furniture.png';
-import terrain from './assets/packs/terrain-v7.png';
-import walls from './assets/packs/walls.png';
+import papers from '../src/scene/art/packs/board-items.png';
+import board from '../src/scene/art/packs/board.png';
+import explosion from '../src/scene/art/packs/explosion.png';
+import floors from '../src/scene/art/packs/floors.png';
+import house from '../src/scene/art/packs/house-inside.png';
+import shelf from '../src/scene/art/packs/shelf.png';
+import cooking from '../src/scene/art/packs/tavern-cooking.png';
+import deco from '../src/scene/art/packs/tavern-deco.png';
+import furniture from '../src/scene/art/packs/tavern-furniture.png';
+import terrain from '../src/scene/art/packs/terrain-v7.png';
+import walls from '../src/scene/art/packs/walls.png';
 import { BOTTOM, ground, TOP, W } from './world.ts';
 
 export type Canvas = HTMLCanvasElement;

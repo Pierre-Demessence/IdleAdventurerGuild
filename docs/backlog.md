@@ -8,7 +8,7 @@ Each idea carries its slice tag, or, while unscheduled, what it costs to show, w
 weighs in its priority: `easy`, `new piece`, `costly` or `panel`, defined in
 [design/visible-world.md](design/visible-world.md).
 
-Next ID: B47
+Next ID: B48
 
 ## Bugs & balance
 
@@ -17,7 +17,7 @@ Next ID: B47
 - B3 The second-hand shelf grows without bound: only purchases remove stock, so once the roster is kitted out it piles up (seed 7: 300 items after 60 days). A cap would break provenance; the fix is a priced market (see [design/economy.md](design/economy.md)) — `sellToGuild` in `src/sim/systems/economy.ts`.
 - B4 Long-run loot tuning: with no conjured stock, the shop depends entirely on quest success rate and `rollLoot`'s 50% drop chance — `src/sim/economy/items.ts`, `src/sim/config.ts`.
 - B45 Most quests fail: 13 to 23% succeed over 5000 ticks (seeds 1, 2, 3, 42). Likely cause: `chooseParty` also sends a party that is too weak for the quest once it has the minimum number of members — `src/sim/quest/party.ts`, `resolveEncounter` in `src/sim/quest/encounter.ts`.
-- B46 `[S5]` On a phone, stacked panels are squeezed to the screen's height and their content is cut off with no way to scroll to it: with the quest board and the chronicle open at 390 × 844, the board shows 245 of its 780 px — `.work` in `src/ui/styles/shell.css`, `.panel` in `src/ui/primitives/panel.module.css`.
+- B47 `[S5]` After the browser is narrowed to a phone's width and widened again, the chronicle window comes back over the nav rail, its position saved at the left edge (seen once in a headless run; likely winkit moving the window on screen before it unmounts) — `App` in `src/ui/app.tsx`.
 
 ## Tests & tech debt
 

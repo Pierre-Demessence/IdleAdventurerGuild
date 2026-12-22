@@ -36,3 +36,9 @@ npm test         # headless determinism tests
 Built on the sibling `@pierre/ecs` engine. The game design lives in
 [docs/design/](docs/design/index.md), the build order in
 [docs/roadmap.md](docs/roadmap.md), and agent conventions in [AGENTS.md](AGENTS.md).
+
+## Art licences
+
+The art is other people's work, under its own licences. **Credits** in the game
+lists every author and licence, from
+[src/scene/art/credits.json](src/scene/art/credits.json).

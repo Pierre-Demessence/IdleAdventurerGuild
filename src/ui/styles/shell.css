@@ -85,6 +85,8 @@
 
   .work {
     grid-template-rows: none;
+    /* Without it the rows shrink to fit the screen and the panels clip their content. */
+    grid-auto-rows: max-content;
     align-content: start;
     gap: var(--gap);
     overflow-y: auto;
