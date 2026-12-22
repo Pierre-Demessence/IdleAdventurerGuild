@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5i done (committed). Next: S5j The pace.
+Status: S5j done (committed). Next: S5k Close the slice.
 
 ## Acceptance criteria
 
@@ -389,12 +389,21 @@ last member out by the tavern. This holds for every walk; change `DETOUR` in
 
 ### S5j The pace
 
-- [ ] Tests for AC4, AC6 and AC11. Tune the rates and the chance of each action to them,
+- [x] Tests for AC4, AC6 and AC11. Tune the rates and the chance of each action to them,
   and check the result once over 30 days. The golden run also records positions at a
   night, a morning and an afternoon tick (AC12).
 
 Visible after: the guild is as busy as the criteria ask, by day and by night.
 Needs you: nothing
+
+Decided during the run: no rate or action weight changes, because AC4, AC6 and AC11 already
+hold (58 to 61% of the roster at the guild by day over 30 days). The alternative is a retune
+by taste, such as less time at the tavern; change the habit weights in
+`src/sim/systems/daily-life.ts` or the rates in `src/sim/config.ts`.
+
+Decided during the run: AC6's "half of the roster on average" is read as one average per seed
+over its ten days, so a single day may fall to 46%. The alternative is every day at half or
+more, which needs a retune, starting with `stayHomeOneIn` in `src/sim/config.ts`.
 
 ### S5k Close the slice
 

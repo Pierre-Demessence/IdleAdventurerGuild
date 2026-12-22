@@ -1,14 +1,14 @@
 // Long runs that watch every tick, in a file of their own so they run in parallel.
 import type { ChronicleEvent } from './chronicle.ts';
-import type { Furniture, FurnitureUse } from './place/guild-map.ts';
 import type { Action } from './place/plan.ts';
 import type { ActorSnapshot } from './snapshot.ts';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { clockOf, TICKS_PER_DAY, TICKS_PER_HOUR } from './config.ts';
-import { FURNITURE, groundAt, isBlocked, MAP_WIDTH } from './place/guild-map.ts';
+import { groundAt, isBlocked, MAP_WIDTH } from './place/guild-map.ts';
 import { Simulation } from './simulation.ts';
+import { at, PLACES, seatedIn } from './test-runs.ts';
 
 const SEEDS = [1, 2, 3, 5, 42];
 const DAYS = 2;
@@ -17,34 +17,9 @@ const SETTLED = 30;
 /** Longer than the last of a party waits on their way in before stepping onto the road. */
 const FILED_IN = 100;
 
-function at(use: FurnitureUse, { x, y }: ActorSnapshot): Furniture | undefined {
-  return FURNITURE.find(item => item.use === use && item.x === x && item.y === y);
-}
-
-const seatedIn = (actor: ActorSnapshot): boolean => actor.pose === 'sit' || actor.pose === 'drink';
 const atEdge = ({ x }: ActorSnapshot): boolean => x === MAP_WIDTH - 1;
 const inHallDoor = ({ x, y }: ActorSnapshot): boolean => groundAt(x, y) === 'door' && groundAt(x, y - 1) === 'hall';
 const isComingIn = ({ action }: ActorSnapshot): boolean => action === 'arriving' || action === 'comingHome';
-
-/** Where each action is done, and how it looks there. */
-const PLACES: Record<Exclude<Action, 'lookingAround'>, (actor: ActorSnapshot) => boolean> = {
-  browsing: actor => !!at('shopSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
-  joiningParty: actor => !!at('meetingSpot', actor) && actor.pose === 'stand',
-  // Ways to go: nobody stays put on one.
-  arriving: () => false,
-  comingHome: () => false,
-  goingHome: () => false,
-  goingToBed: () => false,
-  settingOut: () => false,
-  sleeping: actor => !!at('bed', actor) && actor.pose === 'sleep',
-  tendingShop: actor => actor.staff === 'shopkeeper' && !!at('serveSpot', actor) && groundAt(actor.x, actor.y) === 'shop' && actor.pose === 'stand',
-  drinking: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'tavern' && seatedIn(actor) && actor.held === 'mug',
-  ordering: actor => !!at('barSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
-  readingBoard: actor => !!at('boardSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
-  sitting: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'hall' && actor.pose === 'sit',
-  takingAir: actor => !!at('airSpot', actor) && actor.pose === 'stand',
-  tendingBar: actor => actor.staff === 'keeper' && !!at('serveSpot', actor) && groundAt(actor.x, actor.y) === 'tavern' && actor.pose === 'stand',
-};
 
 interface Run {
   /** Those seen to come in off the road, and to walk off the map. */
