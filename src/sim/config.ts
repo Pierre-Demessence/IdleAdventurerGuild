@@ -14,6 +14,11 @@ export function clockOf(tick: number): { day: number; hour: number } {
   return { day: Math.floor(hours / HOURS_PER_DAY) + 1, hour: hours % HOURS_PER_DAY };
 }
 
+/** The hour of the day a tick falls in, with the part of it gone by: 8.5 is 08:30. */
+export function hourAt(tick: number): number {
+  return clockOf(tick).hour + (tick % TICKS_PER_HOUR) / TICKS_PER_HOUR;
+}
+
 /**
  * How many whole units of a per-hour rate fall due on this tick, so that a
  * whole-numbered pool such as HP can grow at any rate.
@@ -41,8 +46,6 @@ export interface SimTunables {
   readonly sellFraction: number;
   /** Fraction of a quest's gold the guild keeps; the rest is split among the party. */
   readonly guildCutFraction: number;
-  /** Chance an hour that an idle adventurer browses the shop for an upgrade. */
-  readonly shopBrowseChancePerHour: number;
 
   /** Parties set out from this hour of the day, and no longer from `departUntilHour`. */
   readonly departFromHour: number;
@@ -64,7 +67,6 @@ export const SimConfig: SimTunables = {
   startingRoster: 8,
   sellFraction: 0.5,
   guildCutFraction: 0.4,
-  shopBrowseChancePerHour: 0.35,
   departFromHour: 7,
   departUntilHour: 15,
   restedAfterHours: 6,

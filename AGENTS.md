@@ -69,8 +69,8 @@ over any other design doc that still assumes a world without positions.
   `scene()` (the bodies the map draws). It owns the `SeededRng` and the Chronicle and
   holds no game rule; a rule goes in a system.
 - `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
-  `quests` id lists, the equipment, plans, came-home and staff maps, guild gold/stock,
-  `tick`, `nextItemId`),
+  `quests` id lists, the equipment, plans, nights, came-home and staff maps, guild
+  gold/stock, `tick`, `nextItemId`),
   `SimContext` (`rng`, `chronicle`, `config`) and `SimSystem = (state, ctx) => void`. New sim
   state is a field here, not a loose field on `Simulation`.
 - `src/sim/creature.ts` — the one place that reads and changes a creature:
@@ -78,9 +78,10 @@ over any other design doc that still assumes a world without positions.
   `grantXp`, `addGold`, `setActivity` write. Only `refreshDerived` writes the cached
   `Vitals.maxHp` and only `equip` writes an equipment slot.
 - `src/sim/systems/` — one file per phase of a tick (`quest-board`, `expeditions`,
-  `recovery`, `economy`, `recruitment`, `training`, `staff`, `daily-life`). `step()` increments
-  `tick`, then runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
-  part of determinism because they share one RNG.
+  `recovery`, `recruitment`, `training`, `staff`, `daily-life`), and `economy`, what
+  changes hands. `step()` increments `tick`, then runs the systems in the order
+  `SYSTEMS` lists them in `simulation.ts`; the order is part of determinism because
+  they share one RNG.
 - `src/runtime/driver.ts` — real-time `SimDriver` (animation frames into fixed ticks,
   times the speed).
 - `src/sim/chronicle.ts` — the event log (primary observability surface): the union
@@ -98,7 +99,7 @@ over any other design doc that still assumes a world without positions.
   (`SimConfig.sellFraction` sets the guild's buy-back price).
 - `src/sim/config.ts` — the clock (`TICKS_PER_HOUR`, `clockOf`) and the central
   tunables (starting roster, board size, recruitment curve, rest rate, guild buy-back
-  and cut fractions, shop browse chance), which `SimulationOptions.config` overrides.
+  and cut fractions), which `SimulationOptions.config` overrides.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
   vitals, activity, assignment, quest, wallet, body).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.

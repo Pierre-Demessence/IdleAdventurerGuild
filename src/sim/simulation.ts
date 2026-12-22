@@ -17,12 +17,11 @@ import { SimConfig } from './config.ts';
 import { creature, partyOf } from './creature.ts';
 import { createSimState } from './state.ts';
 import { liveAtGuild } from './systems/daily-life.ts';
-import { shopping } from './systems/economy.ts';
 import { advanceExpeditions } from './systems/expeditions.ts';
 import { cleanupQuests, postQuests } from './systems/quest-board.ts';
 import { restAdventurers } from './systems/recovery.ts';
 import { recruit, seedRoster } from './systems/recruitment.ts';
-import { openBar, tendBar } from './systems/staff.ts';
+import { openGuild, tendCounters } from './systems/staff.ts';
 import { trainIdle } from './systems/training.ts';
 
 export interface SimulationOptions {
@@ -41,12 +40,11 @@ export interface SimulationOptions {
 const SYSTEMS: readonly SimSystem[] = [
   postQuests,
   // Before the others, so that whoever waits at the bar is served the tick she gets there.
-  tendBar,
+  tendCounters,
   liveAtGuild,
   advanceExpeditions,
   cleanupQuests,
   restAdventurers,
-  shopping,
   recruit,
   trainIdle,
 ];
@@ -68,8 +66,8 @@ export class Simulation {
     this.rng = makeSeededRng(options.seed);
     const config = { ...SimConfig, ...options.config };
     this.ctx = { chronicle: this.chronicle, config, rng: this.rng };
-    // First, or nobody could be found with a drink when the game opens.
-    openBar(this.state, this.ctx);
+    // First, or nobody could be found with a drink or in the shop when the game opens.
+    openGuild(this.state, this.ctx);
     seedRoster(this.state, this.ctx, options.rosterSize ?? config.startingRoster);
   }
 

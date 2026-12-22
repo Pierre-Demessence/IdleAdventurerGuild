@@ -1,45 +1,36 @@
-{"id":2,"tick":41,"type":"partyDeparted","members":[1,4,2],"quest":9,"questType":"clearDungeon","tier":2}
-{"id":3,"tick":233,"type":"partyDeparted","members":[3,7],"quest":10,"questType":"retrieve","tier":4}
-{"id":4,"tick":1041,"type":"encounterResolved","quest":9,"success":false}
-{"id":5,"tick":1638,"type":"adventurerFell","adventurer":7,"name":"Finn the Ember"}
-{"id":6,"tick":1638,"type":"encounterResolved","quest":10,"success":false}
-{"id":7,"tick":2042,"type":"partyReturned","quest":9,"questType":"clearDungeon","rewardGold":49,"success":false}
-{"id":8,"tick":2400,"type":"adventurerRecovered","adventurer":4,"name":"Rook the Ember"}
-{"id":9,"tick":2490,"type":"adventurerRecovered","adventurer":1,"name":"Rook the Quick"}
-{"id":10,"tick":2610,"type":"adventurerRecovered","adventurer":2,"name":"Kara the Ironclad"}
-{"id":11,"tick":3044,"type":"adventurerLevelled","adventurer":3,"level":2,"name":"Wren the Lucky"}
-{"id":12,"tick":3044,"type":"partyReturned","quest":10,"questType":"retrieve","rewardGold":90,"success":false}
-{"id":13,"tick":4500,"type":"adventurerRecovered","adventurer":3,"name":"Wren the Lucky"}
-{"id":14,"tick":5884,"type":"adventurerJoined","adventurer":4194314,"name":"Cael the Ironclad"}
-{"id":15,"tick":7147,"type":"partyDeparted","members":[1,3],"quest":11,"questType":"clearDungeon","tier":1}
-{"id":16,"tick":7425,"type":"partyDeparted","members":[4,2],"quest":12,"questType":"clearDungeon","tier":2}
-{"id":17,"tick":7515,"type":"partyDeparted","members":[6],"quest":13,"questType":"clearDungeon","tier":1}
-{"id":18,"tick":7768,"type":"encounterResolved","quest":11,"success":true}
-{"id":19,"tick":8184,"type":"encounterResolved","quest":13,"success":false}
-{"id":20,"tick":8390,"type":"adventurerLevelled","adventurer":1,"level":2,"name":"Rook the Quick"}
-{"id":21,"tick":8390,"type":"partyReturned","quest":11,"questType":"clearDungeon","rewardGold":29,"success":true}
-{"id":22,"tick":8490,"type":"adventurerRecovered","adventurer":3,"name":"Wren the Lucky"}
-{"id":23,"tick":8500,"type":"encounterResolved","quest":12,"success":true}
-{"id":24,"tick":8520,"type":"adventurerRecovered","adventurer":1,"name":"Rook the Quick"}
-{"id":25,"tick":8644,"type":"partyDeparted","members":[4194314,5],"quest":14,"questType":"clearDungeon","tier":5}
-{"id":26,"tick":8854,"type":"partyReturned","quest":13,"questType":"clearDungeon","rewardGold":24,"success":false}
-{"id":27,"tick":9063,"type":"partyDeparted","members":[8],"quest":15,"questType":"clearDungeon","tier":2}
-{"id":28,"tick":9240,"type":"adventurerRecovered","adventurer":6,"name":"Cael the Ironclad"}
-{"id":29,"tick":9576,"type":"adventurerLevelled","adventurer":2,"level":2,"name":"Kara the Ironclad"}
-{"id":30,"tick":9576,"type":"adventurerLevelled","adventurer":4,"level":2,"name":"Rook the Ember"}
-{"id":31,"tick":9576,"type":"lootKept","adventurer":2,"itemName":"Plain Ring","name":"Kara the Ironclad"}
-{"id":32,"tick":9576,"type":"partyReturned","quest":12,"questType":"clearDungeon","rewardGold":65,"success":true}
-{"id":33,"tick":9660,"type":"adventurerRecovered","adventurer":2,"name":"Kara the Ironclad"}
-{"id":34,"tick":9870,"type":"adventurerRecovered","adventurer":4,"name":"Rook the Ember"}
-{"id":35,"tick":9881,"type":"adventurerJoined","adventurer":4194316,"name":"Kara the Bold"}
-{"id":36,"tick":10138,"type":"encounterResolved","quest":15,"success":false}
-{"id":37,"tick":10392,"type":"encounterResolved","quest":14,"success":false}
-{"id":38,"tick":11214,"type":"partyReturned","quest":15,"questType":"clearDungeon","rewardGold":60,"success":false}
-{"id":39,"tick":12141,"type":"adventurerLevelled","adventurer":5,"level":2,"name":"Vesh the Ember"}
-{"id":40,"tick":12141,"type":"adventurerLevelled","adventurer":4194314,"level":2,"name":"Cael the Ironclad"}
-{"id":41,"tick":12141,"type":"partyReturned","quest":14,"questType":"clearDungeon","rewardGold":121,"success":false}
-{"id":42,"tick":12600,"type":"adventurerRecovered","adventurer":8,"name":"Sable the Grim"}
-{"id":43,"tick":13380,"type":"adventurerRecovered","adventurer":5,"name":"Vesh the Ember"}
-{"id":44,"tick":13380,"type":"adventurerRecovered","adventurer":4194314,"name":"Cael the Ironclad"}
-{"id":45,"tick":14236,"type":"partyDeparted","members":[1,2,4,3,4194314,5],"quest":4194313,"questType":"clearDungeon","tier":5}
-{"id":46,"tick":14389,"type":"adventurerJoined","adventurer":4194319,"name":"Tila the Quick"}
+{"id":2,"tick":16,"type":"partyDeparted","members":[5,6,7,2],"quest":10,"questType":"gather","tier":4}
+{"id":3,"tick":1045,"type":"partyDeparted","members":[9],"quest":11,"questType":"escort","tier":2}
+{"id":4,"tick":1487,"type":"encounterResolved","quest":10,"success":false}
+{"id":5,"tick":2122,"type":"encounterResolved","quest":11,"success":false}
+{"id":6,"tick":2959,"type":"adventurerLevelled","adventurer":2,"level":2,"name":"Dara the Grim"}
+{"id":7,"tick":2959,"type":"adventurerLevelled","adventurer":5,"level":2,"name":"Rook the Ember"}
+{"id":8,"tick":2959,"type":"adventurerLevelled","adventurer":6,"level":2,"name":"Sable the Quick"}
+{"id":9,"tick":2959,"type":"adventurerLevelled","adventurer":7,"level":2,"name":"Sable the Grim"}
+{"id":10,"tick":2959,"type":"partyReturned","quest":10,"questType":"gather","rewardGold":82,"success":false}
+{"id":11,"tick":3200,"type":"partyReturned","quest":11,"questType":"escort","rewardGold":41,"success":false}
+{"id":12,"tick":3420,"type":"adventurerRecovered","adventurer":5,"name":"Rook the Ember"}
+{"id":13,"tick":3420,"type":"adventurerRecovered","adventurer":7,"name":"Sable the Grim"}
+{"id":14,"tick":3510,"type":"adventurerRecovered","adventurer":6,"name":"Sable the Quick"}
+{"id":15,"tick":3900,"type":"adventurerRecovered","adventurer":2,"name":"Dara the Grim"}
+{"id":16,"tick":4230,"type":"adventurerRecovered","adventurer":9,"name":"Rook the Lucky"}
+{"id":17,"tick":7086,"type":"partyDeparted","members":[5,6,7],"quest":12,"questType":"retrieve","tier":3}
+{"id":18,"tick":7461,"type":"partyDeparted","members":[2,9],"quest":13,"questType":"gather","tier":2}
+{"id":19,"tick":8108,"type":"adventurerJoined","adventurer":17,"name":"Gull the Ember"}
+{"id":20,"tick":8192,"type":"encounterResolved","quest":12,"success":true}
+{"id":21,"tick":8340,"type":"encounterResolved","quest":13,"success":false}
+{"id":22,"tick":8434,"type":"partyDeparted","members":[17],"quest":4194314,"questType":"clearDungeon","tier":2}
+{"id":23,"tick":9220,"type":"partyReturned","quest":13,"questType":"gather","rewardGold":57,"success":false}
+{"id":24,"tick":9226,"type":"encounterResolved","quest":4194314,"success":false}
+{"id":25,"tick":9299,"type":"lootKept","adventurer":7,"itemName":"Sturdy Band","name":"Sable the Grim"}
+{"id":26,"tick":9299,"type":"partyReturned","quest":12,"questType":"retrieve","rewardGold":66,"success":true}
+{"id":27,"tick":9570,"type":"adventurerRecovered","adventurer":5,"name":"Rook the Ember"}
+{"id":28,"tick":9660,"type":"adventurerRecovered","adventurer":6,"name":"Sable the Quick"}
+{"id":29,"tick":9660,"type":"adventurerRecovered","adventurer":7,"name":"Sable the Grim"}
+{"id":30,"tick":9900,"type":"adventurerRecovered","adventurer":2,"name":"Dara the Grim"}
+{"id":31,"tick":9920,"type":"adventurerJoined","adventurer":4194316,"name":"Kara the Bold"}
+{"id":32,"tick":10019,"type":"partyReturned","quest":4194314,"questType":"clearDungeon","rewardGold":53,"success":false}
+{"id":33,"tick":10260,"type":"adventurerRecovered","adventurer":9,"name":"Rook the Lucky"}
+{"id":34,"tick":10277,"type":"adventurerLevelled","adventurer":7,"level":3,"name":"Sable the Grim"}
+{"id":35,"tick":11160,"type":"adventurerRecovered","adventurer":17,"name":"Gull the Ember"}
+{"id":36,"tick":14354,"type":"partyDeparted","members":[7,5,6,2,17],"quest":14,"questType":"escort","tier":5}
+{"id":37,"tick":14391,"type":"adventurerJoined","adventurer":4194317,"name":"Yara the Quick"}

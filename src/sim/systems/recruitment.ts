@@ -9,7 +9,7 @@ import { apart, rarestLooks } from '../character/looks.ts';
 import { rollAdventurer } from '../character/roll.ts';
 import { TICKS_PER_HOUR } from '../config.ts';
 import { arriveByRoad } from '../place/walking.ts';
-import { settle } from './daily-life.ts';
+import { settle, takeBed } from './daily-life.ts';
 
 /** The living members of a class, in the order they joined. */
 function classmates(state: SimState, archetype: Archetype): EntityId[] {
@@ -34,6 +34,7 @@ export function spawnAdventurer(state: SimState, ctx: SimContext): EntityId {
     },
   });
   state.equipment.set(id, {});
+  takeBed(state, ctx, id);
   state.roster.push(id);
   return id;
 }
@@ -55,6 +56,7 @@ export function removeAdventurer(state: SimState, id: EntityId): void {
   const archetype = state.stores.identity.get(id)?.archetype;
   state.world.destroyEntity(id);
   state.equipment.delete(id);
+  state.nights.delete(id);
   state.plans.delete(id);
   state.returnedAt.delete(id);
   const index = state.roster.indexOf(id);

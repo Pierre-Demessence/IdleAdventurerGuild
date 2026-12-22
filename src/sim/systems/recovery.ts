@@ -2,12 +2,13 @@ import type { SimSystem } from '../state.ts';
 
 import { dueThisTick } from '../config.ts';
 import { setActivity } from '../creature.ts';
+import { isInOwnBed } from './daily-life.ts';
 
-/** Resting adventurers heal as the hours pass and go idle once whole. */
+/** Resting adventurers heal as the hours pass in their own bed, and go idle once whole. */
 export const restAdventurers: SimSystem = (state, ctx) => {
   const heal = dueThisTick(ctx.config.restHealPerHour, state.tick);
   for (const id of state.roster) {
-    if (state.stores.activity.get(id)?.state !== 'resting')
+    if (state.stores.activity.get(id)?.state !== 'resting' || !isInOwnBed(state, id))
       continue;
     const vitals = state.stores.vitals.get(id);
     if (!vitals)

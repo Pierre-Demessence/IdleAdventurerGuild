@@ -7,7 +7,19 @@ export interface Tile {
 }
 
 /** What someone does: the thing they are at, or on their way to. */
-export type Action = 'drinking' | 'lookingAround' | 'ordering' | 'readingBoard' | 'sitting' | 'takingAir' | 'tendingBar';
+export type Action
+  = | 'browsing'
+    | 'drinking'
+    | 'goingHome'
+    | 'goingToBed'
+    | 'lookingAround'
+    | 'ordering'
+    | 'readingBoard'
+    | 'sitting'
+    | 'sleeping'
+    | 'takingAir'
+    | 'tendingBar'
+    | 'tendingShop';
 
 /** Something done in place, for a while. */
 export interface DoTask {
@@ -16,8 +28,8 @@ export interface DoTask {
   /** What is in their hand meanwhile; absent, nothing. */
   readonly held?: Held;
   readonly kind: 'do';
-  /** A sip instead of the pose the tile gives. */
-  readonly pose?: 'drink';
+  /** A sip or a sleep instead of the pose the tile gives. */
+  readonly pose?: 'drink' | 'sleep';
   readonly ticks: number;
 }
 

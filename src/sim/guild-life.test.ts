@@ -23,18 +23,26 @@ const seatedIn = (actor: ActorSnapshot): boolean => actor.pose === 'sit' || acto
 
 /** Where each action is done, and how it looks there. */
 const PLACES: Record<Exclude<Action, 'lookingAround'>, (actor: ActorSnapshot) => boolean> = {
+  browsing: actor => !!at('shopSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
+  // Ways to go: nobody stays put on one.
+  goingHome: () => false,
+  goingToBed: () => false,
+  sleeping: actor => !!at('bed', actor) && actor.pose === 'sleep',
+  tendingShop: actor => actor.staff === 'shopkeeper' && !!at('serveSpot', actor) && groundAt(actor.x, actor.y) === 'shop' && actor.pose === 'stand',
   drinking: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'tavern' && seatedIn(actor) && actor.held === 'mug',
   ordering: actor => !!at('barSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
   readingBoard: actor => !!at('boardSpot', actor) && actor.pose === 'stand' && actor.facing === 'up',
   sitting: actor => !!at('seat', actor) && groundAt(actor.x, actor.y) === 'hall' && actor.pose === 'sit',
   takingAir: actor => !!at('airSpot', actor) && actor.pose === 'stand',
-  tendingBar: actor => actor.staff === 'keeper' && !!at('serveSpot', actor) && actor.pose === 'stand',
+  tendingBar: actor => actor.staff === 'keeper' && !!at('serveSpot', actor) && groundAt(actor.x, actor.y) === 'tavern' && actor.pose === 'stand',
 };
 
-/** Everything a run does against the rules of the map and of going on a quest. */
+/** Everything a run does against the rules of the map, of the day and of going on a quest. */
 function watch(seed: number): { departures: number; done: Set<Action>; faults: string[]; served: number; sippers: number } {
   const sim = new Simulation({ seed });
   const keeperId = sim.scene().actors.find(actor => actor.staff === 'keeper')!.id;
+  /** The bed each sleeper has been seen in. */
+  const beds = new Map<number, string>();
   let served = 0;
   const sipped = new Set<number>();
   const faults: string[] = [];
@@ -60,8 +68,14 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
       fault('two share a tile');
     for (const actor of actors) {
       const { id, pose, x, y } = actor;
-      if (isBlocked(x, y) && !at('seat', actor))
+      if (isBlocked(x, y) && !at('seat', actor) && !at('bed', actor))
         fault(`${id} stands on a blocked tile ${x},${y}`);
+      if (pose === 'sleep') {
+        const bed = beds.get(id) ?? `${x},${y}`;
+        if (bed !== `${x},${y}` || [...beds].some(([other, taken]) => other !== id && taken === bed && now.has(other) && now.get(other)!.pose === 'sleep'))
+          fault(`${id} sleeps in a bed that is not their own, at ${x},${y}`);
+        beds.set(id, bed);
+      }
 
       const last = before.get(id);
       const moved = !last || last.x !== x || last.y !== y;
@@ -101,10 +115,24 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
           fault(`${id} is ${actor.action} at ${x},${y}, ${pose}`);
       }
     }
+
     before = now;
 
     const fresh = events.splice(0);
     const hourly = tick % TICKS_PER_HOUR === 0;
+    const { hour } = clockOf(tick);
+    const staff = actors.filter(actor => actor.staff).length;
+    if (hourly && hour >= 8 && hour < 23 && staff !== 2)
+      fault(`${staff} of the staff are in at ${hour}:00`);
+    // They have left by midnight, and nobody is back before 07:00.
+    if (hourly && hour < 7 && staff !== 0)
+      fault(`${staff} of the staff are still in at ${hour}:00`);
+    if (hourly && hour >= 2 && hour < 5) {
+      for (const actor of actors) {
+        if (actor.action !== 'sleeping' && actor.action !== 'goingToBed')
+          fault(`${actor.id} is up at ${hour}:00, ${actor.action}`);
+      }
+    }
     if (!hourly && !fresh.some(e => e.type === 'partyDeparted' || e.type === 'partyReturned'))
       continue;
 
@@ -116,7 +144,7 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
       const action = now.get(a.id)?.action;
       if (a.action !== action)
         fault(`${a.id} is ${a.action} in the roster and ${action} on the map`);
-      if (a.activity === 'resting' && action !== 'sitting' && action !== 'lookingAround')
+      if (a.activity === 'resting' && action !== 'goingToBed' && action !== 'sleeping' && action !== 'lookingAround')
         fault(`${a.id} is wounded and ${action}`);
     }
 
@@ -135,7 +163,6 @@ function watch(seed: number): { departures: number; done: Set<Action>; faults: s
         continue;
       departures++;
       parties.set(event.quest, event.members);
-      const { hour } = clockOf(tick);
       if (hour < 7 || hour >= 15)
         fault(`a party leaves at ${hour}:00`);
       if (onMap.length < Math.ceil(adventurers.length / 3))
@@ -163,8 +190,8 @@ describe.each(SEEDS)('the guild watched tick by tick, seed %i', (seed) => {
     expect(run.departures).toBeGreaterThan(0);
   });
 
-  it('has people drinking, reading the board, sitting and taking the air, and a keeper serving', () => {
-    expect([...run.done].sort()).toEqual(['drinking', 'ordering', 'readingBoard', 'sitting', 'takingAir', 'tendingBar']);
+  it('has people drinking, browsing, reading the board, sitting, taking the air and sleeping, and staff at work', () => {
+    expect([...run.done].sort()).toEqual(['browsing', 'drinking', 'ordering', 'readingBoard', 'sitting', 'sleeping', 'takingAir', 'tendingBar', 'tendingShop']);
     expect(run.served).toBeGreaterThan(10);
     expect(run.sippers).toBeGreaterThan(1);
   });
@@ -186,8 +213,8 @@ describe('the scene', () => {
   it('opens with everyone already there, in the middle of something', () => {
     const { actors } = new Simulation({ seed: 42 }).scene();
 
-    // Eight adventurers and the keeper.
-    expect(actors).toHaveLength(9);
+    // Eight adventurers, the tavern keeper and the shopkeeper.
+    expect(actors).toHaveLength(10);
     expect(actors.filter(actor => !PLACES[actor.action as keyof typeof PLACES]?.(actor))).toEqual([]);
     expect(actors.filter(actor => actor.action === 'drinking').length).toBeGreaterThan(0);
   });

@@ -61,16 +61,21 @@ const ACTIVITY_LABELS: Record<ActivityState, string> = {
 };
 
 const ACTION_LABELS: Record<Action, string> = {
+  browsing: 'Browsing the shop',
   drinking: 'Having a drink',
+  goingHome: 'Going home',
+  goingToBed: 'Going to bed',
   lookingAround: 'Looking around',
   ordering: 'Getting a drink',
   readingBoard: 'Reading the board',
   sitting: 'Sitting',
+  sleeping: 'Sleeping',
   takingAir: 'Taking the air',
   tendingBar: 'Tending the bar',
+  tendingShop: 'Minding the shop',
 };
 
-const STAFF_LABELS: Record<StaffRole, string> = { keeper: 'Tavern keeper' };
+const STAFF_LABELS: Record<StaffRole, string> = { keeper: 'Tavern keeper', shopkeeper: 'Shopkeeper' };
 
 const QUEST_TYPE_LABELS: Record<QuestType, string> = {
   clearDungeon: 'Clear a dungeon',

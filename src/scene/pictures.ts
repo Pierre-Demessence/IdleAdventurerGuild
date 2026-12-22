@@ -5,7 +5,7 @@ import type { Images, PackName } from './images.ts';
 
 import { FURNITURE } from '../sim/place/guild-map.ts';
 import { canvas, TILE } from './canvas.ts';
-import { drawFurniture } from './draw-furniture.ts';
+import { BLANKET, drawFurniture } from './draw-furniture.ts';
 import { drawMap } from './draw-map.ts';
 
 /** A character's frame is 64 × 64, in rows by direction: walking first, then sitting. */
@@ -49,13 +49,14 @@ function person(images: Images, sheet: string, pose: string, facing: Facing): HT
 
 /**
  * Frame names: `map`, `furniture/<index in FURNITURE>`, `person/<sheet>/<stand|sit|walk1…>/<facing>`,
- * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `mug`, `glow`, `shadow`.
+ * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `blanket`, `mug`, `glow`, `shadow`.
  */
 function draw(images: Images, frame: string): HTMLCanvasElement {
   const [name, a, pose, facing] = frame.split('/');
   const step = Number(a);
   const piece = (pack: PackName, box: Box): HTMLCanvasElement => cut(images, pack, box);
   switch (name) {
+    case 'blanket': return piece('house', BLANKET);
     case 'candle': return piece('deco', [32 + step * TILE, 384, TILE, TILE]);
     // The upper half of a lit candelabrum: its candles and their flames.
     case 'flames': return piece('deco', [288 + step * TILE, 416, TILE, TILE]);

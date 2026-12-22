@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { createSimState } from '../state.ts';
 import { FURNITURE } from './guild-map.ts';
 import { emptyPlan } from './plan.ts';
-import { findRoute, placeBody, stepAlong } from './walking.ts';
+import { findRoute, paceOf, placeBody, stepAlong } from './walking.ts';
 
 function put(state: SimState, tile: Tile): EntityId {
   const id = state.world.createEntity();
@@ -84,6 +84,49 @@ describe('walking', () => {
     expect(tiles).toEqual([]);
     expect(waits).toBeGreaterThan(3);
     expect(state.stores.body.get(walker)).toMatchObject({ pose: 'stand', x: 18, y: 8 });
+  });
+
+  // Each way round, since only one of the two asks to pass.
+  it.each([
+    ['ranger', 'keeper'],
+    ['keeper', 'ranger'],
+  ] as const)('lets a %s and a %s who meet head on in a doorway get past, each at their own pace', (first, second) => {
+    const state = createSimState();
+    // The dormitory's door is one tile wide, at (15, 14): no way around.
+    const [out, into] = [put(state, { x: 14, y: 14 }), put(state, { x: 15, y: 14 })];
+    for (const [id, who] of [[out, first], [into, second]] as const) {
+      if (who === 'keeper')
+        state.staff.set(who, id);
+      else
+        state.stores.identity.set(id, { archetype: who, look: 0, name: who });
+    }
+    const walkers: [EntityId, Plan, number][] = [
+      [out, { ...emptyPlan(), path: [{ x: 15, y: 14 }, { x: 16, y: 14 }] }, paceOf(first)],
+      [into, { ...emptyPlan(), path: [{ x: 14, y: 14 }, { x: 13, y: 14 }] }, paceOf(second)],
+    ];
+    for (const [id, plan] of walkers)
+      state.plans.set(id, plan);
+    /** How long each one's first step takes: the one that gets them past. */
+    const past = new Map<EntityId, number>();
+
+    for (state.tick = 1; state.tick <= 30; state.tick++) {
+      for (const [id, plan, pace] of walkers) {
+        const body = state.stores.body.get(id)!;
+        if (plan.path.length > 0 && state.tick >= body.stepStart + body.stepTicks)
+          stepAlong(state, id, body, plan, pace);
+        const [a, b] = [state.stores.body.get(out)!, state.stores.body.get(into)!];
+        expect(`${a.x},${a.y}`).not.toBe(`${b.x},${b.y}`);
+        for (const [walker] of walkers) {
+          const { stepTicks } = state.stores.body.get(walker)!;
+          if (stepTicks > 0 && !past.has(walker))
+            past.set(walker, stepTicks);
+        }
+      }
+    }
+
+    expect([past.get(out), past.get(into)]).toEqual([paceOf(first), paceOf(second)]);
+    expect(state.stores.body.get(out)).toMatchObject({ x: 16, y: 14 });
+    expect(state.stores.body.get(into)).toMatchObject({ x: 13, y: 14 });
   });
 
   it('takes longer over a diagonal step', () => {

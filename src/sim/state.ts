@@ -15,7 +15,7 @@ import type { Vitals } from './components/vitals.ts';
 import type { Wallet } from './components/wallet.ts';
 import type { SimTunables } from './config.ts';
 import type { EquipmentSet, Item } from './economy/items.ts';
-import type { Plan } from './place/plan.ts';
+import type { Plan, Tile } from './place/plan.ts';
 import { EcsWorld } from '@pierre/ecs/world';
 
 import { ActivityDef } from './components/activity.ts';
@@ -50,6 +50,12 @@ export interface GuildState {
   readonly shopStock: Item[];
 }
 
+/** An adventurer's own bed, and how many hours late their night runs (early below 0). */
+export interface Night {
+  readonly bed: Tile;
+  readonly late: number;
+}
+
 /**
  * Everything the simulation mutates except the RNG and the Chronicle, which
  * `Simulation` owns. Gathered in one place so a save can later capture it.
@@ -59,6 +65,8 @@ export interface SimState {
   readonly equipment: Map<EntityId, EquipmentSet>;
   readonly guild: GuildState;
   nextItemId: number;
+  /** Where and when each adventurer sleeps. */
+  readonly nights: Map<EntityId, Night>;
   /** What each one on the map is doing: a map for the reason `equipment` is one. */
   readonly plans: Map<EntityId, Plan>;
   /** Quest entities in posting order; iteration order is part of determinism. */
@@ -101,6 +109,7 @@ export function createSimState(): SimState {
     equipment: new Map(),
     guild: { gold: 0, questsCompleted: 0, shopStock: [] },
     nextItemId: 1,
+    nights: new Map(),
     plans: new Map(),
     quests: [],
     returnedAt: new Map(),

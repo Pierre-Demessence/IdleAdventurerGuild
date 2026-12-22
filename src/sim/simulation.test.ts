@@ -50,8 +50,9 @@ describe('config', () => {
 
   it('heals a resting adventurer at the hourly rate', () => {
     const sim = new Simulation({ seed: 42 });
+    // Only those asleep heal; the wounded on their way to bed do not yet.
     const resting = (): Map<number, number> => new Map(
-      sim.snapshot().adventurers.filter(a => a.activity === 'resting').map(a => [a.id, a.hp]),
+      sim.snapshot().adventurers.filter(a => a.activity === 'resting' && a.action === 'sleeping').map(a => [a.id, a.hp]),
     );
     while (resting().size === 0) sim.step();
     const before = resting();

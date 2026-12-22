@@ -1,10 +1,11 @@
+/** What changes hands: loot shared out, items sold to the guild and bought at its counter. */
 import type { EntityId } from '@pierre/ecs/entity-id';
 
+import type { Body } from '../components/body.ts';
 import type { Item, ItemSpec } from '../economy/items.ts';
-import type { SimContext, SimState, SimSystem } from '../state.ts';
+import type { SimContext, SimState } from '../state.ts';
 import { pick } from '@pierre/ecs/modules/rng';
 
-import { TICKS_PER_HOUR } from '../config.ts';
 import { addGold, creature, equip } from '../creature.ts';
 import { rollLoot, sellValue } from '../economy/items.ts';
 import { choosePurchase, shouldKeepLoot } from '../economy/shop.ts';
@@ -70,21 +71,13 @@ function buyAndEquip(state: SimState, ctx: SimContext, id: EntityId, item: Item)
     ctx.chronicle.record(state.tick, { type: 'itemBought', adventurer: id, itemName: item.name, name: identity.name, price: item.price });
 }
 
-/** Idle adventurers spend their own gold on the best affordable slot upgrade. */
-export const shopping: SimSystem = (state, ctx) => {
-  if (state.guild.shopStock.length === 0)
+/** Someone done looking over the shelf spends their own gold on the best upgrade they can afford, if any. */
+export function buyAtCounter(state: SimState, ctx: SimContext, id: EntityId, body: Body): void {
+  const buyer = creature(state, id);
+  const item = buyer && choosePurchase(buyer, state.guild.shopStock);
+  if (!item)
     return;
-  const chance = ctx.config.shopBrowseChancePerHour / TICKS_PER_HOUR;
-  for (const id of state.roster) {
-    if (state.stores.activity.get(id)?.state !== 'idle')
-      continue;
-    if (ctx.rng() >= chance)
-      continue;
-    const buyer = creature(state, id);
-    if (!buyer)
-      continue;
-    const item = choosePurchase(buyer, state.guild.shopStock);
-    if (item)
-      buyAndEquip(state, ctx, id, item);
-  }
-};
+  buyAndEquip(state, ctx, id, item);
+  body.boughtAt = state.tick;
+  state.stores.body.set(id, body);
+}

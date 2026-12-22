@@ -1,18 +1,23 @@
-/** What people on the map do with their time: chance picks among what is open at the hour. */
+/**
+ * What people on the map do with their time: bed at night and for the wounded, and
+ * otherwise chance picks among what is open at the hour.
+ */
 import type { EntityId } from '@pierre/ecs/entity-id';
 import type { RandomFn } from '@pierre/ecs/modules/rng';
 
+import type { StaffRole } from '../character/staff.ts';
 import type { Furniture } from '../place/guild-map.ts';
 import type { Action, Task, Tile } from '../place/plan.ts';
-import type { SimContext, SimState, SimSystem } from '../state.ts';
+import type { Night, SimContext, SimState, SimSystem } from '../state.ts';
 
 import { pick, randomInt } from '@pierre/ecs/modules/rng';
 
-import { clockOf, HOURS_PER_DAY, SIP_TICKS } from '../config.ts';
+import { clockOf, hourAt, HOURS_PER_DAY, SIP_TICKS } from '../config.ts';
 import { FURNITURE, groundAt, isBlocked, MAP_HEIGHT, MAP_WIDTH } from '../place/guild-map.ts';
 import { followPlan, isClaimed, paceOf, placeBody, startTask } from '../place/walking.ts';
+import { buyAtCounter } from './economy.ts';
 import { proposeQuest } from './quest-board.ts';
-import { isAwaitingDrink, isServed } from './staff.ts';
+import { isAtWork, isAwaitingDrink, isBrowsing, isOnShift, isServed } from './staff.ts';
 
 /** The shortest and longest something lasts. */
 type Span = readonly [min: number, max: number];
@@ -70,14 +75,18 @@ const TAKE_TICKS = 5;
 /** How long a mug rests on the table between two sips. */
 const BETWEEN_SIPS: Span = [15, 45];
 
+/** A habit that needs one of the staff behind their counter. */
+function servedBy(role: StaffRole, habit: Habit): Habit {
+  return { ...habit, offer: (state, id) => (isAtWork(state, role) ? habit.offer(state, id) : undefined) };
+}
+
 /** Ordering at the bar while the keeper is there, carrying the mug to a seat and sipping. */
-const DRINK: Habit = {
+const DRINK: Habit = servedBy('keeper', {
   hours: [0, HOURS_PER_DAY],
   offer: (state, id) => {
-    const keeper = state.staff.get('keeper');
     const counters = free(state, id, BAR);
     const seats = free(state, id, TAVERN_SEATS);
-    if (keeper === undefined || !state.stores.body.has(keeper) || counters.length === 0 || seats.length === 0)
+    if (counters.length === 0 || seats.length === 0)
       return undefined;
     return (rng) => {
       const counter = tileOf(pick(counters, rng)!);
@@ -96,7 +105,9 @@ const DRINK: Habit = {
     };
   },
   weight: 3,
-};
+});
+/** Looking over the shelf at the counter, which may end in buying something. */
+const BROWSE = servedBy('shopkeeper', atSpot('browsing', [0, HOURS_PER_DAY], spots('shopSpot'), [40, 80], 1));
 const READ = atSpot('readingBoard', [7, 22], spots('boardSpot'), [40, 90], 1);
 const SIT = atSpot('sitting', [0, HOURS_PER_DAY], spots('seat').filter(seat => groundAt(seat.x, seat.y) === 'hall'), [100, 300], 2);
 const AIR = atSpot('takingAir', [0, HOURS_PER_DAY], spots('airSpot'), [40, 100], 1);
@@ -104,12 +115,53 @@ const AIR = atSpot('takingAir', [0, HOURS_PER_DAY], spots('airSpot'), [40, 100],
 const HALL_FLOOR: readonly Tile[] = Array.from({ length: MAP_WIDTH * MAP_HEIGHT }, (_, i) => ({ x: i % MAP_WIDTH, y: Math.floor(i / MAP_WIDTH) }))
   .filter(({ x, y }) => groundAt(x, y) === 'hall' && !isBlocked(x, y));
 
+/** When a night starts and ends; each one's own runs up to an hour early or late. */
+const BEDTIME = 22;
+const WAKING = 6;
+
+const BEDS = spots('bed');
+
+/** Gives a newcomer a bed of their own, the first nobody holds, and their own hours in it. */
+export function takeBed(state: SimState, ctx: SimContext, id: EntityId): void {
+  const taken = [...state.nights.values()];
+  const spare = BEDS.find(({ x, y }) => !taken.some(({ bed }) => bed.x === x && bed.y === y));
+  // There is a bed for everyone up to the roster's hard cap.
+  if (spare)
+    state.nights.set(id, { bed: tileOf(spare), late: ctx.rng() * 2 - 1 });
+}
+
+/** Whether someone lies asleep in their own bed, the only place a wound heals. */
+export function isInOwnBed(state: SimState, id: EntityId): boolean {
+  const body = state.stores.body.get(id);
+  const bed = state.nights.get(id)?.bed;
+  return !!bed && body?.pose === 'sleep' && body.x === bed.x && body.y === bed.y;
+}
+
+/** The night someone has to be in bed for now: theirs has come, or they have a wound to sleep off. */
+function dueInBed(state: SimState, id: EntityId): Night | undefined {
+  const night = state.nights.get(id);
+  if (!night)
+    return undefined;
+  const hour = (hourAt(state.tick) - night.late + HOURS_PER_DAY) % HOURS_PER_DAY;
+  const tired = state.stores.activity.get(id)?.state === 'resting' || hour >= BEDTIME || hour < WAKING;
+  return tired ? night : undefined;
+}
+
+/** To their bed, and asleep there for as long as it is due. */
+function turnIn({ bed }: Night): Task[] {
+  return [
+    { action: 'goingToBed', kind: 'go', to: bed },
+    { action: 'sleeping', facing: 'down', kind: 'do', pose: 'sleep', ticks: 1 },
+  ];
+}
+
 /** The tasks of what to do next. */
 function choose(state: SimState, ctx: SimContext, id: EntityId): Task[] {
+  const night = dueInBed(state, id);
+  if (night)
+    return turnIn(night);
   const { hour } = clockOf(state.tick);
-  // The wounded sit until they are whole again.
-  const habits = state.stores.activity.get(id)?.state === 'resting' ? [SIT] : [DRINK, READ, SIT, AIR];
-  const open = habits
+  const open = [DRINK, BROWSE, READ, SIT, AIR]
     .filter(({ hours: [from, until] }) => hour >= from && hour < until)
     .flatMap((habit) => {
       const take = habit.offer(state, id);
@@ -129,14 +181,29 @@ export const liveAtGuild: SimSystem = (state, ctx) => {
     const pace = paceOf(state.stores.identity.get(id)!.archetype);
     if (!followPlan(state, id, body, plan, pace))
       continue;
-    // An order is waited for until the keeper is there to take it.
-    if (isAwaitingDrink(plan, body) && !isServed(state, body))
-      continue;
+    // An order is waited for until the keeper is there to take it, or has gone home.
+    if (isAwaitingDrink(plan, body) && !isServed(state, body)) {
+      if (isOnShift(state.tick))
+        continue;
+      plan.next = [];
+    }
+    if (isBrowsing(plan) && isAtWork(state, 'shopkeeper'))
+      buyAtCounter(state, ctx, id, body);
     if (plan.task?.kind === 'do' && plan.task.action === 'readingBoard') {
       proposeQuest(state, ctx);
       // The reader may have left with the party.
       if (!state.plans.has(id))
         continue;
+    }
+    const night = dueInBed(state, id);
+    if (plan.task?.action === 'sleeping') {
+      if (night)
+        continue;
+    }
+    // Bed comes before whatever was planned, but a drink in hand is finished first, and
+    // so is a walk: nobody leaves a chair they have only just reached.
+    else if (night && body.held === 'nothing' && plan.task?.kind !== 'go') {
+      plan.next = turnIn(night);
     }
     if (plan.next.length === 0)
       plan.next = choose(state, ctx, id);

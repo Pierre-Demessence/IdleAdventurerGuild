@@ -2,13 +2,15 @@ import type { Facing } from '../place/guild-map.ts';
 
 import { simpleComponent } from '@pierre/ecs/component-store';
 
-/** `drink` is a sip: sitting, with what is held raised to the mouth. */
-export type Pose = 'drink' | 'sit' | 'stand' | 'walk';
+/** `drink` is a sip: sitting, with what is held raised to the mouth. `sleep` is lying in a bed. */
+export type Pose = 'drink' | 'sit' | 'sleep' | 'stand' | 'walk';
 
 export type Held = 'mug' | 'nothing';
 
 /** Where someone on the map is and how they hold themself. */
 export interface Body {
+  /** The tick of their last purchase at the counter, for a drawing to mark; 0 before any. */
+  boughtAt: number;
   facing: Facing;
   /** The tile the last step left, for a drawing to glide from. */
   fromX: number;
@@ -26,6 +28,7 @@ export interface Body {
 }
 
 export const BodyDef = simpleComponent<Body>('body', {
+  boughtAt: 'number',
   facing: 'string',
   fromX: 'number',
   fromY: 'number',

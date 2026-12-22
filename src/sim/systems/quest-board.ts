@@ -20,12 +20,13 @@ export const postQuests: SimSystem = (state, ctx) => {
   }
 };
 
-/** Who can be called: healthy, and home long enough. Newcomers have not been away yet. */
+/** Who can be called: awake, healthy, and home long enough. Newcomers have not been away yet. */
 function readyToLeave(state: SimState, ctx: SimContext): CreatureView[] {
   const restTicks = ctx.config.restedAfterHours * TICKS_PER_HOUR;
   return state.roster.flatMap((id) => {
     const back = state.returnedAt.get(id);
-    if (state.stores.activity.get(id)?.state !== 'idle' || (back !== undefined && state.tick - back < restTicks))
+    const asleep = state.plans.get(id)?.task?.action === 'sleeping';
+    if (asleep || state.stores.activity.get(id)?.state !== 'idle' || (back !== undefined && state.tick - back < restTicks))
       return [];
     const view = creature(state, id);
     return view ? [view] : [];

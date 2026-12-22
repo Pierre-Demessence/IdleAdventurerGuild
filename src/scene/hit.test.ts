@@ -9,6 +9,7 @@ function standing(id: number, x: number, y: number, step: { fromX?: number; step
   return {
     action: 'lookingAround',
     archetype: 'mage',
+    boughtAt: 0,
     facing: 'down',
     fromX: x,
     fromY: y,
@@ -44,6 +45,15 @@ describe('pointing at the map', () => {
     expect(actorAt(actors, 0, middle(5) + TILE, middle(5))).toBeUndefined();
     expect(actorAt(actors, 0, middle(5), middle(5) - 2 * TILE)).toBeUndefined();
     expect(actorAt(actors, 0, middle(5), middle(5) + TILE)).toBeUndefined();
+  });
+
+  it('finds a sleeper by their head and by the blanket over them', () => {
+    const actors: ActorSnapshot[] = [{ ...standing(1, 5, 5), pose: 'sleep' }];
+
+    // The bed goes on for a tile below the one its sleeper holds.
+    expect(actorAt(actors, 0, middle(5), middle(5) - 20)?.id).toBe(1);
+    expect(actorAt(actors, 0, middle(5), middle(6))?.id).toBe(1);
+    expect(actorAt(actors, 0, middle(5), middle(5) - 40)).toBeUndefined();
   });
 
   it('takes the one in front where two overlap', () => {

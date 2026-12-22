@@ -24,7 +24,7 @@ const GIVE_UP = 25;
 const DIAGONAL = 1.4;
 
 /** Ticks to cross one tile: rangers and rogues are quicker. */
-const PACE: Readonly<Record<Archetype | StaffRole, number>> = { cleric: 4, keeper: 4, mage: 4, ranger: 3, rogue: 3, warrior: 4 };
+const PACE: Readonly<Record<Archetype | StaffRole, number>> = { cleric: 4, keeper: 4, mage: 4, ranger: 3, rogue: 3, shopkeeper: 4, warrior: 4 };
 
 const STEPS: readonly (readonly [number, number])[] = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 
@@ -112,23 +112,10 @@ function facingTo(dx: number, dy: number): Facing {
   return dy > 0 ? 'down' : 'up';
 }
 
-/**
- * Takes the next tile of a plan's path if nobody is on it; otherwise waits, then
- * goes around. False once the wait is too long: time to choose something else.
- */
-export function stepAlong(state: SimState, id: EntityId, body: Body, plan: Plan, pace: number): boolean {
-  const next = plan.path[0]!;
-  if (isTaken(state, next, id)) {
-    rest(body, state.tick);
-    state.stores.body.set(id, body);
-    plan.waited++;
-    if (plan.waited === PATIENCE + 1)
-      plan.path = findRoute(state, body, plan.path.at(-1)!, id, true) ?? plan.path;
-    return plan.waited <= GIVE_UP;
-  }
-
+/** Moves onto the next tile of a plan's path. */
+function step(state: SimState, id: EntityId, body: Body, plan: Plan, pace: number): void {
+  const next = plan.path.shift()!;
   plan.waited = 0;
-  plan.path.shift();
   const [dx, dy] = [next.x - body.x, next.y - body.y];
   body.facing = facingTo(dx, dy);
   body.fromX = body.x;
@@ -139,7 +126,52 @@ export function stepAlong(state: SimState, id: EntityId, body: Body, plan: Plan,
   body.stepTicks = dx && dy ? Math.round(pace * DIAGONAL) : pace;
   setPose(body, 'walk', state.tick);
   state.stores.body.set(id, body);
-  return true;
+}
+
+/** The pace of someone on the map: from their job for the staff, their class otherwise. */
+function paceOn(state: SimState, id: EntityId): number {
+  const role = [...state.staff].find(([, staff]) => staff === id)?.[0];
+  return paceOf(role ?? state.stores.identity.get(id)!.archetype);
+}
+
+/**
+ * Two who wait for each other's tile change places at once, or a doorway one tile
+ * wide would hold them both for good.
+ */
+function squeezePast(state: SimState, id: EntityId, body: Body, plan: Plan, pace: number): boolean {
+  for (const [other, theirs] of state.stores.body) {
+    if (other === id || !sameTile(theirs, plan.path[0]!))
+      continue;
+    const their = state.plans.get(other);
+    const wanted = their?.path[0];
+    if (!their || !wanted || !sameTile(wanted, body) || state.tick < theirs.stepStart + theirs.stepTicks)
+      return false;
+    step(state, other, theirs, their, paceOn(state, other));
+    step(state, id, body, plan, pace);
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Takes the next tile of a plan's path if nobody is on it; otherwise waits, then
+ * goes around, or past someone headed the other way. False once the wait is too
+ * long: time to choose something else.
+ */
+export function stepAlong(state: SimState, id: EntityId, body: Body, plan: Plan, pace: number): boolean {
+  if (!isTaken(state, plan.path[0]!, id)) {
+    step(state, id, body, plan, pace);
+    return true;
+  }
+  // Only once going around has been tried.
+  if (plan.waited > PATIENCE && squeezePast(state, id, body, plan, pace))
+    return true;
+  rest(body, state.tick);
+  state.stores.body.set(id, body);
+  plan.waited++;
+  if (plan.waited === PATIENCE + 1)
+    plan.path = findRoute(state, body, plan.path.at(-1)!, id, true) ?? plan.path;
+  return plan.waited <= GIVE_UP;
 }
 
 /** Drops what was planned, so that something else is chosen next tick. */
@@ -186,7 +218,7 @@ export function startTask(state: SimState, id: EntityId, body: Body, plan: Plan,
 
 /** Puts someone on a tile of the map, with nothing planned. */
 export function placeBody(state: SimState, id: EntityId, { x, y }: Tile, facing: Facing): void {
-  state.stores.body.set(id, { facing, fromX: x, fromY: y, held: 'nothing', pose: 'stand', poseSince: state.tick, stepStart: state.tick, stepTicks: 0, x, y });
+  state.stores.body.set(id, { boughtAt: 0, facing, fromX: x, fromY: y, held: 'nothing', pose: 'stand', poseSince: state.tick, stepStart: state.tick, stepTicks: 0, x, y });
   state.plans.set(id, emptyPlan());
 }
 

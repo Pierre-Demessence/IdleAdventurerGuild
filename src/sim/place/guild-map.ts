@@ -118,6 +118,8 @@ const SHOP: readonly Furniture[] = [
   piece('cabinet', 13, 6),
   piece('cabinet', 14, 6),
   piece('counter', 5, 8, { w: 7 }),
+  // Behind the counter, where the shopkeeper stands.
+  ...[5, 6, 7, 8, 9, 10, 11].map(x => spot('serveSpot', x, 7, 'down')),
   spot('shopSpot', 6, 9, 'up'),
   spot('shopSpot', 8, 9, 'up'),
   spot('shopSpot', 10, 9, 'up'),

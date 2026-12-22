@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5g done (committed). Next: S5h The shop and the night.
+Status: S5h done (committed). Next: S5i Leaving and coming home.
 
 ## Acceptance criteria
 
@@ -244,11 +244,6 @@ Needs you: nothing
 Visible after: times read as a day and an hour, and quests take minutes.
 Needs you: nothing
 
-Decided during the run: idle adventurers browse the shop at 0.35 an hour, the same rate
-per hour as before, like idle training. With little idle time until S5f this gives about
-40% of the purchases a 0.35 chance on every tick would (the alternative), until S5h moves
-buying to the counter; change `shopBrowseChancePerHour` in `src/sim/config.ts`.
-
 ### S5c Art and credits
 
 - [x] Move the packs and the author lists; the prototype imports them from there. It
@@ -358,11 +353,17 @@ change `onClick` in `src/ui/views/guild-map.tsx`.
 
 ### S5h The shop and the night
 
-- [ ] Browsing and buying at the counter, the shopkeeper, sparks on a purchase.
-- [ ] Own beds, sleep hours, healing in bed (AC10), staff hours.
+- [x] Browsing and buying at the counter, the shopkeeper, sparks on a purchase.
+- [x] Own beds, sleep hours, healing in bed (AC10), staff hours.
 
 Visible after: adventurers shop by day and sleep by night, and the wounded lie in bed.
 Needs you: nothing
+
+Decided during the run: two people waiting for each other's tile now change places, because
+once beds made the dormitory's one-tile door busy, two meeting there blocked each other,
+and whoever came after, for good; on screen they walk through one another for a step. The
+alternative is to widen that door and the gaps between beds, which changes the rooms you
+approved; to go back, remove `squeezePast` from `src/sim/place/walking.ts`.
 
 ### S5i Leaving and coming home
 

@@ -1,6 +1,6 @@
 import type { ChronicleEvent } from './chronicle.ts';
 import type { RosterSnapshot } from './snapshot.ts';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import { TICKS_PER_DAY } from './config.ts';
 import { Simulation } from './simulation.ts';
@@ -12,16 +12,26 @@ const ECONOMY_DAYS = 50;
 describe('economy & gear', () => {
   let longRun: RosterSnapshot | undefined;
   const recorded = new Set<ChronicleEvent['type']>();
+  /** Purchases made by someone who was not looking over the shelf as they made them. */
+  const unbrowsed: ChronicleEvent[] = [];
   /** One long run shared by the tests that only read it. */
   const economy = (): RosterSnapshot => {
     if (!longRun) {
       const sim = new Simulation({ seed: 5 });
-      sim.chronicle.subscribe(event => recorded.add(event.type));
+      sim.chronicle.subscribe((event) => {
+        recorded.add(event.type);
+        if (event.type === 'itemBought' && sim.scene().actors.find(actor => actor.id === event.adventurer)?.action !== 'browsing')
+          unbrowsed.push(event);
+      });
       runDays(sim, ECONOMY_DAYS);
       longRun = sim.snapshot();
     }
     return longRun;
   };
+  // The first test to ask for the run waits for all of it.
+  beforeAll(() => {
+    economy();
+  }, 60_000);
 
   it('opens with an empty shop — every item has to be sourced', () => {
     const sim = new Simulation({ seed: 5 });
@@ -38,6 +48,11 @@ describe('economy & gear', () => {
     economy();
     expect(recorded).toContain('itemSold');
     expect(recorded).toContain('itemBought');
+  });
+
+  it('sells only to someone who has been browsing the shelf', () => {
+    economy();
+    expect(unbrowsed).toEqual([]);
   });
 
   it('gears adventurers straight from quest loot', () => {

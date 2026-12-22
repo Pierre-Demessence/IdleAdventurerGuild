@@ -17,17 +17,21 @@ import { SIP_TICKS } from '../sim/config.ts';
 import { FURNITURE, MAP_HEIGHT, MAP_WIDTH } from '../sim/place/guild-map.ts';
 import { makeGuildCamera, steerCamera } from './camera.ts';
 import { sizeOf, TILE } from './canvas.ts';
-import { FLAT } from './draw-furniture.ts';
-import { ABOVE, actorAt, BELOW, standingAt } from './hit.ts';
+import { BED, FLAT } from './draw-furniture.ts';
+import { actorAt, reachOf, standingAt } from './hit.ts';
 import { loadImages } from './images.ts';
 import { darkness } from './light.ts';
 import { makePictures } from './pictures.ts';
+import { makeSparks } from './sparks.ts';
 
 const WIDTH = MAP_WIDTH * TILE;
 const HEIGHT = MAP_HEIGHT * TILE;
 
 /** Frames of one walk cycle; one shows for each tick of walking. */
 const WALK_FRAMES = 8;
+
+/** How many tiles a bed stands on, from its pillow down. */
+const BED_TILES = FURNITURE.find(item => item.kind === 'bed')!.h;
 
 /** The step each facing looks towards. */
 const AHEAD: Readonly<Record<Facing, readonly [x: number, y: number]>> = { down: [0, 1], left: [-1, 0], right: [1, 0], up: [0, -1] };
@@ -151,7 +155,17 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
 
   // People
 
-  const cast = new Map<number, { readonly body: EntityId; readonly mug: EntityId; readonly shadow: EntityId }>();
+  interface Sprites {
+    readonly blanket: EntityId;
+    readonly body: EntityId;
+    /** Their last purchase already shown. */
+    boughtAt: number;
+    readonly mug: EntityId;
+    readonly shadow: EntityId;
+  }
+
+  const cast = new Map<number, Sprites>();
+  const sparks = makeSparks(ecs);
 
   /** The mug is carried or stands on the table, and goes to the mouth for a sip. */
   function holdMug(id: EntityId, { facing, pose, poseSince }: ActorSnapshot, x: number, y: number, time: number): void {
@@ -167,19 +181,39 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     put(id, 'mug', x + dx, y + dy, y + 10 + over, { angle: -0.5 * sip * (fx || 1) });
   }
 
+  /**
+   * A sleeper is the figure standing, facing out, head on the pillow, under the bed's
+   * own blanket: the art has no lying pose.
+   */
+  function tuckIn(sprites: Sprites, sheet: string, { y }: ActorSnapshot, x: number): void {
+    const bedTop = (y + BED_TILES) * TILE - BED[3];
+    renderables.delete(sprites.shadow);
+    renderables.delete(sprites.mug);
+    put(sprites.body, `person/${sheet}/stand/down`, x, bedTop + 20, y * TILE + 1);
+    put(sprites.blanket, 'blanket', x, bedTop + BED[3] - sizeOf(picture('blanket')).h / 2, y * TILE + 2);
+  }
+
   /** Shows someone where they are at `time`, on a whole screen pixel so they do not shimmer. */
   function dress(actor: ActorSnapshot, time: number, snap: number): void {
     let sprites = cast.get(actor.id);
     if (!sprites) {
-      sprites = { body: ecs.createEntity(), mug: ecs.createEntity(), shadow: ecs.createEntity() };
+      sprites = { blanket: ecs.createEntity(), body: ecs.createEntity(), boughtAt: actor.boughtAt, mug: ecs.createEntity(), shadow: ecs.createEntity() };
       cast.set(actor.id, sprites);
     }
     const at = standingAt(actor, time);
     const x = Math.round(at.x * snap) / snap;
     const y = Math.round(at.y * snap) / snap;
+    const sheet = actor.staff ?? `${actor.archetype}-${actor.look}`;
+    if (actor.boughtAt > sprites.boughtAt)
+      sparks.at(x, y - TILE);
+    sprites.boughtAt = actor.boughtAt;
+    if (actor.pose === 'sleep') {
+      tuckIn(sprites, sheet, actor, x);
+      return;
+    }
+    renderables.delete(sprites.blanket);
     const seated = actor.pose === 'sit' || actor.pose === 'drink';
     const pose = seated ? 'sit' : actor.pose === 'walk' ? `walk${1 + Math.floor(time - actor.poseSince) % WALK_FRAMES}` : actor.pose;
-    const sheet = actor.staff ?? `${actor.archetype}-${actor.look}`;
     put(sprites.shadow, 'shadow', x, y + 10, ORDER.shadow, { opacity: seated ? 0 : 1 });
     // The sitting frame is lifted a little to land on the seat.
     put(sprites.body, `person/${sheet}/${pose}/${actor.facing}`, x, y - (seated ? 25 : 20), y + 10);
@@ -195,6 +229,7 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     for (const [id, sprites] of cast) {
       if (present.has(id))
         continue;
+      ecs.destroyEntity(sprites.blanket);
       ecs.destroyEntity(sprites.body);
       ecs.destroyEntity(sprites.mug);
       ecs.destroyEntity(sprites.shadow);
@@ -239,8 +274,9 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     let pointed: Pointed | undefined;
     if (actor) {
       const { x, y } = standingAt(actor, frame.scene.tick + frame.alpha);
-      const head = worldToView(x, y - ABOVE, camera);
-      pointed = { above: Math.round(head.vy), actor, below: Math.round(worldToView(x, y + BELOW, camera).vy), x: Math.round(head.vx) };
+      const { above, below } = reachOf(actor);
+      const head = worldToView(x, y - above, camera);
+      pointed = { above: Math.round(head.vy), actor, below: Math.round(worldToView(x, y + below, camera).vy), x: Math.round(head.vx) };
     }
     const seen = pointed ? `${pointed.actor.id} ${pointed.actor.action} ${pointed.x} ${pointed.above} ${pointed.below}` : '';
     if (seen !== shown) {
@@ -280,7 +316,11 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
   };
 
   let next = 0;
+  let last: number | undefined;
   function draw(ms: number): void {
+    // A long gap, such as a hidden tab, moves the effects on by no more than this.
+    const dtMs = Math.min(100, ms - (last ?? ms));
+    last = ms;
     const frame = read();
     const { alpha, scene } = frame;
     point(frame);
@@ -290,6 +330,7 @@ export async function showScene(parent: HTMLElement, read: () => SceneFrame, lis
     people(scene, scene.tick + alpha, snap);
     // Flames flicker on their own time, whether the guild is paused or not.
     flicker(ms / 100, dark);
+    sparks.advance(dtMs);
     opacities.set(night, { value: dark * NIGHT_STRENGTH });
     ecs.endOfTick();
 
