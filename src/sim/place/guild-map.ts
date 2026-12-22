@@ -21,7 +21,7 @@ export type FurnitureKind
     | 'stool'
     | 'table';
 
-export type FurnitureUse = 'barSpot' | 'bed' | 'boardSpot' | 'exit' | 'meetingSpot' | 'seat' | 'shopSpot';
+export type FurnitureUse = 'airSpot' | 'barSpot' | 'bed' | 'boardSpot' | 'exit' | 'meetingSpot' | 'seat' | 'shopSpot';
 
 export interface Furniture {
   /** Nobody walks through it. Whoever uses a seat or a bed still steps onto its tile. */
@@ -181,7 +181,19 @@ const ROAD: readonly Furniture[] = [
   spot('exit', MAP_WIDTH - 1, 20, 'right'),
 ];
 
-export const FURNITURE: readonly Furniture[] = [...SHOP, ...DORMITORY, ...HALL, ...TAVERN, ...ROAD];
+/** Where people stand outside to take the air, clear of the two doors. */
+const OUTSIDE: readonly Furniture[] = [
+  spot('airSpot', 18, 19, 'right'),
+  spot('airSpot', 19, 19, 'left'),
+  spot('airSpot', 25, 18, 'down'),
+  spot('airSpot', 29, 19, 'right'),
+  spot('airSpot', 30, 19, 'left'),
+  spot('airSpot', 33, 18, 'down'),
+  spot('airSpot', 39, 18, 'down'),
+  spot('airSpot', 40, 19, 'up'),
+];
+
+export const FURNITURE: readonly Furniture[] = [...SHOP, ...DORMITORY, ...HALL, ...TAVERN, ...ROAD, ...OUTSIDE];
 
 const covered = new Set<number>();
 for (const item of FURNITURE) {

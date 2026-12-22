@@ -15,7 +15,8 @@ describe('quest progress bars', () => {
       const outbound = sim.snapshot().quests.filter(q => q.phase === 'outbound');
       return new Map(outbound.map(q => [q.id, percent(q.progress * 100, 100)]));
     };
-    sim.step();
+    // Nobody sets out before someone has read the board.
+    while (fills().size === 0) sim.step();
     const before = fills();
 
     for (let i = 0; i < TICKS_PER_REFRESH; i++) sim.step();

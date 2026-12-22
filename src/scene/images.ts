@@ -16,9 +16,6 @@ const CHARACTERS = Object.entries(import.meta.glob<string>('./art/characters/*.p
 
 export type PackName = keyof typeof PACKS;
 
-/** The character sheets, one per look of each class and one per member of staff. */
-export const SHEET_NAMES: readonly string[] = CHARACTERS.map(([name]) => name);
-
 export type Images = ReadonlyMap<string, HTMLImageElement>;
 
 /** Loads every picture the map is drawn from; rejects if any one of them cannot be. */

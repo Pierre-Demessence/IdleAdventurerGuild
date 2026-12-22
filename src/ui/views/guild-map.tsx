@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { showScene } from '../../scene/scene.ts';
 import { cx } from '../format.ts';
-import { roster } from '../state.ts';
+import { sceneFrame } from '../state.ts';
 import styles from './guild-map.module.css';
 
 /** The guild drawn as a place, by the header's clock: the main view. */
@@ -12,7 +12,7 @@ export function GuildMap() {
 
   useEffect(() => {
     const leaving = new AbortController();
-    showScene(stage.current!, () => roster.peek().tick, leaving.signal).catch((error: unknown) => {
+    showScene(stage.current!, sceneFrame, leaving.signal).catch((error: unknown) => {
       console.error(error);
       setFailed(true);
     });

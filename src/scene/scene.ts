@@ -1,11 +1,11 @@
 /**
  * Draws the guild on a canvas, everything on it an engine entity. It reads the guild
- * map and the clock, and never writes to the simulation.
+ * map and the scene, and never writes to the simulation.
  */
 import type { EntityId } from '@pierre/ecs';
 import type { Furniture, FurnitureKind } from '../sim/place/guild-map.ts';
 
-import type { Person } from './samples.ts';
+import type { ActorSnapshot, SceneSnapshot } from '../sim/snapshot.ts';
 import { EcsWorld } from '@pierre/ecs';
 import { cameraToView } from '@pierre/ecs/modules/camera';
 import { Canvas2DRenderer, OpacityDef, RenderableDef, RenderOrderDef } from '@pierre/ecs/modules/render-canvas2d';
@@ -15,14 +15,17 @@ import { createViewport } from '@pierre/ecs/modules/viewport';
 import { FURNITURE, MAP_HEIGHT, MAP_WIDTH } from '../sim/place/guild-map.ts';
 import { makeGuildCamera, steerCamera } from './camera.ts';
 import { sizeOf, TILE } from './canvas.ts';
-import { BED, FLAT } from './draw-furniture.ts';
+import { FLAT } from './draw-furniture.ts';
+import { glide } from './glide.ts';
 import { loadImages } from './images.ts';
-import { darkness, isSleepingHour } from './light.ts';
+import { darkness } from './light.ts';
 import { makePictures } from './pictures.ts';
-import { samplePeople } from './samples.ts';
 
 const WIDTH = MAP_WIDTH * TILE;
 const HEIGHT = MAP_HEIGHT * TILE;
+
+/** Frames of one walk cycle; one shows for each tick of walking. */
+const WALK_FRAMES = 8;
 
 /** The colour of the grass, so the lawn goes on past the edge of the map. */
 const LAWN = '#2f8136';
@@ -37,8 +40,11 @@ interface SpriteOptions { angle?: number; blend?: GlobalCompositeOperation; opac
 
 interface Light { flicker: number; readonly id: EntityId; readonly size: number; readonly x: number; readonly y: number }
 
+/** What to draw this frame: the scene, and how far into its next tick it is. */
+export interface SceneFrame { readonly alpha: number; readonly scene: SceneSnapshot }
+
 /** Draws into `parent` until `signal` aborts. Rejects if a picture cannot be loaded. */
-export async function showScene(parent: HTMLElement, clock: () => number, signal: AbortSignal): Promise<void> {
+export async function showScene(parent: HTMLElement, read: () => SceneFrame, signal: AbortSignal): Promise<void> {
   const images = await loadImages();
   if (signal.aborted)
     return;
@@ -123,37 +129,37 @@ export async function showScene(parent: HTMLElement, clock: () => number, signal
 
   // People
 
-  let cast: EntityId[] = [];
-  let asleep: boolean | undefined;
+  const cast = new Map<number, { readonly body: EntityId; readonly shadow: EntityId }>();
 
-  function dress({ facing, mug, pose, sheet, x: tx, y: ty }: Person): void {
-    const x = (tx + 0.5) * TILE;
-    const y = (ty + 0.5) * TILE;
-    if (pose === 'sleep') {
-      // The pose standing, head on the pillow, under the bed's own blanket.
-      const bedTop = (ty + 2) * TILE - BED[3];
-      cast.push(
-        // A frame's eyes are 31 px down it and the blanket starts 23 px down the bed.
-        add(`person/${sheet}/stand/down`, x, bedTop + 20, ty * TILE + 1),
-        add('blanket', x, bedTop + BED[3] - sizeOf(picture('blanket')).h / 2, ty * TILE + 2),
-      );
-      return;
+  /** Shows someone where they are at `time`, on a whole screen pixel so they do not shimmer. */
+  function dress(actor: ActorSnapshot, time: number, snap: number): void {
+    let sprites = cast.get(actor.id);
+    if (!sprites) {
+      sprites = { body: ecs.createEntity(), shadow: ecs.createEntity() };
+      cast.set(actor.id, sprites);
     }
-    const seated = pose === 'sit';
-    const order = y + 10;
-    if (!seated)
-      cast.push(add('shadow', x, y + 10, ORDER.shadow));
+    const at = glide(actor, time);
+    const x = Math.round((at.x + 0.5) * TILE * snap) / snap;
+    const y = Math.round((at.y + 0.5) * TILE * snap) / snap;
+    const seated = actor.pose === 'sit';
+    const pose = actor.pose === 'walk' ? `walk${1 + Math.floor(time - actor.poseSince) % WALK_FRAMES}` : actor.pose;
+    put(sprites.shadow, 'shadow', x, y + 10, ORDER.shadow, { opacity: seated ? 0 : 1 });
     // The sitting frame is lifted a little to land on the seat.
-    cast.push(add(`person/${sheet}/${pose}/${facing}`, x, y - (seated ? 25 : 20), order));
-    if (mug) {
-      const fx = facing === 'right' ? 1 : facing === 'left' ? -1 : 0;
-      const fy = facing === 'down' ? 1 : facing === 'up' ? -1 : 0;
-      const sipping = mug === 'mouth';
-      const [dx, dy] = sipping ? [fx * 9, -11] : [fx * 23 - fy * 5, fy * 20 - (fy < 0 ? 2 : 6)];
-      // Facing away, the head hides the mug, except while it stands on the table.
-      const above = seated && fy > 0 ? 40 : 1;
-      cast.push(add('mug', x + dx, y + dy, fy < 0 ? order - 1 : order + above, { angle: sipping ? -0.5 * (fx || 1) : 0 }));
+    put(sprites.body, `person/${actor.archetype}-${actor.look}/${pose}/${actor.facing}`, x, y - (seated ? 25 : 20), y + 10);
+  }
+
+  /** Draws the people of a scene and takes away those who have left it. */
+  function people({ actors }: SceneSnapshot, time: number, snap: number): void {
+    const present = new Set(actors.map(actor => actor.id));
+    for (const [id, sprites] of cast) {
+      if (present.has(id))
+        continue;
+      ecs.destroyEntity(sprites.body);
+      ecs.destroyEntity(sprites.shadow);
+      cast.delete(id);
     }
+    for (const actor of actors)
+      dress(actor, time, snap);
   }
 
   // The night: a blue sheet over all but the lights
@@ -179,22 +185,16 @@ export async function showScene(parent: HTMLElement, clock: () => number, signal
 
   let next = 0;
   function draw(ms: number): void {
-    const tick = clock();
-    const dark = darkness(tick);
-    if (isSleepingHour(tick) !== asleep) {
-      asleep = isSleepingHour(tick);
-      for (const id of cast)
-        ecs.destroyEntity(id);
-      cast = [];
-      samplePeople(asleep).forEach(dress);
-    }
+    const { alpha, scene } = read();
+    const dark = darkness(scene.tick);
+    const { resolution } = viewport;
+    const snap = resolution * camera.zoom;
+    people(scene, scene.tick + alpha, snap);
     // Flames flicker on their own time, whether the guild is paused or not.
     flicker(ms / 100, dark);
     opacities.set(night, { value: dark * NIGHT_STRENGTH });
     ecs.endOfTick();
 
-    const { resolution } = viewport;
-    const snap = resolution * camera.zoom;
     const view = cameraToView(camera);
     view.x = Math.round(view.x * snap) / snap;
     view.y = Math.round(view.y * snap) / snap;

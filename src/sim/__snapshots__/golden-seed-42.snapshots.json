@@ -2,7 +2,7 @@
   "3600": {
     "adventurers": [
       {
-        "activity": "resting",
+        "activity": "idle",
         "archetype": "rogue",
         "combat": {
           "attack": 22,
@@ -12,7 +12,7 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 48,
+        "hp": 54,
         "id": 0,
         "level": 2,
         "maxHp": 54,
@@ -24,89 +24,141 @@
           "str": 9,
           "vit": 6
         },
-        "xp": 1,
+        "xp": 12,
         "xpForNext": 141
       },
       {
-        "activity": "onQuest",
+        "activity": "idle",
         "archetype": "rogue",
         "combat": {
-          "attack": 15,
-          "defense": 8,
-          "maxHp": 49,
+          "attack": 18,
+          "defense": 7,
+          "maxHp": 45,
+          "speed": 11
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 45,
+        "id": 1,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Bram the Quick",
+        "role": "support",
+        "stats": {
+          "dex": 11,
+          "int": 7,
+          "str": 8,
+          "vit": 5
+        },
+        "xp": 0,
+        "xpForNext": 50
+      },
+      {
+        "activity": "idle",
+        "archetype": "mage",
+        "combat": {
+          "attack": 19,
+          "defense": 5,
+          "maxHp": 45,
           "speed": 9
         },
         "equipment": {},
         "gold": 0,
-        "hp": 49,
-        "id": 1,
+        "hp": 45,
+        "id": 2,
         "level": 1,
-        "maxHp": 49,
-        "name": "Gull the Cautious",
-        "role": "support",
+        "maxHp": 45,
+        "name": "Kara the Quick",
+        "role": "dps",
         "stats": {
           "dex": 9,
-          "int": 8,
-          "str": 8,
-          "vit": 6
+          "int": 12,
+          "str": 3,
+          "vit": 5
         },
-        "xp": 20,
+        "xp": 0,
         "xpForNext": 50
       },
       {
-        "activity": "resting",
+        "activity": "idle",
         "archetype": "cleric",
         "combat": {
-          "attack": 17,
-          "defense": 12,
-          "maxHp": 78,
+          "attack": 13,
+          "defense": 9,
+          "maxHp": 57,
           "speed": 7
         },
         "equipment": {},
         "gold": 0,
-        "hp": 74,
-        "id": 2,
-        "level": 2,
-        "maxHp": 78,
-        "name": "Dara the Ember",
+        "hp": 57,
+        "id": 3,
+        "level": 1,
+        "maxHp": 57,
+        "name": "Kara the Ironclad",
         "role": "healer",
         "stats": {
           "dex": 7,
-          "int": 10,
-          "str": 6,
-          "vit": 12
+          "int": 8,
+          "str": 7,
+          "vit": 8
         },
-        "xp": 1,
+        "xp": 0,
+        "xpForNext": 50
+      },
+      {
+        "activity": "idle",
+        "archetype": "mage",
+        "combat": {
+          "attack": 23,
+          "defense": 8,
+          "maxHp": 62,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 62,
+        "id": 4,
+        "level": 2,
+        "maxHp": 62,
+        "name": "Bram the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 9,
+          "int": 14,
+          "str": 5,
+          "vit": 8
+        },
+        "xp": 8,
         "xpForNext": 141
       },
       {
-        "activity": "onQuest",
+        "activity": "idle",
         "archetype": "cleric",
         "combat": {
-          "attack": 13,
-          "defense": 11,
-          "maxHp": 69,
+          "attack": 16,
+          "defense": 10,
+          "maxHp": 57,
           "speed": 6
         },
         "equipment": {},
         "gold": 0,
-        "hp": 55,
-        "id": 3,
+        "hp": 57,
+        "id": 5,
         "level": 1,
-        "maxHp": 69,
-        "name": "Pell the Bold",
+        "maxHp": 57,
+        "name": "Kara the Lucky",
         "role": "healer",
         "stats": {
           "dex": 6,
-          "int": 8,
-          "str": 5,
-          "vit": 11
+          "int": 10,
+          "str": 8,
+          "vit": 8
         },
-        "xp": 20,
+        "xp": 17,
         "xpForNext": 50
       },
       {
-        "activity": "resting",
+        "activity": "idle",
         "archetype": "ranger",
         "combat": {
           "attack": 25,
@@ -116,205 +168,100 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 51,
-        "id": 4,
+        "hp": 58,
+        "id": 6,
         "level": 2,
         "maxHp": 58,
-        "name": "Kara the Quick",
+        "name": "Gull the Quick",
         "role": "dps",
         "stats": {
           "dex": 15,
-          "int": 6,
+          "int": 7,
           "str": 10,
           "vit": 7
         },
-        "xp": 1,
+        "xp": 8,
         "xpForNext": 141
       },
       {
         "activity": "idle",
-        "archetype": "ranger",
-        "combat": {
-          "attack": 23,
-          "defense": 9,
-          "maxHp": 62,
-          "speed": 14
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 62,
-        "id": 5,
-        "level": 2,
-        "maxHp": 62,
-        "name": "Kara the Bold",
-        "role": "dps",
-        "stats": {
-          "dex": 14,
-          "int": 7,
-          "str": 7,
-          "vit": 8
-        },
-        "xp": 1,
-        "xpForNext": 141
-      },
-      {
-        "activity": "resting",
         "archetype": "mage",
         "combat": {
-          "attack": 23,
-          "defense": 6,
+          "attack": 25,
+          "defense": 7,
           "maxHp": 54,
-          "speed": 10
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 45,
-        "id": 6,
-        "level": 2,
-        "maxHp": 54,
-        "name": "Bram the Silent",
-        "role": "dps",
-        "stats": {
-          "dex": 10,
-          "int": 14,
-          "str": 3,
-          "vit": 6
-        },
-        "xp": 1,
-        "xpForNext": 141
-      },
-      {
-        "activity": "resting",
-        "archetype": "mage",
-        "combat": {
-          "attack": 23,
-          "defense": 6,
-          "maxHp": 50,
           "speed": 9
         },
         "equipment": {},
         "gold": 0,
-        "hp": 36,
+        "hp": 54,
         "id": 7,
         "level": 2,
-        "maxHp": 50,
-        "name": "Finn the Ember",
+        "maxHp": 54,
+        "name": "Vesh the Wanderer",
         "role": "dps",
         "stats": {
           "dex": 9,
-          "int": 14,
+          "int": 15,
           "str": 6,
-          "vit": 5
+          "vit": 6
         },
-        "xp": 1,
+        "xp": 8,
         "xpForNext": 141
-      },
-      {
-        "activity": "onQuest",
-        "archetype": "cleric",
-        "combat": {
-          "attack": 16,
-          "defense": 9,
-          "maxHp": 61,
-          "speed": 7
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 33,
-        "id": 15,
-        "level": 1,
-        "maxHp": 61,
-        "name": "Dara the Bold",
-        "role": "healer",
-        "stats": {
-          "dex": 7,
-          "int": 10,
-          "str": 5,
-          "vit": 9
-        },
-        "xp": 12,
-        "xpForNext": 50
       }
     ],
     "guild": {
       "gold": 0,
       "questsCompleted": 0,
-      "rosterSize": 9,
+      "rosterSize": 8,
       "shopStock": 0,
       "stock": []
     },
     "quests": [
       {
-        "id": 10,
+        "id": 9,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 111,
+        "rewardGold": 144,
         "tier": 5,
-        "type": "escort"
+        "type": "clearDungeon"
+      },
+      {
+        "id": 11,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 43,
+        "tier": 2,
+        "type": "huntBounty"
       },
       {
         "id": 12,
-        "partySize": 1,
-        "phase": "returning",
-        "progress": 0.4442013129102844,
-        "rewardGold": 58,
-        "tier": 2,
-        "type": "gather"
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 31,
+        "tier": 1,
+        "type": "huntBounty"
       },
       {
         "id": 13,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 102,
+        "rewardGold": 122,
         "tier": 4,
-        "type": "retrieve"
+        "type": "gather"
       },
       {
         "id": 14,
-        "partySize": 1,
-        "phase": "returning",
-        "progress": 0.47887323943661975,
-        "rewardGold": 30,
-        "tier": 1,
-        "type": "huntBounty"
-      },
-      {
-        "id": 16,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 111,
-        "tier": 4,
-        "type": "huntBounty"
-      },
-      {
-        "id": 4194313,
-        "partySize": 1,
-        "phase": "outbound",
-        "progress": 0.7102272727272727,
-        "rewardGold": 59,
+        "rewardGold": 42,
         "tier": 2,
-        "type": "clearDungeon"
-      },
-      {
-        "id": 4194315,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 121,
-        "tier": 4,
-        "type": "clearDungeon"
-      },
-      {
-        "id": 17,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 66,
-        "tier": 3,
-        "type": "retrieve"
+        "type": "gather"
       }
     ],
     "tick": 3600
@@ -323,58 +270,162 @@
     "adventurers": [
       {
         "activity": "onQuest",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 22,
+          "defense": 8,
+          "maxHp": 54,
+          "speed": 13
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 54,
+        "id": 0,
+        "level": 2,
+        "maxHp": 54,
+        "name": "Vesh the Wanderer",
+        "role": "support",
+        "stats": {
+          "dex": 13,
+          "int": 5,
+          "str": 9,
+          "vit": 6
+        },
+        "xp": 12,
+        "xpForNext": 141
+      },
+      {
+        "activity": "idle",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 18,
+          "defense": 7,
+          "maxHp": 45,
+          "speed": 11
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 45,
+        "id": 1,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Bram the Quick",
+        "role": "support",
+        "stats": {
+          "dex": 11,
+          "int": 7,
+          "str": 8,
+          "vit": 5
+        },
+        "xp": 0,
+        "xpForNext": 50
+      },
+      {
+        "activity": "idle",
+        "archetype": "mage",
+        "combat": {
+          "attack": 19,
+          "defense": 5,
+          "maxHp": 45,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 45,
+        "id": 2,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Kara the Quick",
+        "role": "dps",
+        "stats": {
+          "dex": 9,
+          "int": 12,
+          "str": 3,
+          "vit": 5
+        },
+        "xp": 0,
+        "xpForNext": 50
+      },
+      {
+        "activity": "idle",
         "archetype": "cleric",
         "combat": {
-          "attack": 17,
-          "defense": 12,
-          "maxHp": 78,
+          "attack": 13,
+          "defense": 9,
+          "maxHp": 57,
           "speed": 7
         },
         "equipment": {},
         "gold": 0,
-        "hp": 19,
-        "id": 2,
-        "level": 2,
-        "maxHp": 78,
-        "name": "Dara the Ember",
+        "hp": 57,
+        "id": 3,
+        "level": 1,
+        "maxHp": 57,
+        "name": "Kara the Ironclad",
         "role": "healer",
         "stats": {
           "dex": 7,
-          "int": 10,
-          "str": 6,
-          "vit": 12
+          "int": 8,
+          "str": 7,
+          "vit": 8
         },
-        "xp": 1,
+        "xp": 0,
+        "xpForNext": 50
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "mage",
+        "combat": {
+          "attack": 23,
+          "defense": 8,
+          "maxHp": 62,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 62,
+        "id": 4,
+        "level": 2,
+        "maxHp": 62,
+        "name": "Bram the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 9,
+          "int": 14,
+          "str": 5,
+          "vit": 8
+        },
+        "xp": 8,
         "xpForNext": 141
       },
       {
         "activity": "onQuest",
         "archetype": "cleric",
         "combat": {
-          "attack": 13,
-          "defense": 11,
-          "maxHp": 69,
+          "attack": 16,
+          "defense": 10,
+          "maxHp": 57,
           "speed": 6
         },
         "equipment": {},
         "gold": 0,
-        "hp": 35,
-        "id": 3,
+        "hp": 57,
+        "id": 5,
         "level": 1,
-        "maxHp": 69,
-        "name": "Pell the Bold",
+        "maxHp": 57,
+        "name": "Kara the Lucky",
         "role": "healer",
         "stats": {
           "dex": 6,
-          "int": 8,
-          "str": 5,
-          "vit": 11
+          "int": 10,
+          "str": 8,
+          "vit": 8
         },
-        "xp": 35,
+        "xp": 20,
         "xpForNext": 50
       },
       {
-        "activity": "resting",
+        "activity": "onQuest",
         "archetype": "ranger",
         "combat": {
           "attack": 25,
@@ -384,196 +435,109 @@
         },
         "equipment": {},
         "gold": 0,
-        "hp": 39,
-        "id": 4,
+        "hp": 58,
+        "id": 6,
         "level": 2,
         "maxHp": 58,
-        "name": "Kara the Quick",
+        "name": "Gull the Quick",
         "role": "dps",
         "stats": {
           "dex": 15,
-          "int": 6,
+          "int": 7,
           "str": 10,
           "vit": 7
         },
-        "xp": 53,
+        "xp": 8,
         "xpForNext": 141
       },
       {
         "activity": "onQuest",
-        "archetype": "ranger",
-        "combat": {
-          "attack": 23,
-          "defense": 9,
-          "maxHp": 62,
-          "speed": 14
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 27,
-        "id": 5,
-        "level": 2,
-        "maxHp": 62,
-        "name": "Kara the Bold",
-        "role": "dps",
-        "stats": {
-          "dex": 14,
-          "int": 7,
-          "str": 7,
-          "vit": 8
-        },
-        "xp": 1,
-        "xpForNext": 141
-      },
-      {
-        "activity": "resting",
         "archetype": "mage",
         "combat": {
-          "attack": 23,
-          "defense": 6,
+          "attack": 25,
+          "defense": 7,
           "maxHp": 54,
-          "speed": 10
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 14,
-        "id": 6,
-        "level": 2,
-        "maxHp": 54,
-        "name": "Bram the Silent",
-        "role": "dps",
-        "stats": {
-          "dex": 10,
-          "int": 14,
-          "str": 3,
-          "vit": 6
-        },
-        "xp": 54,
-        "xpForNext": 141
-      },
-      {
-        "activity": "resting",
-        "archetype": "mage",
-        "combat": {
-          "attack": 23,
-          "defense": 6,
-          "maxHp": 50,
           "speed": 9
         },
         "equipment": {},
         "gold": 0,
-        "hp": 28,
+        "hp": 54,
         "id": 7,
         "level": 2,
-        "maxHp": 50,
-        "name": "Finn the Ember",
+        "maxHp": 54,
+        "name": "Vesh the Wanderer",
         "role": "dps",
         "stats": {
           "dex": 9,
-          "int": 14,
+          "int": 15,
           "str": 6,
-          "vit": 5
+          "vit": 6
         },
-        "xp": 54,
+        "xp": 11,
         "xpForNext": 141
-      },
-      {
-        "activity": "onQuest",
-        "archetype": "cleric",
-        "combat": {
-          "attack": 16,
-          "defense": 9,
-          "maxHp": 61,
-          "speed": 7
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 34,
-        "id": 15,
-        "level": 1,
-        "maxHp": 61,
-        "name": "Dara the Bold",
-        "role": "healer",
-        "stats": {
-          "dex": 7,
-          "int": 10,
-          "str": 5,
-          "vit": 9
-        },
-        "xp": 35,
-        "xpForNext": 50
       }
     ],
     "guild": {
       "gold": 0,
       "questsCompleted": 0,
-      "rosterSize": 7,
+      "rosterSize": 8,
       "shopStock": 0,
       "stock": []
     },
     "quests": [
       {
-        "id": 10,
-        "partySize": 2,
-        "phase": "returning",
-        "progress": 0.993127147766323,
-        "rewardGold": 111,
+        "id": 9,
+        "partySize": 5,
+        "phase": "outbound",
+        "progress": 0.10597658656808384,
+        "rewardGold": 144,
         "tier": 5,
-        "type": "escort"
-      },
-      {
-        "id": 4194315,
-        "partySize": 2,
-        "phase": "returning",
-        "progress": 0.48340923877683795,
-        "rewardGold": 121,
-        "tier": 4,
         "type": "clearDungeon"
       },
       {
-        "id": 17,
+        "id": 11,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 66,
-        "tier": 3,
-        "type": "retrieve"
+        "rewardGold": 43,
+        "tier": 2,
+        "type": "huntBounty"
+      },
+      {
+        "id": 12,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 31,
+        "tier": 1,
+        "type": "huntBounty"
+      },
+      {
+        "id": 13,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 122,
+        "tier": 4,
+        "type": "gather"
+      },
+      {
+        "id": 14,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 42,
+        "tier": 2,
+        "type": "gather"
       },
       {
         "id": 4194312,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 88,
-        "tier": 4,
-        "type": "retrieve"
-      },
-      {
-        "id": 18,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 155,
-        "tier": 5,
-        "type": "retrieve"
-      },
-      {
-        "id": 8388617,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 87,
-        "tier": 3,
-        "type": "retrieve"
-      },
-      {
-        "id": 4194316,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 74,
-        "tier": 3,
-        "type": "clearDungeon"
+        "rewardGold": 20,
+        "tier": 1,
+        "type": "huntBounty"
       }
     ],
     "tick": 7200
@@ -581,306 +545,274 @@
   "14400": {
     "adventurers": [
       {
-        "activity": "onQuest",
-        "archetype": "cleric",
+        "activity": "idle",
+        "archetype": "rogue",
         "combat": {
-          "attack": 17,
-          "defense": 12,
-          "maxHp": 78,
-          "speed": 7
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 78,
-        "id": 2,
-        "level": 2,
-        "maxHp": 78,
-        "name": "Dara the Ember",
-        "role": "healer",
-        "stats": {
-          "dex": 7,
-          "int": 10,
-          "str": 6,
-          "vit": 12
-        },
-        "xp": 136,
-        "xpForNext": 141
-      },
-      {
-        "activity": "onQuest",
-        "archetype": "cleric",
-        "combat": {
-          "attack": 30,
-          "defense": 12,
-          "maxHp": 87,
-          "speed": 7
-        },
-        "equipment": {
-          "weapon": {
-            "id": 1,
-            "mods": {
-              "attack": 9,
-              "defense": 0,
-              "maxHp": 0,
-              "speed": 1
-            },
-            "name": "Sturdy Staff",
-            "price": 60,
-            "slot": "weapon",
-            "tier": 3
-          }
-        },
-        "gold": 17,
-        "hp": 87,
-        "id": 3,
-        "level": 3,
-        "maxHp": 87,
-        "name": "Pell the Bold",
-        "role": "healer",
-        "stats": {
-          "dex": 6,
-          "int": 12,
-          "str": 5,
-          "vit": 13
-        },
-        "xp": 4,
-        "xpForNext": 260
-      },
-      {
-        "activity": "onQuest",
-        "archetype": "ranger",
-        "combat": {
-          "attack": 29,
-          "defense": 10,
-          "maxHp": 63,
-          "speed": 17
-        },
-        "equipment": {},
-        "gold": 17,
-        "hp": 63,
-        "id": 4,
-        "level": 3,
-        "maxHp": 63,
-        "name": "Kara the Quick",
-        "role": "dps",
-        "stats": {
-          "dex": 17,
-          "int": 6,
-          "str": 11,
-          "vit": 7
-        },
-        "xp": 54,
-        "xpForNext": 260
-      },
-      {
-        "activity": "resting",
-        "archetype": "ranger",
-        "combat": {
-          "attack": 27,
-          "defense": 10,
-          "maxHp": 67,
-          "speed": 16
-        },
-        "equipment": {},
-        "gold": 0,
-        "hp": 53,
-        "id": 5,
-        "level": 3,
-        "maxHp": 67,
-        "name": "Kara the Bold",
-        "role": "dps",
-        "stats": {
-          "dex": 16,
-          "int": 7,
-          "str": 8,
-          "vit": 8
-        },
-        "xp": 5,
-        "xpForNext": 260
-      },
-      {
-        "activity": "onQuest",
-        "archetype": "mage",
-        "combat": {
-          "attack": 23,
-          "defense": 6,
+          "attack": 22,
+          "defense": 8,
           "maxHp": 54,
-          "speed": 10
+          "speed": 13
         },
         "equipment": {},
         "gold": 0,
         "hp": 54,
-        "id": 6,
+        "id": 0,
         "level": 2,
         "maxHp": 54,
-        "name": "Bram the Silent",
-        "role": "dps",
+        "name": "Vesh the Wanderer",
+        "role": "support",
         "stats": {
-          "dex": 10,
-          "int": 14,
-          "str": 3,
+          "dex": 13,
+          "int": 5,
+          "str": 9,
           "vit": 6
         },
-        "xp": 96,
+        "xp": 67,
         "xpForNext": 141
+      },
+      {
+        "activity": "idle",
+        "archetype": "rogue",
+        "combat": {
+          "attack": 18,
+          "defense": 7,
+          "maxHp": 45,
+          "speed": 11
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 45,
+        "id": 1,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Bram the Quick",
+        "role": "support",
+        "stats": {
+          "dex": 11,
+          "int": 7,
+          "str": 8,
+          "vit": 5
+        },
+        "xp": 0,
+        "xpForNext": 50
       },
       {
         "activity": "idle",
         "archetype": "mage",
         "combat": {
-          "attack": 27,
-          "defense": 6,
-          "maxHp": 55,
-          "speed": 10
+          "attack": 19,
+          "defense": 5,
+          "maxHp": 45,
+          "speed": 9
         },
         "equipment": {},
-        "gold": 17,
-        "hp": 55,
-        "id": 7,
-        "level": 3,
-        "maxHp": 55,
-        "name": "Finn the Ember",
+        "gold": 0,
+        "hp": 45,
+        "id": 2,
+        "level": 1,
+        "maxHp": 45,
+        "name": "Kara the Quick",
         "role": "dps",
         "stats": {
-          "dex": 10,
-          "int": 16,
-          "str": 6,
+          "dex": 9,
+          "int": 12,
+          "str": 3,
           "vit": 5
         },
-        "xp": 61,
-        "xpForNext": 260
+        "xp": 10,
+        "xpForNext": 50
       },
       {
-        "activity": "onQuest",
+        "activity": "idle",
+        "archetype": "cleric",
+        "combat": {
+          "attack": 13,
+          "defense": 9,
+          "maxHp": 57,
+          "speed": 7
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 57,
+        "id": 3,
+        "level": 1,
+        "maxHp": 57,
+        "name": "Kara the Ironclad",
+        "role": "healer",
+        "stats": {
+          "dex": 7,
+          "int": 8,
+          "str": 7,
+          "vit": 8
+        },
+        "xp": 11,
+        "xpForNext": 50
+      },
+      {
+        "activity": "idle",
+        "archetype": "mage",
+        "combat": {
+          "attack": 23,
+          "defense": 8,
+          "maxHp": 62,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 62,
+        "id": 4,
+        "level": 2,
+        "maxHp": 62,
+        "name": "Bram the Bold",
+        "role": "dps",
+        "stats": {
+          "dex": 9,
+          "int": 14,
+          "str": 5,
+          "vit": 8
+        },
+        "xp": 63,
+        "xpForNext": 141
+      },
+      {
+        "activity": "idle",
         "archetype": "cleric",
         "combat": {
           "attack": 20,
           "defense": 10,
-          "maxHp": 70,
-          "speed": 7
+          "maxHp": 66,
+          "speed": 6
         },
         "equipment": {},
         "gold": 0,
-        "hp": 36,
-        "id": 15,
+        "hp": 66,
+        "id": 5,
         "level": 2,
-        "maxHp": 70,
-        "name": "Dara the Bold",
+        "maxHp": 66,
+        "name": "Kara the Lucky",
         "role": "healer",
         "stats": {
-          "dex": 7,
+          "dex": 6,
           "int": 12,
-          "str": 5,
-          "vit": 10
+          "str": 8,
+          "vit": 9
         },
-        "xp": 108,
+        "xp": 25,
         "xpForNext": 141
       },
       {
-        "activity": "resting",
-        "archetype": "mage",
+        "activity": "onQuest",
+        "archetype": "ranger",
         "combat": {
-          "attack": 18,
-          "defense": 7,
-          "maxHp": 49,
-          "speed": 7
+          "attack": 25,
+          "defense": 10,
+          "maxHp": 58,
+          "speed": 15
         },
         "equipment": {},
         "gold": 0,
-        "hp": 29,
-        "id": 4194317,
-        "level": 1,
-        "maxHp": 49,
-        "name": "Cael the Ironclad",
+        "hp": 58,
+        "id": 6,
+        "level": 2,
+        "maxHp": 58,
+        "name": "Gull the Quick",
         "role": "dps",
         "stats": {
-          "dex": 7,
-          "int": 11,
+          "dex": 15,
+          "int": 7,
+          "str": 10,
+          "vit": 7
+        },
+        "xp": 63,
+        "xpForNext": 141
+      },
+      {
+        "activity": "onQuest",
+        "archetype": "mage",
+        "combat": {
+          "attack": 25,
+          "defense": 7,
+          "maxHp": 54,
+          "speed": 9
+        },
+        "equipment": {},
+        "gold": 0,
+        "hp": 54,
+        "id": 7,
+        "level": 2,
+        "maxHp": 54,
+        "name": "Vesh the Wanderer",
+        "role": "dps",
+        "stats": {
+          "dex": 9,
+          "int": 15,
           "str": 6,
           "vit": 6
         },
-        "xp": 46,
-        "xpForNext": 50
+        "xp": 66,
+        "xpForNext": 141
       }
     ],
     "guild": {
-      "gold": 36,
-      "questsCompleted": 1,
+      "gold": 0,
+      "questsCompleted": 0,
       "rosterSize": 8,
       "shopStock": 0,
       "stock": []
     },
     "quests": [
       {
-        "id": 4194314,
+        "id": 11,
         "partySize": 2,
         "phase": "outbound",
-        "progress": 0.7683741648106904,
-        "rewardGold": 110,
-        "tier": 5,
+        "progress": 0.1179775280898876,
+        "rewardGold": 43,
+        "tier": 2,
         "type": "huntBounty"
       },
       {
-        "id": 8388619,
-        "partySize": 2,
-        "phase": "outbound",
-        "progress": 0.4291287386215865,
-        "rewardGold": 111,
-        "tier": 4,
-        "type": "retrieve"
-      },
-      {
-        "id": 4194320,
+        "id": 12,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 107,
-        "tier": 4,
-        "type": "retrieve"
+        "rewardGold": 31,
+        "tier": 1,
+        "type": "huntBounty"
       },
       {
-        "id": 4194321,
+        "id": 13,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 92,
+        "rewardGold": 122,
         "tier": 4,
-        "type": "clearDungeon"
+        "type": "gather"
       },
       {
-        "id": 4194322,
-        "partySize": 1,
-        "phase": "returning",
-        "progress": 0.6347124117053482,
-        "rewardGold": 50,
+        "id": 14,
+        "partySize": 0,
+        "phase": "open",
+        "progress": 0,
+        "rewardGold": 42,
         "tier": 2,
         "type": "gather"
       },
       {
-        "id": 8388616,
+        "id": 4194312,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 111,
-        "tier": 4,
-        "type": "gather"
+        "rewardGold": 20,
+        "tier": 1,
+        "type": "huntBounty"
       },
       {
-        "id": 4194304,
+        "id": 4194313,
         "partySize": 0,
         "phase": "open",
         "progress": 0,
-        "rewardGold": 115,
-        "tier": 5,
-        "type": "escort"
-      },
-      {
-        "id": 12582921,
-        "partySize": 0,
-        "phase": "open",
-        "progress": 0,
-        "rewardGold": 157,
-        "tier": 5,
+        "rewardGold": 68,
+        "tier": 3,
         "type": "retrieve"
       }
     ],

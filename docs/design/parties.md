@@ -24,10 +24,11 @@ follow: thirty companies can be followed where a hundred and fifty adventurers c
 
 ## How it works today
 
-The guild forms every party. When enough adventurers are idle, it takes the strongest
-of them, one by one, until their combined strength meets the contract's danger and its
-minimum size, and sends them off. A party breaks up when it comes home, and nobody
-leads it: the expedition treats the highest-level member as its leader.
+The guild forms every party. When an adventurer finishes reading the quest board, it
+takes the strongest of those who can leave, one by one, until their combined strength
+meets the contract's danger and its minimum size, and sends them off
+([quests.md](quests.md) says who can leave, and when). A party breaks up when it comes
+home, and nobody leads it: the expedition treats the highest-level member as its leader.
 
 ## Standing: how adventurers judge each other
 

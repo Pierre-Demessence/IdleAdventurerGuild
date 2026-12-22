@@ -41,6 +41,14 @@ export interface SimTunables {
   readonly guildCutFraction: number;
   /** Chance an hour that an idle adventurer browses the shop for an upgrade. */
   readonly shopBrowseChancePerHour: number;
+
+  /** Parties set out from this hour of the day, and no longer from `departUntilHour`. */
+  readonly departFromHour: number;
+  readonly departUntilHour: number;
+  /** Hours an adventurer spends at home after a quest before being called again. */
+  readonly restedAfterHours: number;
+  /** One adventurer in this many, rounded up and counting the wounded, always stays home. */
+  readonly stayHomeOneIn: number;
 }
 
 /** Central tunables for the simulation. Tweak here, not scattered in systems. */
@@ -55,4 +63,8 @@ export const SimConfig: SimTunables = {
   sellFraction: 0.5,
   guildCutFraction: 0.4,
   shopBrowseChancePerHour: 0.35,
+  departFromHour: 7,
+  departUntilHour: 15,
+  restedAfterHours: 6,
+  stayHomeOneIn: 3,
 };

@@ -2,9 +2,9 @@
 
 Visible-first idle RPG guild simulation: characters living on a map, over a
 deterministic, DOM-free sim core. The map is being built (S5 in `docs/roadmap.md`):
-the sim has no positions yet, and the UI is a drawn map of the guild with sample
-people, under panels. Vite + TypeScript + Preact, consuming the
-sibling ECS engine `@pierre/ecs` via `file:../Entity-Cornponent-System-Engine`.
+the sim moves people about a drawn map of the guild, under panels. Vite + TypeScript +
+Preact, consuming the sibling ECS engine `@pierre/ecs` via
+`file:../Entity-Cornponent-System-Engine`.
 
 ## Commands
 
@@ -65,10 +65,12 @@ over any other design doc that still assumes a world without positions.
 ## Key paths
 
 - `src/sim/simulation.ts` — the core's shell: constructor, `tick`, `step()` (runs the
-  ordered `SYSTEMS` list) and `snapshot()` (the engine-free view the UI reads). It owns
-  the `SeededRng` and the Chronicle and holds no game rule; a rule goes in a system.
+  ordered `SYSTEMS` list), `snapshot()` (the engine-free view the UI reads) and
+  `scene()` (the bodies the map draws). It owns the `SeededRng` and the Chronicle and
+  holds no game rule; a rule goes in a system.
 - `src/sim/state.ts` — `SimState` (world, component stores, the ordered `roster` and
-  `quests` id lists, the equipment map, guild gold/stock, `tick`, `nextItemId`),
+  `quests` id lists, the equipment, plans and came-home maps, guild gold/stock, `tick`,
+  `nextItemId`),
   `SimContext` (`rng`, `chronicle`, `config`) and `SimSystem = (state, ctx) => void`. New sim
   state is a field here, not a loose field on `Simulation`.
 - `src/sim/creature.ts` — the one place that reads and changes a creature:
@@ -76,7 +78,7 @@ over any other design doc that still assumes a world without positions.
   `grantXp`, `addGold`, `setActivity` write. Only `refreshDerived` writes the cached
   `Vitals.maxHp` and only `equip` writes an equipment slot.
 - `src/sim/systems/` — one file per phase of a tick (`quest-board`, `expeditions`,
-  `recovery`, `economy`, `recruitment`, `training`). `step()` increments `tick`, then
+  `recovery`, `economy`, `recruitment`, `training`, `daily-life`). `step()` increments `tick`, then
   runs the systems in the order `SYSTEMS` lists them in `simulation.ts`; the order is
   part of determinism because they share one RNG.
 - `src/runtime/driver.ts` — real-time `SimDriver` (animation frames into fixed ticks,
@@ -97,13 +99,15 @@ over any other design doc that still assumes a world without positions.
   tunables (starting roster, board size, recruitment curve, rest rate, guild buy-back
   and cut fractions, shop browse chance), which `SimulationOptions.config` overrides.
 - `src/sim/components/` — ECS component definitions (identity, stats, progress,
-  vitals, activity, assignment, quest, wallet).
+  vitals, activity, assignment, quest, wallet, body).
 - `src/sim/snapshot.ts` — plain DTOs; the engine/UI boundary.
-- `src/sim/place/guild-map.ts` — the guild map as data (ground rows and furniture),
-  engine-free; the sim and the drawing read the same tiles.
+- `src/sim/place/` — `guild-map.ts` is the guild map as data (ground rows and
+  furniture), engine-free: the sim and the drawing read the same tiles. `walking.ts`
+  owns who holds which tile, routes and steps; `plan.ts` is what someone on the map is
+  doing.
 - `src/scene/` — draws the guild on a canvas as engine entities (`showScene` in
   `scene.ts`); `camera.ts` is where the player looks (opening view, drag and zoom);
-  `samples.ts` holds stand-in people until the sim has positions.
+  `glide.ts` puts someone between two tiles.
 - `src/scene/art/` — the art, under its own licences: pack images (`packs/`), their
   authors' lists (`sources/`, never edited), composed character sheets
   (`characters/`) and `credits.json`, the one source of the Credits view. Every

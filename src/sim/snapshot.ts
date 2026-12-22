@@ -1,7 +1,9 @@
 import type { Archetype, Role } from './character/archetypes.ts';
 import type { CombatStats, Stats } from './character/derive.ts';
 import type { ActivityState } from './components/activity.ts';
+import type { Body } from './components/body.ts';
 import type { EquipmentSet, Item } from './economy/items.ts';
+import type { Action } from './place/plan.ts';
 import type { QuestPhase, QuestType } from './quest/quests.ts';
 
 /**
@@ -50,5 +52,18 @@ export interface RosterSnapshot {
   readonly adventurers: readonly AdventurerSnapshot[];
   readonly guild: GuildSnapshot;
   readonly quests: readonly QuestSnapshot[];
+  readonly tick: number;
+}
+
+/** Someone on the map, as the drawing needs them. */
+export interface ActorSnapshot extends Readonly<Body> {
+  readonly action: Action;
+  readonly archetype: Archetype;
+  readonly id: number;
+  readonly look: number;
+}
+
+export interface SceneSnapshot {
+  readonly actors: readonly ActorSnapshot[];
   readonly tick: number;
 }

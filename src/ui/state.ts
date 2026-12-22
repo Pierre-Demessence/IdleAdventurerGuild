@@ -1,6 +1,6 @@
 import type { ChronicleEvent } from '../sim/chronicle.ts';
 
-import type { RosterSnapshot } from '../sim/snapshot.ts';
+import type { RosterSnapshot, SceneSnapshot } from '../sim/snapshot.ts';
 import type { ChronicleKind } from './narrate.ts';
 import { signal } from '@preact/signals';
 
@@ -20,6 +20,14 @@ const driver = new SimDriver(sim);
 export const roster = signal<RosterSnapshot>(sim.snapshot());
 export const chronicle = signal<readonly ChronicleEvent[]>(sim.chronicle.recent(MAX_LOG));
 export const speed = signal(driver.speed);
+
+/**
+ * What the map draws this frame. It reads the simulation itself: the mirrored
+ * signals are too far apart for anyone to glide between them.
+ */
+export function sceneFrame(): { alpha: number; scene: SceneSnapshot } {
+  return { alpha: driver.alpha, scene: sim.scene() };
+}
 
 export type PanelId = 'chronicle' | 'credits' | 'market' | 'quests' | 'roster';
 

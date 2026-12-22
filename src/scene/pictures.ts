@@ -5,7 +5,7 @@ import type { Images, PackName } from './images.ts';
 
 import { FURNITURE } from '../sim/place/guild-map.ts';
 import { canvas, TILE } from './canvas.ts';
-import { BLANKET, drawFurniture } from './draw-furniture.ts';
+import { drawFurniture } from './draw-furniture.ts';
 import { drawMap } from './draw-map.ts';
 
 /** A character's frame is 64 × 64, in rows by direction: walking first, then sitting. */
@@ -40,16 +40,22 @@ function glow(): HTMLCanvasElement {
   return c;
 }
 
+/** A character: standing is the first frame of walking, and `walk1` to `walk8` are the cycle. */
+function person(images: Images, sheet: string, pose: string, facing: Facing): HTMLCanvasElement {
+  const sitting = pose === 'sit';
+  const column = sitting ? 2 : pose === 'stand' ? 0 : Number(pose.slice('walk'.length));
+  return cut(images, sheet, [column * FRAME, ((sitting ? 4 : 0) + ROW[facing]) * FRAME, FRAME, FRAME]);
+}
+
 /**
- * Frame names: `map`, `furniture/<index in FURNITURE>`, `person/<sheet>/<stand|sit>/<facing>`,
- * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `blanket`, `mug`, `glow`, `shadow`.
+ * Frame names: `map`, `furniture/<index in FURNITURE>`, `person/<sheet>/<stand|sit|walk1…>/<facing>`,
+ * `candle/<step>`, `flames/<step>`, `hearth/<step>`, `glow`, `shadow`.
  */
 function draw(images: Images, frame: string): HTMLCanvasElement {
   const [name, a, pose, facing] = frame.split('/');
   const step = Number(a);
   const piece = (pack: PackName, box: Box): HTMLCanvasElement => cut(images, pack, box);
   switch (name) {
-    case 'blanket': return piece('house', BLANKET);
     case 'candle': return piece('deco', [32 + step * TILE, 384, TILE, TILE]);
     // The upper half of a lit candelabrum: its candles and their flames.
     case 'flames': return piece('deco', [288 + step * TILE, 416, TILE, TILE]);
@@ -57,10 +63,7 @@ function draw(images: Images, frame: string): HTMLCanvasElement {
     case 'glow': return glow();
     case 'hearth': return piece('cooking', [64 + step * TILE, 192, TILE, TILE]);
     case 'map': return drawMap(images);
-    case 'mug': return piece('deco', [11, 551, 14, 19]);
-    case 'person': return pose === 'sit'
-      ? cut(images, a!, [2 * FRAME, (4 + ROW[facing as Facing]) * FRAME, FRAME, FRAME])
-      : cut(images, a!, [0, ROW[facing as Facing] * FRAME, FRAME, FRAME]);
+    case 'person': return person(images, a!, pose!, facing as Facing);
     case 'shadow': return shadow();
     default: throw new Error(`No picture is called "${frame}"`);
   }

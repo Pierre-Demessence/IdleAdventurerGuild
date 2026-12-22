@@ -1,7 +1,9 @@
 import type { CreatureView } from '../creature.ts';
-import type { SimState, SimSystem } from '../state.ts';
+import type { SimContext, SimState, SimSystem } from '../state.ts';
 
+import { clockOf, TICKS_PER_HOUR } from '../config.ts';
 import { creature, setActivity } from '../creature.ts';
+import { leaveMap } from '../place/walking.ts';
 import { chooseParty } from '../quest/party.ts';
 import { rollQuest } from '../quest/quests.ts';
 
@@ -18,43 +20,51 @@ export const postQuests: SimSystem = (state, ctx) => {
   }
 };
 
-function idleCandidates(state: SimState): CreatureView[] {
-  const out: CreatureView[] = [];
-  for (const id of state.roster) {
-    if (state.stores.activity.get(id)?.state !== 'idle')
-      continue;
+/** Who can be called: healthy, and home long enough. Newcomers have not been away yet. */
+function readyToLeave(state: SimState, ctx: SimContext): CreatureView[] {
+  const restTicks = ctx.config.restedAfterHours * TICKS_PER_HOUR;
+  return state.roster.flatMap((id) => {
+    const back = state.returnedAt.get(id);
+    if (state.stores.activity.get(id)?.state !== 'idle' || (back !== undefined && state.tick - back < restTicks))
+      return [];
     const view = creature(state, id);
-    if (view)
-      out.push(view);
-  }
-  return out;
+    return view ? [view] : [];
+  });
 }
 
-/** Sends the best available idle adventurers out on each open quest. */
-export const formParties: SimSystem = (state, ctx) => {
-  const idle = idleCandidates(state);
-  if (idle.length === 0)
+/**
+ * Puts forward the first open quest a party can be found for, which leaves at
+ * once. Parties only set out in the day, and never so many that the guild is
+ * left with less than its share of the roster.
+ */
+export function proposeQuest(state: SimState, ctx: SimContext): void {
+  const { departFromHour, departUntilHour, stayHomeOneIn } = ctx.config;
+  const { hour } = clockOf(state.tick);
+  if (hour < departFromHour || hour >= departUntilHour)
     return;
+  const atHome = state.roster.filter(id => !state.stores.assignment.get(id)).length;
+  const canLeave = atHome - Math.ceil(state.roster.length / stayHomeOneIn);
+  const ready = readyToLeave(state, ctx);
+
   for (const questId of state.quests) {
     const quest = state.stores.quest.get(questId);
     if (!quest || quest.phase !== 'open')
       continue;
-    const members = chooseParty(idle, quest);
+    const members = chooseParty(ready, { ...quest, maxParty: Math.min(quest.maxParty, canLeave) });
     if (!members)
       continue;
     for (const id of members) {
       state.stores.assignment.set(id, { questId });
       setActivity(state, id, 'onQuest');
-      const spent = idle.findIndex(c => c.id === id);
-      if (spent >= 0)
-        idle.splice(spent, 1);
+      leaveMap(state, id);
     }
     quest.phase = 'outbound';
     quest.ticksRemaining = quest.travelTicks;
     state.stores.quest.set(questId, quest);
     ctx.chronicle.record(state.tick, { type: 'partyDeparted', members, quest: questId, questType: quest.type, tier: quest.tier });
+    return;
   }
-};
+}
 
 /** Destroys quests that have finished. */
 export const cleanupQuests: SimSystem = (state) => {

@@ -3,7 +3,7 @@ import type { SeededRng } from '@pierre/ecs/modules/rng';
 import type { EcsWorld } from '@pierre/ecs/world';
 
 import type { SimTunables } from './config.ts';
-import type { RosterSnapshot } from './snapshot.ts';
+import type { RosterSnapshot, SceneSnapshot } from './snapshot.ts';
 import type { SimContext, SimState, SimSystem } from './state.ts';
 import { makeSeededRng } from '@pierre/ecs/modules/rng';
 
@@ -13,9 +13,10 @@ import { Chronicle } from './chronicle.ts';
 import { SimConfig } from './config.ts';
 import { creature, partyOf } from './creature.ts';
 import { createSimState } from './state.ts';
+import { liveAtGuild } from './systems/daily-life.ts';
 import { shopping } from './systems/economy.ts';
 import { advanceExpeditions } from './systems/expeditions.ts';
-import { cleanupQuests, formParties, postQuests } from './systems/quest-board.ts';
+import { cleanupQuests, postQuests } from './systems/quest-board.ts';
 import { restAdventurers } from './systems/recovery.ts';
 import { recruit, seedRoster } from './systems/recruitment.ts';
 import { trainIdle } from './systems/training.ts';
@@ -35,7 +36,7 @@ export interface SimulationOptions {
  */
 const SYSTEMS: readonly SimSystem[] = [
   postQuests,
-  formParties,
+  liveAtGuild,
   advanceExpeditions,
   cleanupQuests,
   restAdventurers,
@@ -122,6 +123,19 @@ export class Simulation {
       quests,
       tick: this.state.tick,
     };
+  }
+
+  /** Everyone on the map, for the drawing. */
+  scene(): SceneSnapshot {
+    const actors = this.state.roster.flatMap((id) => {
+      const body = this.state.stores.body.get(id);
+      const identity = this.state.stores.identity.get(id);
+      if (!body || !identity)
+        return [];
+      const action = this.state.plans.get(id)?.task?.action ?? 'lookingAround';
+      return [{ ...body, action, archetype: identity.archetype, id, look: identity.look }];
+    });
+    return { actors, tick: this.state.tick };
   }
 
   /**

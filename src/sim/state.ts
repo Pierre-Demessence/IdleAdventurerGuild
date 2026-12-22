@@ -6,6 +6,7 @@ import type { Stats } from './character/derive.ts';
 import type { Chronicle } from './chronicle.ts';
 import type { Activity } from './components/activity.ts';
 import type { Assignment } from './components/assignment.ts';
+import type { Body } from './components/body.ts';
 import type { Identity } from './components/identity.ts';
 import type { Progress } from './components/progress.ts';
 import type { Quest } from './components/quest.ts';
@@ -13,10 +14,12 @@ import type { Vitals } from './components/vitals.ts';
 import type { Wallet } from './components/wallet.ts';
 import type { SimTunables } from './config.ts';
 import type { EquipmentSet, Item } from './economy/items.ts';
+import type { Plan } from './place/plan.ts';
 import { EcsWorld } from '@pierre/ecs/world';
 
 import { ActivityDef } from './components/activity.ts';
 import { AssignmentDef } from './components/assignment.ts';
+import { BodyDef } from './components/body.ts';
 import { IdentityDef } from './components/identity.ts';
 import { ProgressDef } from './components/progress.ts';
 import { QuestDef } from './components/quest.ts';
@@ -28,6 +31,8 @@ import { WalletDef } from './components/wallet.ts';
 export interface SimStores {
   readonly activity: ComponentStoreLike<Activity>;
   readonly assignment: ComponentStoreLike<Assignment>;
+  /** Only for those on the map. */
+  readonly body: ComponentStoreLike<Body>;
   readonly identity: ComponentStoreLike<Identity>;
   readonly progress: ComponentStoreLike<Progress>;
   readonly quest: ComponentStoreLike<Quest>;
@@ -53,8 +58,12 @@ export interface SimState {
   readonly equipment: Map<EntityId, EquipmentSet>;
   readonly guild: GuildState;
   nextItemId: number;
+  /** What each one on the map is doing: a map for the reason `equipment` is one. */
+  readonly plans: Map<EntityId, Plan>;
   /** Quest entities in posting order; iteration order is part of determinism. */
   readonly quests: EntityId[];
+  /** The tick each adventurer last came home; none for those never away. */
+  readonly returnedAt: Map<EntityId, number>;
   /** Adventurer entities in recruitment order; iteration order is part of determinism. */
   readonly roster: EntityId[];
   readonly stores: SimStores;
@@ -84,13 +93,16 @@ export function createSimState(): SimState {
   const assignment = world.registerComponent(AssignmentDef);
   const quest = world.registerComponent(QuestDef);
   const wallet = world.registerComponent(WalletDef);
+  const body = world.registerComponent(BodyDef);
   return {
     equipment: new Map(),
     guild: { gold: 0, questsCompleted: 0, shopStock: [] },
     nextItemId: 1,
+    plans: new Map(),
     quests: [],
+    returnedAt: new Map(),
     roster: [],
-    stores: { activity, assignment, identity, progress, quest, stats, vitals, wallet },
+    stores: { activity, assignment, body, identity, progress, quest, stats, vitals, wallet },
     tick: 0,
     world,
   };

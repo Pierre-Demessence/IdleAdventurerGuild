@@ -1,92 +1,25 @@
-{"id":2,"tick":1,"type":"partyDeparted","members":[4,5,0,6,7,2],"quest":8,"questType":"gather","tier":5}
-{"id":3,"tick":1,"type":"partyDeparted","members":[3,1],"quest":9,"questType":"gather","tier":2}
-{"id":4,"tick":484,"type":"adventurerJoined","adventurer":15,"name":"Dara the Bold"}
-{"id":5,"tick":485,"type":"partyDeparted","members":[15],"quest":11,"questType":"retrieve","tier":1}
-{"id":6,"tick":995,"type":"encounterResolved","quest":9,"success":false}
-{"id":7,"tick":1197,"type":"encounterResolved","quest":11,"success":false}
-{"id":8,"tick":1504,"type":"encounterResolved","quest":8,"success":false}
-{"id":9,"tick":1910,"type":"partyReturned","quest":11,"questType":"retrieve","rewardGold":31,"success":false}
-{"id":10,"tick":1990,"type":"partyReturned","quest":9,"questType":"gather","rewardGold":62,"success":false}
-{"id":11,"tick":2280,"type":"adventurerRecovered","adventurer":15,"name":"Dara the Bold"}
-{"id":12,"tick":2281,"type":"partyDeparted","members":[15],"quest":12,"questType":"gather","tier":2}
-{"id":13,"tick":2760,"type":"adventurerRecovered","adventurer":3,"name":"Pell the Bold"}
-{"id":14,"tick":2761,"type":"partyDeparted","members":[3],"quest":14,"questType":"huntBounty","tier":1}
-{"id":15,"tick":2850,"type":"adventurerRecovered","adventurer":1,"name":"Gull the Cautious"}
-{"id":16,"tick":2851,"type":"partyDeparted","members":[1],"quest":4194313,"questType":"clearDungeon","tier":2}
-{"id":17,"tick":3008,"type":"adventurerLevelled","adventurer":0,"level":2,"name":"Vesh the Wanderer"}
-{"id":18,"tick":3008,"type":"adventurerLevelled","adventurer":2,"level":2,"name":"Dara the Ember"}
-{"id":19,"tick":3008,"type":"adventurerLevelled","adventurer":4,"level":2,"name":"Kara the Quick"}
-{"id":20,"tick":3008,"type":"adventurerLevelled","adventurer":5,"level":2,"name":"Kara the Bold"}
-{"id":21,"tick":3008,"type":"adventurerLevelled","adventurer":6,"level":2,"name":"Bram the Silent"}
-{"id":22,"tick":3008,"type":"adventurerLevelled","adventurer":7,"level":2,"name":"Finn the Ember"}
-{"id":23,"tick":3008,"type":"partyReturned","quest":8,"questType":"gather","rewardGold":109,"success":false}
-{"id":24,"tick":3194,"type":"encounterResolved","quest":12,"success":false}
-{"id":25,"tick":3328,"type":"encounterResolved","quest":14,"success":false}
-{"id":26,"tick":3420,"type":"adventurerRecovered","adventurer":5,"name":"Kara the Bold"}
-{"id":27,"tick":3720,"type":"adventurerRecovered","adventurer":2,"name":"Dara the Ember"}
-{"id":28,"tick":3721,"type":"partyDeparted","members":[5,2],"quest":10,"questType":"escort","tier":5}
-{"id":29,"tick":3780,"type":"adventurerRecovered","adventurer":0,"name":"Vesh the Wanderer"}
-{"id":30,"tick":3810,"type":"adventurerRecovered","adventurer":4,"name":"Kara the Quick"}
-{"id":31,"tick":3811,"type":"partyDeparted","members":[4,0],"quest":13,"questType":"retrieve","tier":4}
-{"id":32,"tick":3870,"type":"adventurerRecovered","adventurer":6,"name":"Bram the Silent"}
-{"id":33,"tick":3896,"type":"partyReturned","quest":14,"questType":"huntBounty","rewardGold":30,"success":false}
-{"id":34,"tick":3906,"type":"adventurerFell","adventurer":1,"name":"Gull the Cautious"}
-{"id":35,"tick":3906,"type":"partyLost","quest":4194313,"questType":"clearDungeon"}
-{"id":36,"tick":4020,"type":"adventurerRecovered","adventurer":7,"name":"Finn the Ember"}
-{"id":37,"tick":4021,"type":"partyDeparted","members":[6,7],"quest":16,"questType":"huntBounty","tier":4}
-{"id":38,"tick":4108,"type":"partyReturned","quest":12,"questType":"gather","rewardGold":58,"success":false}
-{"id":39,"tick":4290,"type":"adventurerRecovered","adventurer":3,"name":"Pell the Bold"}
-{"id":40,"tick":4920,"type":"adventurerRecovered","adventurer":15,"name":"Dara the Bold"}
-{"id":41,"tick":4921,"type":"partyDeparted","members":[15,3],"quest":4194315,"questType":"clearDungeon","tier":4}
-{"id":42,"tick":5158,"type":"adventurerFell","adventurer":0,"name":"Vesh the Wanderer"}
-{"id":43,"tick":5158,"type":"encounterResolved","quest":13,"success":false}
-{"id":44,"tick":5466,"type":"encounterResolved","quest":10,"success":false}
-{"id":45,"tick":5535,"type":"encounterResolved","quest":16,"success":false}
-{"id":46,"tick":6457,"type":"encounterResolved","quest":4194315,"success":false}
-{"id":47,"tick":6506,"type":"partyReturned","quest":13,"questType":"retrieve","rewardGold":102,"success":false}
-{"id":48,"tick":7050,"type":"partyReturned","quest":16,"questType":"huntBounty","rewardGold":111,"success":false}
-{"id":49,"tick":7212,"type":"partyReturned","quest":10,"questType":"escort","rewardGold":111,"success":false}
-{"id":50,"tick":7770,"type":"adventurerRecovered","adventurer":4,"name":"Kara the Quick"}
-{"id":51,"tick":7860,"type":"adventurerRecovered","adventurer":7,"name":"Finn the Ember"}
-{"id":52,"tick":7861,"type":"partyDeparted","members":[4,7],"quest":17,"questType":"retrieve","tier":3}
-{"id":53,"tick":7994,"type":"adventurerLevelled","adventurer":3,"level":2,"name":"Pell the Bold"}
-{"id":54,"tick":7994,"type":"adventurerLevelled","adventurer":15,"level":2,"name":"Dara the Bold"}
-{"id":55,"tick":7994,"type":"partyReturned","quest":4194315,"questType":"clearDungeon","rewardGold":121,"success":false}
-{"id":56,"tick":8250,"type":"adventurerRecovered","adventurer":5,"name":"Kara the Bold"}
-{"id":57,"tick":8400,"type":"adventurerRecovered","adventurer":6,"name":"Bram the Silent"}
-{"id":58,"tick":8401,"type":"partyDeparted","members":[5,6],"quest":4194312,"questType":"retrieve","tier":4}
-{"id":59,"tick":8790,"type":"adventurerRecovered","adventurer":15,"name":"Dara the Bold"}
-{"id":60,"tick":8956,"type":"encounterResolved","quest":17,"success":false}
-{"id":61,"tick":8970,"type":"adventurerRecovered","adventurer":2,"name":"Dara the Ember"}
-{"id":62,"tick":8971,"type":"partyDeparted","members":[15,2],"quest":18,"questType":"retrieve","tier":5}
-{"id":63,"tick":9000,"type":"adventurerRecovered","adventurer":3,"name":"Pell the Bold"}
-{"id":64,"tick":9917,"type":"encounterResolved","quest":4194312,"success":false}
-{"id":65,"tick":10052,"type":"partyReturned","quest":17,"questType":"retrieve","rewardGold":66,"success":false}
-{"id":66,"tick":10515,"type":"encounterResolved","quest":18,"success":false}
-{"id":67,"tick":11250,"type":"adventurerRecovered","adventurer":4,"name":"Kara the Quick"}
-{"id":68,"tick":11250,"type":"adventurerRecovered","adventurer":7,"name":"Finn the Ember"}
-{"id":69,"tick":11251,"type":"partyDeparted","members":[4,3,7],"quest":8388617,"questType":"retrieve","tier":3}
-{"id":70,"tick":11262,"type":"adventurerJoined","adventurer":4194317,"name":"Cael the Ironclad"}
-{"id":71,"tick":11434,"type":"partyReturned","quest":4194312,"questType":"retrieve","rewardGold":88,"success":false}
-{"id":72,"tick":12060,"type":"partyReturned","quest":18,"questType":"retrieve","rewardGold":155,"success":false}
-{"id":73,"tick":12180,"type":"adventurerRecovered","adventurer":5,"name":"Kara the Bold"}
-{"id":74,"tick":12181,"type":"partyDeparted","members":[5,4194317],"quest":4194316,"questType":"clearDungeon","tier":3}
-{"id":75,"tick":12411,"type":"encounterResolved","quest":8388617,"success":true}
-{"id":76,"tick":12780,"type":"adventurerRecovered","adventurer":15,"name":"Dara the Bold"}
-{"id":77,"tick":12781,"type":"partyDeparted","members":[15],"quest":4194322,"questType":"gather","tier":2}
-{"id":78,"tick":12990,"type":"adventurerRecovered","adventurer":6,"name":"Bram the Silent"}
-{"id":79,"tick":13020,"type":"adventurerRecovered","adventurer":2,"name":"Dara the Ember"}
-{"id":80,"tick":13021,"type":"partyDeparted","members":[2,6],"quest":4194314,"questType":"huntBounty","tier":5}
-{"id":81,"tick":13204,"type":"encounterResolved","quest":4194316,"success":false}
-{"id":82,"tick":13572,"type":"adventurerLevelled","adventurer":3,"level":3,"name":"Pell the Bold"}
-{"id":83,"tick":13572,"type":"adventurerLevelled","adventurer":4,"level":3,"name":"Kara the Quick"}
-{"id":84,"tick":13572,"type":"adventurerLevelled","adventurer":7,"level":3,"name":"Finn the Ember"}
-{"id":85,"tick":13572,"type":"lootKept","adventurer":3,"itemName":"Sturdy Staff","name":"Pell the Bold"}
-{"id":86,"tick":13572,"type":"partyReturned","quest":8388617,"questType":"retrieve","rewardGold":87,"success":true}
-{"id":87,"tick":13710,"type":"adventurerRecovered","adventurer":3,"name":"Pell the Bold"}
-{"id":88,"tick":13740,"type":"adventurerRecovered","adventurer":4,"name":"Kara the Quick"}
-{"id":89,"tick":13741,"type":"partyDeparted","members":[3,4],"quest":8388619,"questType":"retrieve","tier":4}
-{"id":90,"tick":13771,"type":"encounterResolved","quest":4194322,"success":false}
-{"id":91,"tick":13860,"type":"adventurerRecovered","adventurer":7,"name":"Finn the Ember"}
-{"id":92,"tick":14228,"type":"adventurerLevelled","adventurer":5,"level":3,"name":"Kara the Bold"}
-{"id":93,"tick":14228,"type":"partyReturned","quest":4194316,"questType":"clearDungeon","rewardGold":74,"success":false}
+{"id":2,"tick":114,"type":"partyDeparted","members":[6,7,4,0],"quest":8,"questType":"retrieve","tier":4}
+{"id":3,"tick":434,"type":"partyDeparted","members":[5],"quest":10,"questType":"huntBounty","tier":1}
+{"id":4,"tick":1239,"type":"encounterResolved","quest":10,"success":false}
+{"id":5,"tick":1411,"type":"encounterResolved","quest":8,"success":false}
+{"id":6,"tick":2045,"type":"partyReturned","quest":10,"questType":"huntBounty","rewardGold":23,"success":false}
+{"id":7,"tick":2709,"type":"adventurerLevelled","adventurer":0,"level":2,"name":"Vesh the Wanderer"}
+{"id":8,"tick":2709,"type":"adventurerLevelled","adventurer":4,"level":2,"name":"Bram the Bold"}
+{"id":9,"tick":2709,"type":"adventurerLevelled","adventurer":6,"level":2,"name":"Gull the Quick"}
+{"id":10,"tick":2709,"type":"adventurerLevelled","adventurer":7,"level":2,"name":"Vesh the Wanderer"}
+{"id":11,"tick":2709,"type":"partyReturned","quest":8,"questType":"retrieve","rewardGold":104,"success":false}
+{"id":12,"tick":2730,"type":"adventurerRecovered","adventurer":5,"name":"Kara the Lucky"}
+{"id":13,"tick":3210,"type":"adventurerRecovered","adventurer":0,"name":"Vesh the Wanderer"}
+{"id":14,"tick":3240,"type":"adventurerRecovered","adventurer":4,"name":"Bram the Bold"}
+{"id":15,"tick":3270,"type":"adventurerRecovered","adventurer":7,"name":"Vesh the Wanderer"}
+{"id":16,"tick":3390,"type":"adventurerRecovered","adventurer":6,"name":"Gull the Quick"}
+{"id":17,"tick":7029,"type":"partyDeparted","members":[6,7,4,0,5],"quest":9,"questType":"clearDungeon","tier":5}
+{"id":18,"tick":8651,"type":"encounterResolved","quest":9,"success":false}
+{"id":19,"tick":10274,"type":"adventurerLevelled","adventurer":5,"level":2,"name":"Kara the Lucky"}
+{"id":20,"tick":10274,"type":"partyReturned","quest":9,"questType":"clearDungeon","rewardGold":144,"success":false}
+{"id":21,"tick":10950,"type":"adventurerRecovered","adventurer":4,"name":"Bram the Bold"}
+{"id":22,"tick":11010,"type":"adventurerRecovered","adventurer":6,"name":"Gull the Quick"}
+{"id":23,"tick":11070,"type":"adventurerRecovered","adventurer":7,"name":"Vesh the Wanderer"}
+{"id":24,"tick":11250,"type":"adventurerRecovered","adventurer":5,"name":"Kara the Lucky"}
+{"id":25,"tick":11370,"type":"adventurerRecovered","adventurer":0,"name":"Vesh the Wanderer"}
+{"id":26,"tick":14296,"type":"partyDeparted","members":[6,7],"quest":11,"questType":"huntBounty","tier":2}

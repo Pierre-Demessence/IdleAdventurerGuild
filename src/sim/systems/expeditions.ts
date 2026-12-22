@@ -5,6 +5,7 @@ import type { EncounterMember } from '../quest/encounter.ts';
 import type { SimContext, SimState, SimSystem } from '../state.ts';
 
 import { addGold, creature, grantXp, partyOf, setActivity } from '../creature.ts';
+import { arriveByRoad } from '../place/walking.ts';
 import { resolveEncounter } from '../quest/encounter.ts';
 import { distributeLoot } from './economy.ts';
 import { removeAdventurer } from './recruitment.ts';
@@ -57,6 +58,8 @@ function completeReturn(state: SimState, ctx: SimContext, questId: EntityId, que
     const vitals = state.stores.vitals.get(id);
     const wounded = vitals ? vitals.hp < vitals.maxHp : false;
     setActivity(state, id, wounded ? 'resting' : 'idle');
+    arriveByRoad(state, id);
+    state.returnedAt.set(id, state.tick);
   }
   if (quest.succeeded) {
     // Guild keeps a cut; the party splits the rest into their personal wallets.

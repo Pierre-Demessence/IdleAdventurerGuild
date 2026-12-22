@@ -52,7 +52,7 @@ describe('guild map', () => {
     const exits = FURNITURE.filter(item => item.use === 'exit');
     const targets = FURNITURE.filter(item => item.use && item.use !== 'exit');
     expect([...new Set(targets.map(item => item.use))].sort())
-      .toEqual(['barSpot', 'bed', 'boardSpot', 'meetingSpot', 'seat', 'shopSpot']);
+      .toEqual(['airSpot', 'barSpot', 'bed', 'boardSpot', 'meetingSpot', 'seat', 'shopSpot']);
 
     const unreached = exits.flatMap(exit => targets
       .filter(target => !canReach(exit, target))

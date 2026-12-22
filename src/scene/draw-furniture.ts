@@ -6,9 +6,8 @@ import type { Images, PackName } from './images.ts';
 
 import { blit, canvas, TILE as T } from './canvas.ts';
 
-/** The blue bed of the house pack, and its lower part: the blanket a sleeper lies under. */
-export const BED: Box = [456, 207, 48, 80];
-export const BLANKET: Box = [456, 230, 48, 57];
+/** The blue bed of the house pack. */
+const BED: Box = [456, 207, 48, 80];
 
 /** Kinds that are part of the map's own picture, or are no thing at all. */
 export const FLAT: ReadonlySet<FurnitureKind> = new Set(['hearth', 'questBoard', 'spot']);

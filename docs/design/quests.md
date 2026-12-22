@@ -25,8 +25,11 @@ guild has earned the reputation to be trusted with them.
   caravan, gather rare herbs, hunt a bounty, retrieve an artifact — along with a danger
   level, how many adventurers it needs, how long the journey takes, and the gold and
   experience it pays.
-- **The guild sends a fitting party.** When enough adventurers are free, the guild
-  gathers a group strong enough and large enough for the danger, and sends them off.
+- **Parties set out from the board.** An adventurer who finishes reading it puts forward
+  the first open contract a party can be found for, strong enough and large enough for
+  the danger, from those who are healthy and have been home for six hours, and the party
+  leaves at once. Parties leave between 07:00 and 15:00, and a third of the roster,
+  rounded up and counting the wounded, always stays home.
 - **A quest unfolds over time.** The party travels out, faces what awaits, and travels
   home — win, wounded, or lost. Every step is told in the guild's running chronicle.
 

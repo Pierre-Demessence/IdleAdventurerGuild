@@ -9,7 +9,7 @@ movement and the light, not a source of code to keep.
 read the quest board, shop and sleep there, gather for a quest, leave by the door and
 come back through it. Ten minutes of watching tells who is doing what with no panel open.
 
-Status: S5e done (committed); next open item is S5f Walking and the quest board.
+Status: S5f done (committed); next open item is S5g The tavern.
 
 ## Acceptance criteria
 
@@ -302,6 +302,8 @@ alternative is a shorter night matching the sleep hours; change `DUSK`, `DAWN` a
 Visible after: the guild fills the screen.
 Needs you: approve the rooms, the looks, the night and the layout (stops the run)
 
+Approved by the user: the rooms, the looks, the night and the layout as built.
+
 Decided during the run: on a first run the chronicle opens small in the bottom left corner,
 mostly under the rail (beside it on a screen too short for that), because at its old place
 on the right it hid the whole tavern at 1280 × 720; the other rail windows open beside the
@@ -314,14 +316,26 @@ turns narrow) is fixed here, because the four new windows had it too. To go back
 
 ### S5f Walking and the quest board
 
-- [ ] Bodies, plans, grid, steps, claims, looks and `scene()` in the sim (AC2, AC3, AC7).
-- [ ] Reading the board, sitting in the hall, taking the air. "Who goes", "Who stays" and
+- [x] Bodies, plans, grid, steps, claims, looks and `scene()` in the sim (AC2, AC3, AC7).
+- [x] Reading the board, sitting in the hall, taking the air. "Who goes", "Who stays" and
   "When" from "Going on a quest"; members still vanish from where they stand, and
   reappear on the road.
-- [ ] Gliding and walking on screen. The sample characters go.
+- [x] Gliding and walking on screen. The sample characters go.
 
 Visible after: adventurers walk about, sit and read the board.
 Needs you: nothing
+
+Decided during the run: until S5h gives them beds, the wounded only sit in the hall, so
+they neither read the board nor go outside. The alternative is that they spend their time
+like everyone else; change `choose` in `src/sim/systems/daily-life.ts`.
+
+Decided during the run: when a death leaves two of a class looking alike and the class is
+under seven, the one who joined later changes to the look nobody wears, which AC7 needs
+after a class has had seven or more. The alternative is that they stay twins until one of
+them dies; remove `keepApart` from `src/sim/systems/recruitment.ts`.
+
+The mug's and the sleeper's drawing went with the sample characters; `git show
+b24c2cf:src/scene/scene.ts` has them for S5g and S5h.
 
 ### S5g The tavern
 
